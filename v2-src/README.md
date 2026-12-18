@@ -1,6 +1,6 @@
-# Field Tech PI Dashboard · v2 (mã nguồn)
+# MTVN Field Tech PI Team v2 (mã nguồn)
 
-Mã nguồn viết lại của app Field Tech PI Dashboard. Bản build nằm ở thư mục `../v2/` và chạy tại
+Mã nguồn viết lại của app MTVN Field Tech PI Team v2. Bản build nằm ở thư mục `../v2/` và chạy tại
 `https://hoangtuan8911.github.io/mtvn-ft-pi-team/v2/`.
 
 > **Đang ở chế độ CHỈ ĐỌC.** App đọc cùng database Firebase với bản cũ nhưng không ghi gì lên cloud.

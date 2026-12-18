@@ -1,0 +1,3390 @@
+{
+ "2nd Category": {
+  "vi": "2nd Category",
+  "en": "2nd Category"
+ },
+ "2nd Category (tất cả)": {
+  "vi": "2nd Category (tất cả)",
+  "en": "All 2nd categories"
+ },
+ "Tất cả Category": {
+  "vi": "Tất cả Category",
+  "en": "All categories"
+ },
+ "Category": {
+  "vi": "Category",
+  "en": "Category"
+ },
+ "Người": {
+  "vi": "Người",
+  "en": "Person"
+ },
+ "Person": {
+  "vi": "Người",
+  "en": "Person"
+ },
+ "Tất cả": {
+  "vi": "Tất cả",
+  "en": "All"
+ },
+ "All": {
+  "vi": "Tất cả",
+  "en": "All"
+ },
+ "Tất cả SBU": {
+  "vi": "Tất cả SBU",
+  "en": "All SBUs"
+ },
+ "All SBUs": {
+  "vi": "Tất cả SBU",
+  "en": "All SBUs"
+ },
+ "Tất cả Level": {
+  "vi": "Tất cả Level",
+  "en": "All levels"
+ },
+ "All levels": {
+  "vi": "Tất cả Level",
+  "en": "All levels"
+ },
+ "Tất cả sessions": {
+  "vi": "Tất cả sessions",
+  "en": "All sessions"
+ },
+ "All sessions": {
+  "vi": "Tất cả sessions",
+  "en": "All sessions"
+ },
+ "Toàn team": {
+  "vi": "Toàn team",
+  "en": "Whole team"
+ },
+ "Whole team": {
+  "vi": "Toàn team",
+  "en": "Whole team"
+ },
+ "Chọn tất cả": {
+  "vi": "Chọn tất cả",
+  "en": "Select all"
+ },
+ "Select all": {
+  "vi": "Chọn tất cả",
+  "en": "Select all"
+ },
+ "Chọn skill…": {
+  "vi": "Chọn skill…",
+  "en": "Select skill…"
+ },
+ "Select skill…": {
+  "vi": "Chọn skill…",
+  "en": "Select skill…"
+ },
+ "Chọn skill để xem ai điểm cao nhất (phù hợp đi job)": {
+  "vi": "Chọn skill để xem ai điểm cao nhất (phù hợp đi job)",
+  "en": "Pick a skill to see who scores highest (best for the job)"
+ },
+ "Pick a skill to see who scores highest (best for the job)": {
+  "vi": "Chọn skill để xem ai điểm cao nhất (phù hợp đi job)",
+  "en": "Pick a skill to see who scores highest (best for the job)"
+ },
+ "Chưa có điểm": {
+  "vi": "Chưa có điểm",
+  "en": "No score yet"
+ },
+ "No score yet": {
+  "vi": "Chưa có điểm",
+  "en": "No score yet"
+ },
+ "Chưa có session nào": {
+  "vi": "Chưa có session nào",
+  "en": "No sessions yet"
+ },
+ "No sessions yet": {
+  "vi": "Chưa có session nào",
+  "en": "No sessions yet"
+ },
+ "Chưa có assessment. Tạo session đầu tiên để bắt đầu.": {
+  "vi": "Chưa có assessment. Tạo session đầu tiên để bắt đầu.",
+  "en": "No assessment yet. Create the first session to start."
+ },
+ "No assessment yet. Create the first session to start.": {
+  "vi": "Chưa có assessment. Tạo session đầu tiên để bắt đầu.",
+  "en": "No assessment yet. Create the first session to start."
+ },
+ "Chưa đạt": {
+  "vi": "Chưa đạt",
+  "en": "Fail"
+ },
+ "Fail": {
+  "vi": "Chưa đạt",
+  "en": "Fail"
+ },
+ "Đạt": {
+  "vi": "Đạt",
+  "en": "Pass"
+ },
+ "Pass": {
+  "vi": "Đạt",
+  "en": "Pass"
+ },
+ "Đã lưu": {
+  "vi": "Đã lưu",
+  "en": "Saved"
+ },
+ "Saved": {
+  "vi": "Đã lưu",
+  "en": "Saved"
+ },
+ "Đang chạy": {
+  "vi": "Đang chạy",
+  "en": "In progress"
+ },
+ "In progress": {
+  "vi": "Đang chạy",
+  "en": "In progress"
+ },
+ "Đang kết nối cloud mặc định…": {
+  "vi": "Đang kết nối cloud mặc định…",
+  "en": "Connecting to default cloud…"
+ },
+ "Connecting to default cloud…": {
+  "vi": "Đang kết nối cloud mặc định…",
+  "en": "Connecting to default cloud…"
+ },
+ "🔄 Đang đồng bộ…": {
+  "vi": "🔄 Đang đồng bộ…",
+  "en": "🔄 Syncing…"
+ },
+ "🔄 Syncing…": {
+  "vi": "🔄 Đang đồng bộ…",
+  "en": "🔄 Syncing…"
+ },
+ "🔄 Đang kết nối…": {
+  "vi": "🔄 Đang kết nối…",
+  "en": "🔄 Connecting…"
+ },
+ "🔄 Connecting…": {
+  "vi": "🔄 Đang kết nối…",
+  "en": "🔄 Connecting…"
+ },
+ "🔄 Sync SBU từ Skills": {
+  "vi": "🔄 Sync SBU từ Skills",
+  "en": "🔄 Sync SBU from Skills"
+ },
+ "🔄 Sync SBU from Skills": {
+  "vi": "🔄 Sync SBU từ Skills",
+  "en": "🔄 Sync SBU from Skills"
+ },
+ "🔴 Cloud lỗi": {
+  "vi": "🔴 Cloud lỗi",
+  "en": "🔴 Cloud error"
+ },
+ "🔴 Cloud error": {
+  "vi": "🔴 Cloud lỗi",
+  "en": "🔴 Cloud error"
+ },
+ "🔴 Không kết nối được — kiểm tra lại config": {
+  "vi": "🔴 Không kết nối được — kiểm tra lại config",
+  "en": "🔴 Cannot connect — check config"
+ },
+ "🔴 Cannot connect — check config": {
+  "vi": "🔴 Không kết nối được — kiểm tra lại config",
+  "en": "🔴 Cannot connect — check config"
+ },
+ "🟢 Cloud đã đồng bộ": {
+  "vi": "🟢 Cloud đã đồng bộ",
+  "en": "🟢 Cloud synced"
+ },
+ "🟢 Cloud synced": {
+  "vi": "🟢 Cloud đã đồng bộ",
+  "en": "🟢 Cloud synced"
+ },
+ "🟢 Cloud đã đồng bộ — mọi người mở link đều cùng data": {
+  "vi": "🟢 Cloud đã đồng bộ — mọi người mở link đều cùng data",
+  "en": "🟢 Cloud synced — everyone opening the link sees the same data"
+ },
+ "🟢 Cloud synced — everyone opening the link sees the same data": {
+  "vi": "🟢 Cloud đã đồng bộ — mọi người mở link đều cùng data",
+  "en": "🟢 Cloud synced — everyone opening the link sees the same data"
+ },
+ "⚠️ Lỗi hiển thị": {
+  "vi": "⚠️ Lỗi hiển thị",
+  "en": "⚠️ Display error"
+ },
+ "⚠️ Display error": {
+  "vi": "⚠️ Lỗi hiển thị",
+  "en": "⚠️ Display error"
+ },
+ "Thử lại": {
+  "vi": "Thử lại",
+  "en": "Retry"
+ },
+ "Retry": {
+  "vi": "Thử lại",
+  "en": "Retry"
+ },
+ "Nhập Admin PIN": {
+  "vi": "Nhập Admin PIN",
+  "en": "Enter Admin PIN"
+ },
+ "Enter Admin PIN": {
+  "vi": "Nhập Admin PIN",
+  "en": "Enter Admin PIN"
+ },
+ "💾 Đổi PIN": {
+  "vi": "💾 Đổi PIN",
+  "en": "💾 Change PIN"
+ },
+ "💾 Change PIN": {
+  "vi": "💾 Đổi PIN",
+  "en": "💾 Change PIN"
+ },
+ "💾 Đã lưu & khóa ": {
+  "vi": "💾 Đã lưu & khóa ",
+  "en": "💾 Saved & locked "
+ },
+ "💾 Saved & locked ": {
+  "vi": "💾 Đã lưu & khóa ",
+  "en": "💾 Saved & locked "
+ },
+ "💾 Đã lưu & khóa cả session": {
+  "vi": "💾 Đã lưu & khóa cả session",
+  "en": "💾 Saved & locked entire session"
+ },
+ "💾 Saved & locked entire session": {
+  "vi": "💾 Đã lưu & khóa cả session",
+  "en": "💾 Saved & locked entire session"
+ },
+ "🔒 Session đã khóa": {
+  "vi": "🔒 Session đã khóa",
+  "en": "🔒 Session locked"
+ },
+ "🔒 Session locked": {
+  "vi": "🔒 Session đã khóa",
+  "en": "🔒 Session locked"
+ },
+ " đã khóa": {
+  "vi": " đã khóa",
+  "en": " locked"
+ },
+ " locked": {
+  "vi": " đã khóa",
+  "en": " locked"
+ },
+ " 🔒 chỉ xem": {
+  "vi": " 🔒 chỉ xem",
+  "en": " 🔒 view only"
+ },
+ " 🔒 view only": {
+  "vi": " 🔒 chỉ xem",
+  "en": " 🔒 view only"
+ },
+ "✏️ Nhập điểm": {
+  "vi": "✏️ Nhập điểm",
+  "en": "✏️ Enter scores"
+ },
+ "✏️ Enter scores": {
+  "vi": "✏️ Nhập điểm",
+  "en": "✏️ Enter scores"
+ },
+ "📊 Điểm": {
+  "vi": "📊 Điểm",
+  "en": "📊 Score"
+ },
+ "📊 Score": {
+  "vi": "📊 Điểm",
+  "en": "📊 Score"
+ },
+ "📊 Xem kết quả": {
+  "vi": "📊 Xem kết quả",
+  "en": "📊 View results"
+ },
+ "📊 View results": {
+  "vi": "📊 Xem kết quả",
+  "en": "📊 View results"
+ },
+ "📊 Report": {
+  "vi": "📊 Report",
+  "en": "📊 Report"
+ },
+ "📊 Project Report": {
+  "vi": "📊 Project Report",
+  "en": "📊 Project Report"
+ },
+ "📌 KPI Tracker — cả team": {
+  "vi": "📌 KPI Tracker — cả team",
+  "en": "📌 KPI Tracker — whole team"
+ },
+ "📌 KPI Tracker — whole team": {
+  "vi": "📌 KPI Tracker — cả team",
+  "en": "📌 KPI Tracker — whole team"
+ },
+ "KPI mới (áp dụng cả team)": {
+  "vi": "KPI mới (áp dụng cả team)",
+  "en": "New KPI (applies to whole team)"
+ },
+ "New KPI (applies to whole team)": {
+  "vi": "KPI mới (áp dụng cả team)",
+  "en": "New KPI (applies to whole team)"
+ },
+ "+ Thêm KPI": {
+  "vi": "+ Thêm KPI",
+  "en": "+ Add KPI"
+ },
+ "+ Add KPI": {
+  "vi": "+ Thêm KPI",
+  "en": "+ Add KPI"
+ },
+ "Nội dung KPI *": {
+  "vi": "Nội dung KPI *",
+  "en": "KPI content *"
+ },
+ "KPI content *": {
+  "vi": "Nội dung KPI *",
+  "en": "KPI content *"
+ },
+ "Đơn vị": {
+  "vi": "Đơn vị",
+  "en": "Unit"
+ },
+ "Unit": {
+  "vi": "Đơn vị",
+  "en": "Unit"
+ },
+ "Năm": {
+  "vi": "Năm",
+  "en": "Year"
+ },
+ "Year": {
+  "vi": "Năm",
+  "en": "Year"
+ },
+ "Tháng": {
+  "vi": "Tháng",
+  "en": "Month"
+ },
+ "Month": {
+  "vi": "Tháng",
+  "en": "Month"
+ },
+ "Quý": {
+  "vi": "Quý",
+  "en": "Quarter"
+ },
+ "Quarter": {
+  "vi": "Quý",
+  "en": "Quarter"
+ },
+ "Cả năm ": {
+  "vi": "Cả năm ",
+  "en": "Full year "
+ },
+ "Full year ": {
+  "vi": "Cả năm ",
+  "en": "Full year "
+ },
+ "Đợt ": {
+  "vi": "Đợt ",
+  "en": "Batch "
+ },
+ "Batch ": {
+  "vi": "Đợt ",
+  "en": "Batch "
+ },
+ "Đánh giá: Tháng": {
+  "vi": "Đánh giá: Tháng",
+  "en": "Review: Monthly"
+ },
+ "Review: Monthly": {
+  "vi": "Đánh giá: Tháng",
+  "en": "Review: Monthly"
+ },
+ "Đánh giá: Quý": {
+  "vi": "Đánh giá: Quý",
+  "en": "Review: Quarterly"
+ },
+ "Review: Quarterly": {
+  "vi": "Đánh giá: Quý",
+  "en": "Review: Quarterly"
+ },
+ "Loại Job": {
+  "vi": "Loại Job",
+  "en": "Job type"
+ },
+ "Job type": {
+  "vi": "Loại Job",
+  "en": "Job type"
+ },
+ "Lưu ý": {
+  "vi": "Lưu ý",
+  "en": "Note"
+ },
+ "Note": {
+  "vi": "Lưu ý",
+  "en": "Note"
+ },
+ "Session mới nhất": {
+  "vi": "Session mới nhất",
+  "en": "Latest session"
+ },
+ "Latest session": {
+  "vi": "Session mới nhất",
+  "en": "Latest session"
+ },
+ "So sánh theo người": {
+  "vi": "So sánh theo người",
+  "en": "Compare by person"
+ },
+ "Compare by person": {
+  "vi": "So sánh theo người",
+  "en": "Compare by person"
+ },
+ "Điểm trung bình theo bộ lọc qua các session": {
+  "vi": "Điểm trung bình theo bộ lọc qua các session",
+  "en": "Average score by filter across sessions"
+ },
+ "Average score by filter across sessions": {
+  "vi": "Điểm trung bình theo bộ lọc qua các session",
+  "en": "Average score by filter across sessions"
+ },
+ "Hoặc nhập điểm thủ công ở bên dưới": {
+  "vi": "Hoặc nhập điểm thủ công ở bên dưới",
+  "en": "Or enter scores manually below"
+ },
+ "Or enter scores manually below": {
+  "vi": "Hoặc nhập điểm thủ công ở bên dưới",
+  "en": "Or enter scores manually below"
+ },
+ "Xuất Excel:": {
+  "vi": "Xuất Excel:",
+  "en": "Export Excel:"
+ },
+ "Export Excel:": {
+  "vi": "Xuất Excel:",
+  "en": "Export Excel:"
+ },
+ "📎 Gắn file Excel cho session này (optional)": {
+  "vi": "📎 Gắn file Excel cho session này (optional)",
+  "en": "📎 Attach Excel file to this session (optional)"
+ },
+ "📎 Attach Excel file to this session (optional)": {
+  "vi": "📎 Gắn file Excel cho session này (optional)",
+  "en": "📎 Attach Excel file to this session (optional)"
+ },
+ "✅ Import thành công! ": {
+  "vi": "✅ Import thành công! ",
+  "en": "✅ Import successful! "
+ },
+ "✅ Import successful! ": {
+  "vi": "✅ Import thành công! ",
+  "en": "✅ Import successful! "
+ },
+ " session(s) được import.": {
+  "vi": " session(s) được import.",
+  "en": " session(s) imported."
+ },
+ " session(s) imported.": {
+  "vi": " session(s) được import.",
+  "en": " session(s) imported."
+ },
+ " Dashboard đã chuyển sang session vừa import.": {
+  "vi": " Dashboard đã chuyển sang session vừa import.",
+  "en": " Dashboard switched to the imported session."
+ },
+ " Dashboard switched to the imported session.": {
+  "vi": " Dashboard đã chuyển sang session vừa import.",
+  "en": " Dashboard switched to the imported session."
+ },
+ "❌ File Excel trống.": {
+  "vi": "❌ File Excel trống.",
+  "en": "❌ Excel file is empty."
+ },
+ "❌ Excel file is empty.": {
+  "vi": "❌ File Excel trống.",
+  "en": "❌ Excel file is empty."
+ },
+ "❌ Không tìm thấy sheet dữ liệu trong file Excel.": {
+  "vi": "❌ Không tìm thấy sheet dữ liệu trong file Excel.",
+  "en": "❌ No data sheet found in the Excel file."
+ },
+ "❌ No data sheet found in the Excel file.": {
+  "vi": "❌ Không tìm thấy sheet dữ liệu trong file Excel.",
+  "en": "❌ No data sheet found in the Excel file."
+ },
+ "❌ Lỗi đọc file: ": {
+  "vi": "❌ Lỗi đọc file: ",
+  "en": "❌ File read error: "
+ },
+ "❌ File read error: ": {
+  "vi": "❌ Lỗi đọc file: ",
+  "en": "❌ File read error: "
+ },
+ "❌ Lỗi import: ": {
+  "vi": "❌ Lỗi import: ",
+  "en": "❌ Import error: "
+ },
+ "❌ Import error: ": {
+  "vi": "❌ Lỗi import: ",
+  "en": "❌ Import error: "
+ },
+ "Không tìm thấy kết quả.": {
+  "vi": "Không tìm thấy kết quả.",
+  "en": "No results found."
+ },
+ "No results found.": {
+  "vi": "Không tìm thấy kết quả.",
+  "en": "No results found."
+ },
+ "Xóa session này? Điểm số trong session cũng sẽ bị xóa.": {
+  "vi": "Xóa session này? Điểm số trong session cũng sẽ bị xóa.",
+  "en": "Delete this session? Scores in the session will also be deleted."
+ },
+ "Delete this session? Scores in the session will also be deleted.": {
+  "vi": "Xóa session này? Điểm số trong session cũng sẽ bị xóa.",
+  "en": "Delete this session? Scores in the session will also be deleted."
+ },
+ "Xóa project này?": {
+  "vi": "Xóa project này?",
+  "en": "Delete this project?"
+ },
+ "Delete this project?": {
+  "vi": "Xóa project này?",
+  "en": "Delete this project?"
+ },
+ "Xóa dòng này?": {
+  "vi": "Xóa dòng này?",
+  "en": "Delete this row?"
+ },
+ "Delete this row?": {
+  "vi": "Xóa dòng này?",
+  "en": "Delete this row?"
+ },
+ "Reset về mặc định?": {
+  "vi": "Reset về mặc định?",
+  "en": "Reset to default?"
+ },
+ "Reset to default?": {
+  "vi": "Reset về mặc định?",
+  "en": "Reset to default?"
+ },
+ "Chưa có kế hoạch nào. Vẫn chuyển sang Do?": {
+  "vi": "Chưa có kế hoạch nào. Vẫn chuyển sang Do?",
+  "en": "No plans yet. Still move to Do?"
+ },
+ "No plans yet. Still move to Do?": {
+  "vi": "Chưa có kế hoạch nào. Vẫn chuyển sang Do?",
+  "en": "No plans yet. Still move to Do?"
+ },
+ "Chưa có action tiếp theo. Vẫn complete cycle?": {
+  "vi": "Chưa có action tiếp theo. Vẫn complete cycle?",
+  "en": "No follow-up actions yet. Still complete the cycle?"
+ },
+ "No follow-up actions yet. Still complete the cycle?": {
+  "vi": "Chưa có action tiếp theo. Vẫn complete cycle?",
+  "en": "No follow-up actions yet. Still complete the cycle?"
+ },
+ "Plan chỉ liệt kê kế hoạch — không cần tick hoàn thành": {
+  "vi": "Plan chỉ liệt kê kế hoạch — không cần tick hoàn thành",
+  "en": "Plan only lists planned items — no need to tick complete"
+ },
+ "Plan only lists planned items — no need to tick complete": {
+  "vi": "Plan chỉ liệt kê kế hoạch — không cần tick hoàn thành",
+  "en": "Plan only lists planned items — no need to tick complete"
+ },
+ "Liệt kê các kế hoạch sẽ thực hiện": {
+  "vi": "Liệt kê các kế hoạch sẽ thực hiện",
+  "en": "List the plans to carry out"
+ },
+ "List the plans to carry out": {
+  "vi": "Liệt kê các kế hoạch sẽ thực hiện",
+  "en": "List the plans to carry out"
+ },
+ "Nội dung, thời gian dự kiến & lead-time cho từng kế hoạch": {
+  "vi": "Nội dung, thời gian dự kiến & lead-time cho từng kế hoạch",
+  "en": "Content, expected time & lead-time for each plan"
+ },
+ "Content, expected time & lead-time for each plan": {
+  "vi": "Nội dung, thời gian dự kiến & lead-time cho từng kế hoạch",
+  "en": "Content, expected time & lead-time for each plan"
+ },
+ "Điền nội dung & thời gian rồi chuyển Check": {
+  "vi": "Điền nội dung & thời gian rồi chuyển Check",
+  "en": "Fill content & timing, then move to Check"
+ },
+ "Fill content & timing, then move to Check": {
+  "vi": "Điền nội dung & thời gian rồi chuyển Check",
+  "en": "Fill content & timing, then move to Check"
+ },
+ "Chấm điểm + Đạt/Chưa đạt rồi chuyển Action": {
+  "vi": "Chấm điểm + Đạt/Chưa đạt rồi chuyển Action",
+  "en": "Score + Pass/Fail, then move to Action"
+ },
+ "Score + Pass/Fail, then move to Action": {
+  "vi": "Chấm điểm + Đạt/Chưa đạt rồi chuyển Action",
+  "en": "Score + Pass/Fail, then move to Action"
+ },
+ "Chấm điểm và kết quả Đạt / Chưa đạt": {
+  "vi": "Chấm điểm và kết quả Đạt / Chưa đạt",
+  "en": "Score and Pass / Fail result"
+ },
+ "Score and Pass / Fail result": {
+  "vi": "Chấm điểm và kết quả Đạt / Chưa đạt",
+  "en": "Score and Pass / Fail result"
+ },
+ "Liệt kê action cho vòng PDCA tiếp theo": {
+  "vi": "Liệt kê action cho vòng PDCA tiếp theo",
+  "en": "List actions for the next PDCA cycle"
+ },
+ "List actions for the next PDCA cycle": {
+  "vi": "Liệt kê action cho vòng PDCA tiếp theo",
+  "en": "List actions for the next PDCA cycle"
+ },
+ "Liệt kê action tiếp theo — cơ sở cho vòng PDCA mới": {
+  "vi": "Liệt kê action tiếp theo — cơ sở cho vòng PDCA mới",
+  "en": "List next actions — basis for a new PDCA cycle"
+ },
+ "List next actions — basis for a new PDCA cycle": {
+  "vi": "Liệt kê action tiếp theo — cơ sở cho vòng PDCA mới",
+  "en": "List next actions — basis for a new PDCA cycle"
+ },
+ "Ghi chú phase ": {
+  "vi": "Ghi chú phase ",
+  "en": "Phase note "
+ },
+ "Phase note ": {
+  "vi": "Ghi chú phase ",
+  "en": "Phase note "
+ },
+ " hoàn thành! Bấm Start New Cycle để lưu cycle này vào lịch sử.": {
+  "vi": " hoàn thành! Bấm Start New Cycle để lưu cycle này vào lịch sử.",
+  "en": " complete! Click Start New Cycle to save this cycle to history."
+ },
+ " complete! Click Start New Cycle to save this cycle to history.": {
+  "vi": " hoàn thành! Bấm Start New Cycle để lưu cycle này vào lịch sử.",
+  "en": " complete! Click Start New Cycle to save this cycle to history."
+ },
+ "🎉 Cycle ": {
+  "vi": "🎉 Cycle ",
+  "en": "🎉 Cycle "
+ },
+ "📜 Các cycle đã lưu (xem lại)": {
+  "vi": "📜 Các cycle đã lưu (xem lại)",
+  "en": "📜 Saved cycles (review)"
+ },
+ "📜 Saved cycles (review)": {
+  "vi": "📜 Các cycle đã lưu (xem lại)",
+  "en": "📜 Saved cycles (review)"
+ },
+ "▶️ Cycle hiện tại #": {
+  "vi": "▶️ Cycle hiện tại #",
+  "en": "▶️ Current cycle #"
+ },
+ "▶️ Current cycle #": {
+  "vi": "▶️ Cycle hiện tại #",
+  "en": "▶️ Current cycle #"
+ },
+ " (đã hoàn thành)": {
+  "vi": " (đã hoàn thành)",
+  "en": " (completed)"
+ },
+ " (completed)": {
+  "vi": " (đã hoàn thành)",
+  "en": " (completed)"
+ },
+ " — đang chạy": {
+  "vi": " — đang chạy",
+  "en": " — in progress"
+ },
+ " — in progress": {
+  "vi": " — đang chạy",
+  "en": " — in progress"
+ },
+ "Hoàn thành (hiện tại)": {
+  "vi": "Hoàn thành (hiện tại)",
+  "en": "Completed (current)"
+ },
+ "Completed (current)": {
+  "vi": "Hoàn thành (hiện tại)",
+  "en": "Completed (current)"
+ },
+ " cycle cũ": {
+  "vi": " cycle cũ",
+  "en": " past cycles"
+ },
+ " past cycles": {
+  "vi": " cycle cũ",
+  "en": " past cycles"
+ },
+ " plan · ": {
+  "vi": " plan · ",
+  "en": " plan · "
+ },
+ " đạt · ": {
+  "vi": " đạt · ",
+  "en": " pass · "
+ },
+ " pass · ": {
+  "vi": " đạt · ",
+  "en": " pass · "
+ },
+ " chưa": {
+  "vi": " chưa",
+  "en": " fail"
+ },
+ " fail": {
+  "vi": " chưa",
+  "en": " fail"
+ },
+ "Đóng": {
+  "vi": "Đóng",
+  "en": "Close"
+ },
+ "Close": {
+  "vi": "Đóng",
+  "en": "Close"
+ },
+ "Trạng thái": {
+  "vi": "Trạng thái",
+  "en": "Status"
+ },
+ "Status": {
+  "vi": "Trạng thái",
+  "en": "Status"
+ },
+ "Điểm TB": {
+  "vi": "Điểm TB",
+  "en": "Avg score"
+ },
+ "Avg score": {
+  "vi": "Điểm TB",
+  "en": "Avg score"
+ },
+ "Đạt/Chưa": {
+  "vi": "Đạt/Chưa",
+  "en": "Pass/Fail"
+ },
+ "Pass/Fail": {
+  "vi": "Đạt/Chưa",
+  "en": "Pass/Fail"
+ },
+ "Start New Cycle": {
+  "vi": "Bắt đầu cycle mới",
+  "en": "Start New Cycle"
+ },
+ "Training: mỗi người một ô · skill điểm thấp (<7) · nhóm theo SBU → Level": {
+  "vi": "Training: mỗi người một ô · skill điểm thấp (<7) · nhóm theo SBU → Level",
+  "en": "Training: one card per person · low scores (<7) · grouped by SBU → Level"
+ },
+ "Training: one card per person · low scores (<7) · grouped by SBU → Level": {
+  "vi": "Training: mỗi người một ô · skill điểm thấp (<7) · nhóm theo SBU → Level",
+  "en": "Training: one card per person · low scores (<7) · grouped by SBU → Level"
+ },
+ " skill cần training": {
+  "vi": " skill cần training",
+  "en": " skills need training"
+ },
+ " skills need training": {
+  "vi": " skill cần training",
+  "en": " skills need training"
+ },
+ " thành viên · Trọng số tổng: ": {
+  "vi": " thành viên · Trọng số tổng: ",
+  "en": " members · Total weight: "
+ },
+ " members · Total weight: ": {
+  "vi": " thành viên · Trọng số tổng: ",
+  "en": " members · Total weight: "
+ },
+ "📝 Job Note — Cấu hình cột": {
+  "vi": "📝 Job Note — Cấu hình cột",
+  "en": "📝 Job Note — Column setup"
+ },
+ "📝 Job Note — Column setup": {
+  "vi": "📝 Job Note — Cấu hình cột",
+  "en": "📝 Job Note — Column setup"
+ },
+ "Đổi tên, kiểu nhập và danh sách option cho từng cột": {
+  "vi": "Đổi tên, kiểu nhập và danh sách option cho từng cột",
+  "en": "Rename, input type and option list for each column"
+ },
+ "Rename, input type and option list for each column": {
+  "vi": "Đổi tên, kiểu nhập và danh sách option cho từng cột",
+  "en": "Rename, input type and option list for each column"
+ },
+ "Tên cột": {
+  "vi": "Tên cột",
+  "en": "Column name"
+ },
+ "Column name": {
+  "vi": "Tên cột",
+  "en": "Column name"
+ },
+ "Kiểu nhập": {
+  "vi": "Kiểu nhập",
+  "en": "Input type"
+ },
+ "Input type": {
+  "vi": "Kiểu nhập",
+  "en": "Input type"
+ },
+ "Text (1 dòng)": {
+  "vi": "Text (1 dòng)",
+  "en": "Text (1 line)"
+ },
+ "Text (1 line)": {
+  "vi": "Text (1 dòng)",
+  "en": "Text (1 line)"
+ },
+ "Textarea (nhiều dòng)": {
+  "vi": "Textarea (nhiều dòng)",
+  "en": "Textarea (multi-line)"
+ },
+ "Textarea (multi-line)": {
+  "vi": "Textarea (nhiều dòng)",
+  "en": "Textarea (multi-line)"
+ },
+ "0–4 Rất tệ": {
+  "vi": "0–4 Rất tệ",
+  "en": "0–4 Very poor"
+ },
+ "0–4 Very poor": {
+  "vi": "0–4 Rất tệ",
+  "en": "0–4 Very poor"
+ },
+ "3–4 Cần hỗ trợ": {
+  "vi": "3–4 Cần hỗ trợ",
+  "en": "3–4 Needs support"
+ },
+ "3–4 Needs support": {
+  "vi": "3–4 Cần hỗ trợ",
+  "en": "3–4 Needs support"
+ },
+ "5–6 Trung bình": {
+  "vi": "5–6 Trung bình",
+  "en": "5–6 Average"
+ },
+ "5–6 Average": {
+  "vi": "5–6 Trung bình",
+  "en": "5–6 Average"
+ },
+ "7–8 Độc lập": {
+  "vi": "7–8 Độc lập",
+  "en": "7–8 Independent"
+ },
+ "7–8 Independent": {
+  "vi": "7–8 Độc lập",
+  "en": "7–8 Independent"
+ },
+ "7–8 Tốt": {
+  "vi": "7–8 Tốt",
+  "en": "7–8 Good"
+ },
+ "7–8 Good": {
+  "vi": "7–8 Tốt",
+  "en": "7–8 Good"
+ },
+ "9–10 Chuyên gia": {
+  "vi": "9–10 Chuyên gia",
+  "en": "9–10 Expert"
+ },
+ "9–10 Expert": {
+  "vi": "9–10 Chuyên gia",
+  "en": "9–10 Expert"
+ },
+ "9–10 Rất tốt": {
+  "vi": "9–10 Rất tốt",
+  "en": "9–10 Excellent"
+ },
+ "9–10 Excellent": {
+  "vi": "9–10 Rất tốt",
+  "en": "9–10 Excellent"
+ },
+ "0–4 Rất tệ · 5–6 Trung bình · 7–8 Tốt · 9–10 Rất tốt": {
+  "vi": "0–4 Rất tệ · 5–6 Trung bình · 7–8 Tốt · 9–10 Rất tốt",
+  "en": "0–4 Very poor · 5–6 Average · 7–8 Good · 9–10 Excellent"
+ },
+ "0–4 Very poor · 5–6 Average · 7–8 Good · 9–10 Excellent": {
+  "vi": "0–4 Rất tệ · 5–6 Trung bình · 7–8 Tốt · 9–10 Rất tốt",
+  "en": "0–4 Very poor · 5–6 Average · 7–8 Good · 9–10 Excellent"
+ },
+ "Attitude & Behaviour — Thái độ công việc": {
+  "vi": "Attitude — Chuyên môn · Giao tiếp · Kỷ luật",
+  "en": "Attitude — Professional · Communication · Discipline"
+ },
+ "Attitude & Behaviour — Work attitude": {
+  "vi": "Attitude & Behaviour — Thái độ công việc",
+  "en": "Attitude & Behaviour — Work attitude"
+ },
+ "💚 Attitude & Behaviour": {
+  "vi": "💚 Attitude & Behaviour",
+  "en": "💚 Attitude & Behaviour"
+ },
+ "Sơ cấp": {
+  "vi": "Sơ cấp",
+  "en": "Beginner"
+ },
+ "Beginner": {
+  "vi": "Sơ cấp",
+  "en": "Beginner"
+ },
+ "Cần hỗ trợ": {
+  "vi": "Cần hỗ trợ",
+  "en": "Needs support"
+ },
+ "Needs support": {
+  "vi": "Cần hỗ trợ",
+  "en": "Needs support"
+ },
+ "Độc lập": {
+  "vi": "Độc lập",
+  "en": "Independent"
+ },
+ "Independent": {
+  "vi": "Độc lập",
+  "en": "Independent"
+ },
+ "Chuyên gia": {
+  "vi": "Chuyên gia",
+  "en": "Expert"
+ },
+ "Expert": {
+  "vi": "Expert",
+  "en": "Expert"
+ },
+ "Rất tệ": {
+  "vi": "Rất tệ",
+  "en": "Very poor"
+ },
+ "Very poor": {
+  "vi": "Rất tệ",
+  "en": "Very poor"
+ },
+ "Trung bình": {
+  "vi": "Trung bình",
+  "en": "Average"
+ },
+ "Average": {
+  "vi": "Trung bình",
+  "en": "Average"
+ },
+ "Tốt": {
+  "vi": "Tốt",
+  "en": "Good"
+ },
+ "Good": {
+  "vi": "Tốt",
+  "en": "Good"
+ },
+ "Rất tốt": {
+  "vi": "Rất tốt",
+  "en": "Excellent"
+ },
+ "Excellent": {
+  "vi": "Rất tốt",
+  "en": "Excellent"
+ },
+ "— Chưa chấm": {
+  "vi": "— Chưa chấm",
+  "en": "— Not scored"
+ },
+ "— Not scored": {
+  "vi": "— Chưa chấm",
+  "en": "— Not scored"
+ },
+ "Chưa chấm": {
+  "vi": "Chưa chấm",
+  "en": "Not scored"
+ },
+ "Not scored": {
+  "vi": "Chưa chấm",
+  "en": "Not scored"
+ },
+ "Đấu điện nguồn & tín hiệu I/O": {
+  "vi": "Đấu điện nguồn & tín hiệu I/O",
+  "en": "Power & I/O wiring"
+ },
+ "Power & I/O wiring": {
+  "vi": "Đấu điện nguồn & tín hiệu I/O",
+  "en": "Power & I/O wiring"
+ },
+ "Config thông số máy (sensitivity, frequency)": {
+  "vi": "Config thông số máy (sensitivity, frequency)",
+  "en": "Machine parameter setup (sensitivity, frequency)"
+ },
+ "Machine parameter setup (sensitivity, frequency)": {
+  "vi": "Config thông số máy (sensitivity, frequency)",
+  "en": "Machine parameter setup (sensitivity, frequency)"
+ },
+ "Training vận hành cho khách hàng": {
+  "vi": "Training vận hành cho khách hàng",
+  "en": "Operator training for customer"
+ },
+ "Operator training for customer": {
+  "vi": "Training vận hành cho khách hàng",
+  "en": "Operator training for customer"
+ },
+ "Sensitivity test bằng test card chuẩn": {
+  "vi": "Sensitivity test bằng test card chuẩn",
+  "en": "Sensitivity test with standard test card"
+ },
+ "Sensitivity test with standard test card": {
+  "vi": "Sensitivity test bằng test card chuẩn",
+  "en": "Sensitivity test with standard test card"
+ },
+ "Vệ sinh aperture & conveyor": {
+  "vi": "Vệ sinh aperture & conveyor",
+  "en": "Clean aperture & conveyor"
+ },
+ "Clean aperture & conveyor": {
+  "vi": "Vệ sinh aperture & conveyor",
+  "en": "Clean aperture & conveyor"
+ },
+ "Kiểm tra belt & reject mechanism": {
+  "vi": "Kiểm tra belt & reject mechanism",
+  "en": "Check belt & reject mechanism"
+ },
+ "Check belt & reject mechanism": {
+  "vi": "Kiểm tra belt & reject mechanism",
+  "en": "Check belt & reject mechanism"
+ },
+ "Training delivery cho junior FTs": {
+  "vi": "Training delivery cho junior FTs",
+  "en": "Training delivery for junior FTs"
+ },
+ "Training delivery for junior FTs": {
+  "vi": "Training delivery cho junior FTs",
+  "en": "Training delivery for junior FTs"
+ },
+ "Đấu điện nguồn & tín hiệu reject": {
+  "vi": "Đấu điện nguồn & tín hiệu reject",
+  "en": "Power & reject signal wiring"
+ },
+ "Power & reject signal wiring": {
+  "vi": "Đấu điện nguồn & tín hiệu reject",
+  "en": "Power & reject signal wiring"
+ },
+ "Cân chỉnh cơ khí (leveling, alignment)": {
+  "vi": "Cân chỉnh cơ khí (leveling, alignment)",
+  "en": "Mechanical alignment (leveling)"
+ },
+ "Mechanical alignment (leveling)": {
+  "vi": "Cân chỉnh cơ khí (leveling, alignment)",
+  "en": "Mechanical alignment (leveling)"
+ },
+ "Config thông số sản phẩm & limits": {
+  "vi": "Config thông số sản phẩm & limits",
+  "en": "Product parameter & limits setup"
+ },
+ "Product parameter & limits setup": {
+  "vi": "Config thông số sản phẩm & limits",
+  "en": "Product parameter & limits setup"
+ },
+ "Calibration với quả cân chuẩn": {
+  "vi": "Calibration với quả cân chuẩn",
+  "en": "Calibration with standard weights"
+ },
+ "Calibration with standard weights": {
+  "vi": "Calibration với quả cân chuẩn",
+  "en": "Calibration with standard weights"
+ },
+ "Đấu điện nguồn & tín hiệu": {
+  "vi": "Đấu điện nguồn & tín hiệu",
+  "en": "Power & signal wiring"
+ },
+ "Power & signal wiring": {
+  "vi": "Đấu điện nguồn & tín hiệu",
+  "en": "Power & signal wiring"
+ },
+ "Setup sản phẩm & auto-learn image": {
+  "vi": "Setup sản phẩm & auto-learn image",
+  "en": "Product setup & auto-learn image"
+ },
+ "Product setup & auto-learn image": {
+  "vi": "Setup sản phẩm & auto-learn image",
+  "en": "Product setup & auto-learn image"
+ },
+ "Detection test với phantom chuẩn (glass/SS/ceramic)": {
+  "vi": "Detection test với phantom chuẩn (glass/SS/ceramic)",
+  "en": "Detection test with standard phantom (glass/SS/ceramic)"
+ },
+ "Detection test with standard phantom (glass/SS/ceramic)": {
+  "vi": "Detection test với phantom chuẩn (glass/SS/ceramic)",
+  "en": "Detection test with standard phantom (glass/SS/ceramic)"
+ },
+ "Config thông số cơ bản": {
+  "vi": "Config thông số cơ bản",
+  "en": "Basic parameter setup"
+ },
+ "Basic parameter setup": {
+  "vi": "Config thông số cơ bản",
+  "en": "Basic parameter setup"
+ },
+ "📊 Dashboard": {
+  "vi": "📊 Tổng quan",
+  "en": "📊 Dashboard"
+ },
+ "✏️ Assess": {
+  "vi": "✏️ Chấm điểm",
+  "en": "✏️ Assess"
+ },
+ "💡 Suggest": {
+  "vi": "💡 Gợi ý",
+  "en": "💡 Suggest"
+ },
+ "🗂 Heatmap": {
+  "vi": "🗂 Heatmap",
+  "en": "🗂 Heatmap"
+ },
+ "📈 Progress": {
+  "vi": "📈 Tiến độ",
+  "en": "📈 Progress"
+ },
+ "🎯 PDCA Actions": {
+  "vi": "🎯 PDCA",
+  "en": "🎯 PDCA Actions"
+ },
+ "📌 KPI": {
+  "vi": "📌 KPI",
+  "en": "📌 KPI"
+ },
+ "📝 Job Note": {
+  "vi": "📝 Job Note",
+  "en": "📝 Job Note"
+ },
+ "⚙️ Settings": {
+  "vi": "⚙️ Cài đặt",
+  "en": "⚙️ Settings"
+ },
+ "📊 Tổng quan": {
+  "vi": "📊 Tổng quan",
+  "en": "📊 Dashboard"
+ },
+ "✏️ Chấm điểm": {
+  "vi": "✏️ Chấm điểm",
+  "en": "✏️ Assess"
+ },
+ "💡 Gợi ý": {
+  "vi": "💡 Gợi ý",
+  "en": "💡 Suggest"
+ },
+ "📈 Tiến độ": {
+  "vi": "📈 Tiến độ",
+  "en": "📈 Progress"
+ },
+ "🎯 PDCA": {
+  "vi": "🎯 PDCA",
+  "en": "🎯 PDCA Actions"
+ },
+ "⚙️ Cài đặt": {
+  "vi": "⚙️ Cài đặt",
+  "en": "⚙️ Settings"
+ },
+ "Latest: ": {
+  "vi": "Mới nhất: ",
+  "en": "Latest: "
+ },
+ "Mới nhất: ": {
+  "vi": "Mới nhất: ",
+  "en": "Latest: "
+ },
+ "Start First Assessment →": {
+  "vi": "Tạo assessment đầu tiên →",
+  "en": "Start First Assessment →"
+ },
+ "Tạo assessment đầu tiên →": {
+  "vi": "Tạo assessment đầu tiên →",
+  "en": "Start First Assessment →"
+ },
+ "Bắt đầu cycle mới": {
+  "vi": "Bắt đầu cycle mới",
+  "en": "Start New Cycle"
+ },
+ "Click to rename": {
+  "vi": "Bấm để đổi tên",
+  "en": "Click to rename"
+ },
+ "Bấm để đổi tên": {
+  "vi": "Bấm để đổi tên",
+  "en": "Click to rename"
+ },
+ "Save": {
+  "vi": "Lưu",
+  "en": "Save"
+ },
+ "Lưu": {
+  "vi": "Lưu",
+  "en": "Save"
+ },
+ "Cancel": {
+  "vi": "Hủy",
+  "en": "Cancel"
+ },
+ "Hủy": {
+  "vi": "Hủy",
+  "en": "Cancel"
+ },
+ "Delete": {
+  "vi": "Xóa",
+  "en": "Delete"
+ },
+ "Xóa": {
+  "vi": "Xóa",
+  "en": "Delete"
+ },
+ "Add": {
+  "vi": "Thêm",
+  "en": "Add"
+ },
+ "Thêm": {
+  "vi": "Thêm",
+  "en": "Add"
+ },
+ "Level": {
+  "vi": "Cấp độ",
+  "en": "Level"
+ },
+ "Cấp độ": {
+  "vi": "Cấp độ",
+  "en": "Level"
+ },
+ "SBU": {
+  "vi": "SBU",
+  "en": "SBU"
+ },
+ "Basic": {
+  "vi": "Basic",
+  "en": "Basic"
+ },
+ "Advance": {
+  "vi": "Advance",
+  "en": "Advance"
+ },
+ "Installation": {
+  "vi": "Lắp đặt",
+  "en": "Installation"
+ },
+ "Lắp đặt": {
+  "vi": "Lắp đặt",
+  "en": "Installation"
+ },
+ "Performance Verification": {
+  "vi": "Kiểm tra hiệu năng",
+  "en": "Performance Verification"
+ },
+ "Kiểm tra hiệu năng": {
+  "vi": "Kiểm tra hiệu năng",
+  "en": "Performance Verification"
+ },
+ "Preventive Maintenance": {
+  "vi": "Bảo trì phòng ngừa",
+  "en": "Preventive Maintenance"
+ },
+ "Bảo trì phòng ngừa": {
+  "vi": "Bảo trì phòng ngừa",
+  "en": "Preventive Maintenance"
+ },
+ "Troubleshooting": {
+  "vi": "Xử lý sự cố",
+  "en": "Troubleshooting"
+ },
+ "Xử lý sự cố": {
+  "vi": "Xử lý sự cố",
+  "en": "Troubleshooting"
+ },
+ "Advanced Setup": {
+  "vi": "Cài đặt nâng cao",
+  "en": "Advanced Setup"
+ },
+ "Cài đặt nâng cao": {
+  "vi": "Cài đặt nâng cao",
+  "en": "Advanced Setup"
+ },
+ "Advanced Diagnosis": {
+  "vi": "Chẩn đoán nâng cao",
+  "en": "Advanced Diagnosis"
+ },
+ "Chẩn đoán nâng cao": {
+  "vi": "Chẩn đoán nâng cao",
+  "en": "Advanced Diagnosis"
+ },
+ "Knowledge Leadership": {
+  "vi": "Dẫn dắt kiến thức",
+  "en": "Knowledge Leadership"
+ },
+ "Dẫn dắt kiến thức": {
+  "vi": "Dẫn dắt kiến thức",
+  "en": "Knowledge Leadership"
+ },
+ "Advanced Calibration": {
+  "vi": "Hiệu chuẩn nâng cao",
+  "en": "Advanced Calibration"
+ },
+ "Hiệu chuẩn nâng cao": {
+  "vi": "Hiệu chuẩn nâng cao",
+  "en": "Advanced Calibration"
+ },
+ "Job Speed": {
+  "vi": "Tốc độ công việc",
+  "en": "Job Speed"
+ },
+ "Tốc độ công việc": {
+  "vi": "Tốc độ công việc",
+  "en": "Job Speed"
+ },
+ "Documentation": {
+  "vi": "Tài liệu",
+  "en": "Documentation"
+ },
+ "Tài liệu": {
+  "vi": "Tài liệu",
+  "en": "Documentation"
+ },
+ "Self-Problem Solving": {
+  "vi": "Tự xử lý vấn đề",
+  "en": "Self-Problem Solving"
+ },
+ "Tự xử lý vấn đề": {
+  "vi": "Tự xử lý vấn đề",
+  "en": "Self-Problem Solving"
+ },
+ "Reporting Quality": {
+  "vi": "Chất lượng báo cáo",
+  "en": "Reporting Quality"
+ },
+ "Chất lượng báo cáo": {
+  "vi": "Chất lượng báo cáo",
+  "en": "Reporting Quality"
+ },
+ "Proactiveness": {
+  "vi": "Chủ động",
+  "en": "Proactiveness"
+ },
+ "Chủ động": {
+  "vi": "Chủ động",
+  "en": "Proactiveness"
+ },
+ "Execution vs standard time": {
+  "vi": "Thực hiện so với thời gian chuẩn",
+  "en": "Execution vs standard time"
+ },
+ "Thực hiện so với thời gian chuẩn": {
+  "vi": "Thực hiện so với thời gian chuẩn",
+  "en": "Execution vs standard time"
+ },
+ "Ability to find & use manuals": {
+  "vi": "Khả năng tìm và dùng tài liệu",
+  "en": "Ability to find & use manuals"
+ },
+ "Khả năng tìm và dùng tài liệu": {
+  "vi": "Khả năng tìm và dùng tài liệu",
+  "en": "Ability to find & use manuals"
+ },
+ "Resolves issues independently": {
+  "vi": "Tự giải quyết sự cố",
+  "en": "Resolves issues independently"
+ },
+ "Tự giải quyết sự cố": {
+  "vi": "Tự giải quyết sự cố",
+  "en": "Resolves issues independently"
+ },
+ "Accuracy & completeness": {
+  "vi": "Chính xác và đầy đủ",
+  "en": "Accuracy & completeness"
+ },
+ "Chính xác và đầy đủ": {
+  "vi": "Chính xác và đầy đủ",
+  "en": "Accuracy & completeness"
+ },
+ "Learns/acts without being told": {
+  "vi": "Tự học / tự làm không cần nhắc",
+  "en": "Learns/acts without being told"
+ },
+ "Tự học / tự làm không cần nhắc": {
+  "vi": "Tự học / tự làm không cần nhắc",
+  "en": "Learns/acts without being told"
+ },
+ "Chuyên môn": {
+  "vi": "Chuyên môn",
+  "en": "Professional"
+ },
+ "Giao tiếp": {
+  "vi": "Giao tiếp",
+  "en": "Communication"
+ },
+ "Kỷ luật": {
+  "vi": "Kỷ luật",
+  "en": "Discipline"
+ },
+ "Attitude — Chuyên môn · Giao tiếp · Kỷ luật": {
+  "vi": "Attitude — Chuyên môn · Giao tiếp · Kỷ luật",
+  "en": "Attitude — Professional · Communication · Discipline"
+ },
+ "Customer Communication": {
+  "vi": "Giao tiếp khách / site",
+  "en": "Customer Communication"
+ },
+ "Giao tiếp khách / site": {
+  "vi": "Giao tiếp khách / site",
+  "en": "Customer Communication"
+ },
+ "Clear & respectful with customer/site": {
+  "vi": "Rõ ràng, tôn trọng với khách/site",
+  "en": "Clear & respectful with customer/site"
+ },
+ "Rõ ràng, tôn trọng với khách/site": {
+  "vi": "Rõ ràng, tôn trọng với khách/site",
+  "en": "Clear & respectful with customer/site"
+ },
+ "Team Coordination": {
+  "vi": "Phối hợp team",
+  "en": "Team Coordination"
+ },
+ "Phối hợp team": {
+  "vi": "Phối hợp team",
+  "en": "Team Coordination"
+ },
+ "Updates and asks teammates in time": {
+  "vi": "Báo cáo / hỏi kịp đồng nghiệp",
+  "en": "Updates and asks teammates in time"
+ },
+ "Báo cáo / hỏi kịp đồng nghiệp": {
+  "vi": "Báo cáo / hỏi kịp đồng nghiệp",
+  "en": "Updates and asks teammates in time"
+ },
+ "Info Handover": {
+  "vi": "Bàn giao thông tin",
+  "en": "Info Handover"
+ },
+ "Bàn giao thông tin": {
+  "vi": "Bàn giao thông tin",
+  "en": "Info Handover"
+ },
+ "Hands over enough context": {
+  "vi": "Truyền đạt đủ khi giao ca / nhờ việc",
+  "en": "Hands over enough context"
+ },
+ "Truyền đạt đủ khi giao ca / nhờ việc": {
+  "vi": "Truyền đạt đủ khi giao ca / nhờ việc",
+  "en": "Hands over enough context"
+ },
+ "SOP & Safety": {
+  "vi": "Tuân thủ SOP / an toàn",
+  "en": "SOP & Safety"
+ },
+ "Tuân thủ SOP / an toàn": {
+  "vi": "Tuân thủ SOP / an toàn",
+  "en": "SOP & Safety"
+ },
+ "Follows process and safety rules": {
+  "vi": "Làm đúng quy trình và an toàn",
+  "en": "Follows process and safety rules"
+ },
+ "Làm đúng quy trình và an toàn": {
+  "vi": "Làm đúng quy trình và an toàn",
+  "en": "Follows process and safety rules"
+ },
+ "Punctuality & Commitment": {
+  "vi": "Đúng giờ / cam kết",
+  "en": "Punctuality & Commitment"
+ },
+ "Đúng giờ / cam kết": {
+  "vi": "Đúng giờ / cam kết",
+  "en": "Punctuality & Commitment"
+ },
+ "On time and keeps deadlines": {
+  "vi": "Đến đúng giờ, giữ deadline",
+  "en": "On time and keeps deadlines"
+ },
+ "Đến đúng giờ, giữ deadline": {
+  "vi": "Đến đúng giờ, giữ deadline",
+  "en": "On time and keeps deadlines"
+ },
+ "💚 Attitude chi tiết (CM · GT · KL)": {
+  "vi": "💚 Attitude chi tiết (CM · GT · KL)",
+  "en": "💚 Attitude detail (CM · GT · KL)"
+ },
+ "🎫 Issues": {
+  "vi": "🎫 Issues",
+  "en": "🎫 Issues"
+ },
+ "Tên khách hàng": {
+  "vi": "Tên khách hàng",
+  "en": "Customer name"
+ },
+ "Tiêu đề case": {
+  "vi": "Tiêu đề case",
+  "en": "Case title"
+ },
+ "Khách hàng": {
+  "vi": "Khách hàng",
+  "en": "Customer"
+ },
+ "Thiết bị": {
+  "vi": "Thiết bị",
+  "en": "Devices"
+ },
+ "+ Thiết bị": {
+  "vi": "+ Thiết bị",
+  "en": "+ Device"
+ },
+ "+ Khách hàng": {
+  "vi": "+ Khách hàng",
+  "en": "+ Customer"
+ },
+ "+ Activity": {
+  "vi": "+ Activity",
+  "en": "+ Activity"
+ },
+ "Chưa có khách hàng": {
+  "vi": "Chưa có khách hàng",
+  "en": "No customers yet"
+ },
+ "Chọn khách hàng": {
+  "vi": "Chọn khách hàng",
+  "en": "Select a customer"
+ },
+ "Chọn một case để xem chi tiết": {
+  "vi": "Chọn một case để xem chi tiết",
+  "en": "Select a case to view details"
+ },
+ "Tìm khách hàng / case…": {
+  "vi": "Tìm khách hàng / case…",
+  "en": "Search customer / case…"
+ },
+ "↻ Đồng bộ dữ liệu cũ": {
+  "vi": "↻ Đồng bộ dữ liệu cũ",
+  "en": "↻ Sync old data"
+ },
+ "Đã đồng bộ. Dữ liệu đang online được giữ; chỉ thêm mục chưa có.": {
+  "vi": "Đã đồng bộ. Dữ liệu đang online được giữ; chỉ thêm mục chưa có.",
+  "en": "Synced. Existing online data was kept; only missing items were added."
+ },
+ "Nội dung activity": {
+  "vi": "Nội dung activity",
+  "en": "Activity details"
+ },
+ "Kết quả": {
+  "vi": "Kết quả",
+  "en": "Result"
+ },
+ "(Không có tiêu đề)": {
+  "vi": "(Không có tiêu đề)",
+  "en": "(Untitled)"
+ },
+ "% Target TB": {
+  "vi": "% Target TB",
+  "en": "Avg % Target"
+ },
+ "(bạn đã đồng ý — bấm lại để hủy)": {
+  "vi": "(bạn đã đồng ý — bấm lại để hủy)",
+  "en": "(you agreed — click again to cancel)"
+ },
+ "(chưa có số)": {
+  "vi": "(chưa có số)",
+  "en": "(no number)"
+ },
+ "(chưa đặt tên)": {
+  "vi": "(chưa đặt tên)",
+  "en": "(untitled)"
+ },
+ "(trạng thái tự cập nhật khi nhập Excel)": {
+  "vi": "(trạng thái tự cập nhật khi nhập Excel)",
+  "en": "(status updates automatically on Excel import)"
+ },
+ "+{n} job mới (Pending)": {
+  "vi": "+{n} job mới (Pending)",
+  "en": "+{n} new jobs (Pending)"
+ },
+ "/10 · đợt mới nhất": {
+  "vi": "/10 · đợt mới nhất",
+  "en": "/10 · latest"
+ },
+ "Action đã xóa": {
+  "vi": "Action đã xóa",
+  "en": "Deleted actions"
+ },
+ "Activity mới": {
+  "vi": "Activity mới",
+  "en": "New activity"
+ },
+ "Anh sửa thử thoải mái; thay đổi không lưu lên cloud và mất khi tải lại trang.": {
+  "vi": "Anh sửa thử thoải mái; thay đổi không lưu lên cloud và mất khi tải lại trang.",
+  "en": "Feel free to try edits; changes are not saved to the cloud and are lost on reload."
+ },
+ "Assess / Chấm điểm": {
+  "vi": "Assess / Chấm điểm",
+  "en": "Assess"
+ },
+ "Báo cáo": {
+  "vi": "Báo cáo",
+  "en": "Report"
+ },
+ "Bạn là người cuối cùng đồng ý — hội thoại và toàn bộ tin nhắn sẽ bị xóa. Tiếp tục?": {
+  "vi": "Bạn là người cuối cùng đồng ý — hội thoại và toàn bộ tin nhắn sẽ bị xóa. Tiếp tục?",
+  "en": "You are the last to agree — the conversation and all its messages will be deleted. Continue?"
+ },
+ "Bản xem thử v2 · chỉ đọc.": {
+  "vi": "Bản xem thử v2 · chỉ đọc.",
+  "en": "v2 preview · read-only."
+ },
+ "Bấm vào tên để đổi · thùng rác / X để xóa · mọi thay đổi tự lưu.": {
+  "vi": "Bấm vào tên để đổi · thùng rác / X để xóa · mọi thay đổi tự lưu.",
+  "en": "Click a name to rename · bin / X to delete · changes save automatically."
+ },
+ "Bắt đầu": {
+  "vi": "Bắt đầu",
+  "en": "Start"
+ },
+ "Bắt đầu vòng mới": {
+  "vi": "Bắt đầu vòng mới",
+  "en": "Start new cycle"
+ },
+ "Bỏ chọn": {
+  "vi": "Bỏ chọn",
+  "en": "Clear"
+ },
+ "Bỏ chọn tất cả": {
+  "vi": "Bỏ chọn tất cả",
+  "en": "Deselect all"
+ },
+ "Bỏ file": {
+  "vi": "Bỏ file",
+  "en": "Remove file"
+ },
+ "Bỏ lọc": {
+  "vi": "Bỏ lọc",
+  "en": "Clear filters"
+ },
+ "Bỏ lọc cột": {
+  "vi": "Bỏ lọc cột",
+  "en": "Clear column filters"
+ },
+ "Bỏ qua app_users: danh sách hiện tại có nhiều tài khoản hơn file.": {
+  "vi": "Bỏ qua app_users: danh sách hiện tại có nhiều tài khoản hơn file.",
+  "en": "Skipping app_users: the current list has more accounts than the file."
+ },
+ "CHAT RIÊNG": {
+  "vi": "CHAT RIÊNG",
+  "en": "DIRECT MESSAGES"
+ },
+ "Cao hơn = tốt": {
+  "vi": "Cao hơn = tốt",
+  "en": "Higher = better"
+ },
+ "Cao hơn = tốt hơn": {
+  "vi": "Cao hơn = tốt hơn",
+  "en": "Higher = better"
+ },
+ "Case mới": {
+  "vi": "Case mới",
+  "en": "New case"
+ },
+ "Chi tiết từng đợt": {
+  "vi": "Chi tiết từng đợt",
+  "en": "Assessment details"
+ },
+ "Chu kỳ PDCA": {
+  "vi": "Chu kỳ PDCA",
+  "en": "PDCA cycle"
+ },
+ "Chung": {
+  "vi": "Chung",
+  "en": "Overall"
+ },
+ "Chuyển sang {ph}": {
+  "vi": "Chuyển sang {ph}",
+  "en": "Advance to {ph}"
+ },
+ "Chèn hình từ máy": {
+  "vi": "Chèn hình từ máy",
+  "en": "Insert image from device"
+ },
+ "Chưa chọn skill nào — chọn SBU / Level / Category hoặc mở danh sách skill.": {
+  "vi": "Chưa chọn skill nào — chọn SBU / Level / Category hoặc mở danh sách skill.",
+  "en": "No skill selected — choose SBU / Level / Category or open the skill list."
+ },
+ "Chưa có KPI": {
+  "vi": "Chưa có KPI",
+  "en": "No KPIs yet"
+ },
+ "Chưa có KPI cho năm {y}": {
+  "vi": "Chưa có KPI cho năm {y}",
+  "en": "No KPIs for {y}"
+ },
+ "Chưa có action": {
+  "vi": "Chưa có action",
+  "en": "No actions yet"
+ },
+ "Chưa có activity": {
+  "vi": "Chưa có activity",
+  "en": "No activities yet"
+ },
+ "Chưa có dữ liệu để sao lưu": {
+  "vi": "Chưa có dữ liệu để sao lưu",
+  "en": "No data to back up"
+ },
+ "Chưa có dự án PDCA nào": {
+  "vi": "Chưa có dự án PDCA nào",
+  "en": "No PDCA projects yet"
+ },
+ "Chưa có ghi chú. Bấm Thêm ghi chú.": {
+  "vi": "Chưa có ghi chú. Bấm Thêm ghi chú.",
+  "en": "No notes yet. Click Add note."
+ },
+ "Chưa có job. Nhập file Excel xuất từ SharePoint (mở .iqy bằng Excel → Save as .xlsx).": {
+  "vi": "Chưa có job. Nhập file Excel xuất từ SharePoint (mở .iqy bằng Excel → Save as .xlsx).",
+  "en": "No jobs yet. Import the Excel file exported from SharePoint (open the .iqy in Excel → Save as .xlsx)."
+ },
+ "Chưa có kế hoạch từ Plan — quay lại Plan để thêm.": {
+  "vi": "Chưa có kế hoạch từ Plan — quay lại Plan để thêm.",
+  "en": "No plans from Plan — go back to Plan to add some."
+ },
+ "Chưa có link Case": {
+  "vi": "Chưa có link Case",
+  "en": "No case link yet"
+ },
+ "Chưa có mục nào.": {
+  "vi": "Chưa có mục nào.",
+  "en": "No items yet."
+ },
+ "Chưa có mục từ Do.": {
+  "vi": "Chưa có mục từ Do.",
+  "en": "No items from Do."
+ },
+ "Chưa có thiết bị": {
+  "vi": "Chưa có thiết bị",
+  "en": "No devices yet"
+ },
+ "Chưa có thành viên trong Team": {
+  "vi": "Chưa có thành viên trong Team",
+  "en": "No team members"
+ },
+ "Chưa có thành viên trong danh sách Team.": {
+  "vi": "Chưa có thành viên trong danh sách Team.",
+  "en": "No members in the team list."
+ },
+ "Chưa có thông báo": {
+  "vi": "Chưa có thông báo",
+  "en": "No notifications"
+ },
+ "Chưa có tin nhắn. Gõ bên dưới · Enter để gửi · Shift+Enter xuống dòng.": {
+  "vi": "Chưa có tin nhắn. Gõ bên dưới · Enter để gửi · Shift+Enter xuống dòng.",
+  "en": "No messages yet. Type below · Enter to send · Shift+Enter for new line."
+ },
+ "Chưa có tài khoản khác — tạo thêm user trong Cài đặt": {
+  "vi": "Chưa có tài khoản khác — tạo thêm user trong Cài đặt",
+  "en": "No other accounts — add users in Settings"
+ },
+ "Chưa có tài khoản nào.": {
+  "vi": "Chưa có tài khoản nào.",
+  "en": "No accounts yet."
+ },
+ "Chưa có điểm khôi phục. Sau khi import / sửa Pending Job, app sẽ tự lưu.": {
+  "vi": "Chưa có điểm khôi phục. Sau khi import / sửa Pending Job, app sẽ tự lưu.",
+  "en": "No restore points yet. The app saves them automatically after imports / edits."
+ },
+ "Chưa có đợt chấm điểm nào.": {
+  "vi": "Chưa có đợt chấm điểm nào.",
+  "en": "No assessment sessions yet."
+ },
+ "Chưa import Excel": {
+  "vi": "Chưa import Excel",
+  "en": "No Excel import yet"
+ },
+ "Chưa đổi lần nào thì PIN mặc định vẫn dùng. PIN chỉ được lưu để tương thích bản cũ; đăng nhập dùng tài khoản.": {
+  "vi": "Chưa đổi lần nào thì PIN mặc định vẫn dùng. PIN chỉ được lưu để tương thích bản cũ; đăng nhập dùng tài khoản.",
+  "en": "If never changed, the default PIN applies. The PIN is only stored for compatibility with the old version; sign-in uses accounts."
+ },
+ "Chấm điểm": {
+  "vi": "Chấm điểm",
+  "en": "Assess"
+ },
+ "Chấm điểm kỹ năng": {
+  "vi": "Chấm điểm kỹ năng",
+  "en": "Skill scoring"
+ },
+ "Chấm điểm lần đầu": {
+  "vi": "Chấm điểm lần đầu",
+  "en": "Score for the first time"
+ },
+ "Chế độ xem — cần quyền Sửa Assess để tạo đợt và nhập điểm": {
+  "vi": "Chế độ xem — cần quyền Sửa Assess để tạo đợt và nhập điểm",
+  "en": "View only — Assess edit permission needed to create sessions and enter scores"
+ },
+ "Chế độ xem — cần quyền Tiến độ để xóa đợt chấm": {
+  "vi": "Chế độ xem — cần quyền Tiến độ để xóa đợt chấm",
+  "en": "View only — Progress permission needed to delete assessments"
+ },
+ "Chọn file .xlsx": {
+  "vi": "Chọn file .xlsx",
+  "en": "Choose .xlsx file"
+ },
+ "Chọn file…": {
+  "vi": "Chọn file…",
+  "en": "Choose file…"
+ },
+ "Chọn hết": {
+  "vi": "Chọn hết",
+  "en": "Select all"
+ },
+ "Chọn hội thoại bên trái trước": {
+  "vi": "Chọn hội thoại bên trái trước",
+  "en": "Pick a conversation on the left first"
+ },
+ "Chọn một job để xem chi tiết và action": {
+  "vi": "Chọn một job để xem chi tiết và action",
+  "en": "Select a job to see details and actions"
+ },
+ "Chọn một pending job, hoặc import Excel": {
+  "vi": "Chọn một pending job, hoặc import Excel",
+  "en": "Select a pending job, or import Excel"
+ },
+ "Chọn một tài khoản để đặt lại mật khẩu và phân quyền.": {
+  "vi": "Chọn một tài khoản để đặt lại mật khẩu và phân quyền.",
+  "en": "Select an account to reset its password and set permissions."
+ },
+ "Chọn skill → xếp người điểm cao → thấp (ai phù hợp đi job).": {
+  "vi": "Chọn skill → xếp người điểm cao → thấp (ai phù hợp đi job).",
+  "en": "Pick skills → people ranked high → low (who fits the job)."
+ },
+ "Chọn điểm (bấm đúp để gõ số)": {
+  "vi": "Chọn điểm (bấm đúp để gõ số)",
+  "en": "Pick a score (double-click to type)"
+ },
+ "Chọn điểm khôi phục để đưa Pending Job về trước đó": {
+  "vi": "Chọn điểm khôi phục để đưa Pending Job về trước đó",
+  "en": "Pick a restore point to roll Pending Job back"
+ },
+ "Cloud (Firebase)": {
+  "vi": "Cloud (Firebase)",
+  "en": "Cloud (Firebase)"
+ },
+ "Cloud đã kết nối": {
+  "vi": "Cloud đã kết nối",
+  "en": "Cloud connected"
+ },
+ "Conversation / Chat": {
+  "vi": "Conversation / Chat",
+  "en": "Conversation / Chat"
+ },
+ "Ctrl+Enter để lưu": {
+  "vi": "Ctrl+Enter để lưu",
+  "en": "Ctrl+Enter to save"
+ },
+ "Cài đặt": {
+  "vi": "Cài đặt",
+  "en": "Settings"
+ },
+ "Các mục cấu hình khác chỉ admin thấy.": {
+  "vi": "Các mục cấu hình khác chỉ admin thấy.",
+  "en": "Other settings are visible to admins only."
+ },
+ "Các mục sau sẽ bị GHI ĐÈ toàn bộ": {
+  "vi": "Các mục sau sẽ bị GHI ĐÈ toàn bộ",
+  "en": "These sections will be fully OVERWRITTEN"
+ },
+ "Các nhóm menu": {
+  "vi": "Các nhóm menu",
+  "en": "Menu groups"
+ },
+ "Các vòng đã lưu (xem lại)": {
+  "vi": "Các vòng đã lưu (xem lại)",
+  "en": "Saved cycles (review)"
+ },
+ "Cách dùng chung": {
+  "vi": "Cách dùng chung",
+  "en": "General use"
+ },
+ "Có thay đổi chưa lưu.": {
+  "vi": "Có thay đổi chưa lưu.",
+  "en": "You have unsaved changes."
+ },
+ "Có thể dán ảnh trực tiếp (Ctrl+V)": {
+  "vi": "Có thể dán ảnh trực tiếp (Ctrl+V)",
+  "en": "You can paste images directly (Ctrl+V)"
+ },
+ "Có điểm chưa lưu. Bỏ các thay đổi này?": {
+  "vi": "Có điểm chưa lưu. Bỏ các thay đổi này?",
+  "en": "There are unsaved scores. Discard these changes?"
+ },
+ "Công việc": {
+  "vi": "Công việc",
+  "en": "Work"
+ },
+ "Cả năm {y}": {
+  "vi": "Cả năm {y}",
+  "en": "Full year {y}"
+ },
+ "Cả team": {
+  "vi": "Cả team",
+  "en": "All team"
+ },
+ "Cấu hình cột": {
+  "vi": "Cấu hình cột",
+  "en": "Columns"
+ },
+ "Cấu trúc kỹ năng từ Excel": {
+  "vi": "Cấu trúc kỹ năng từ Excel",
+  "en": "Skill structure from Excel"
+ },
+ "Cần tài khoản admin để đặt lại mật khẩu cho người khác.": {
+  "vi": "Cần tài khoản admin để đặt lại mật khẩu cho người khác.",
+  "en": "An admin account is needed to reset someone else's password."
+ },
+ "Cần đăng nhập": {
+  "vi": "Cần đăng nhập",
+  "en": "Sign in required"
+ },
+ "Cần đăng nhập để gửi tin": {
+  "vi": "Cần đăng nhập để gửi tin",
+  "en": "Sign in to send messages"
+ },
+ "Cột": {
+  "vi": "Cột",
+  "en": "Columns"
+ },
+ "Danh sách": {
+  "vi": "Danh sách",
+  "en": "List"
+ },
+ "Danh sách case": {
+  "vi": "Danh sách case",
+  "en": "Case list"
+ },
+ "Danh sách dự án": {
+  "vi": "Danh sách dự án",
+  "en": "Project list"
+ },
+ "Danh sách job": {
+  "vi": "Danh sách job",
+  "en": "Job list"
+ },
+ "Dán link thư mục chứa ảnh / file của case": {
+  "vi": "Dán link thư mục chứa ảnh / file của case",
+  "en": "Paste the link to the folder with the case's photos / files"
+ },
+ "Dữ liệu hiện tại sẽ được lưu thành điểm khôi phục.": {
+  "vi": "Dữ liệu hiện tại sẽ được lưu thành điểm khôi phục.",
+  "en": "Current data will be saved as a restore point."
+ },
+ "Dữ liệu mẫu": {
+  "vi": "Dữ liệu mẫu",
+  "en": "Sample data"
+ },
+ "Dự án PDCA": {
+  "vi": "Dự án PDCA",
+  "en": "PDCA projects"
+ },
+ "Dự án PDCA mới": {
+  "vi": "Dự án PDCA mới",
+  "en": "New PDCA project"
+ },
+ "Dự án mới": {
+  "vi": "Dự án mới",
+  "en": "New project"
+ },
+ "Enter gửi · Shift+Enter xuống dòng · số đỏ = tin chưa đọc": {
+  "vi": "Enter gửi · Shift+Enter xuống dòng · số đỏ = tin chưa đọc",
+  "en": "Enter sends · Shift+Enter new line · red number = unread"
+ },
+ "Enter để thêm": {
+  "vi": "Enter để thêm",
+  "en": "Press Enter to add"
+ },
+ "File .iqy: mở bằng Excel → Save as .xlsx rồi nhập Excel tại đây.": {
+  "vi": "File .iqy: mở bằng Excel → Save as .xlsx rồi nhập Excel tại đây.",
+  "en": ".iqy file: open it in Excel → Save as .xlsx, then import the Excel file here."
+ },
+ "File Excel trống": {
+  "vi": "File Excel trống",
+  "en": "Excel file is empty"
+ },
+ "File Excel điểm (tùy chọn)": {
+  "vi": "File Excel điểm (tùy chọn)",
+  "en": "Score Excel file (optional)"
+ },
+ "File không có dữ liệu hữu ích (0 điểm / 0 job / 0 thành viên)": {
+  "vi": "File không có dữ liệu hữu ích (0 điểm / 0 job / 0 thành viên)",
+  "en": "File has no useful data (0 scores / 0 jobs / 0 members)"
+ },
+ "File sao lưu đang mở": {
+  "vi": "File sao lưu đang mở",
+  "en": "Backup file opened"
+ },
+ "File trống": {
+  "vi": "File trống",
+  "en": "Empty file"
+ },
+ "Ghi chú giai đoạn {ph} (không bắt buộc)…": {
+  "vi": "Ghi chú giai đoạn {ph} (không bắt buộc)…",
+  "en": "{ph} phase note (optional)…"
+ },
+ "Ghi chú kết quả…": {
+  "vi": "Ghi chú kết quả…",
+  "en": "Result note…"
+ },
+ "Ghi chú đợt chấm…": {
+  "vi": "Ghi chú đợt chấm…",
+  "en": "Note for this round…"
+ },
+ "Ghi chú đợt {m}": {
+  "vi": "Ghi chú đợt {m}",
+  "en": "Note for {m}"
+ },
+ "Ghi cloud đang BẬT: dữ liệu trên cloud sẽ bị thay.": {
+  "vi": "Ghi cloud đang BẬT: dữ liệu trên cloud sẽ bị thay.",
+  "en": "Cloud writing is ON: cloud data will be replaced."
+ },
+ "Ghi cloud đang tắt: chỉ đổi dữ liệu trong trình duyệt.": {
+  "vi": "Ghi cloud đang tắt: chỉ đổi dữ liệu trong trình duyệt.",
+  "en": "Cloud writing is off: only browser data changes."
+ },
+ "Ghi cloud: đang bật — thay đổi được lưu lên cloud.": {
+  "vi": "Ghi cloud: đang bật — thay đổi được lưu lên cloud.",
+  "en": "Cloud writing: ON — changes are saved to the cloud."
+ },
+ "Ghi cloud: đang tắt — thay đổi chỉ nằm trong trình duyệt, mất khi tải lại trang.": {
+  "vi": "Ghi cloud: đang tắt — thay đổi chỉ nằm trong trình duyệt, mất khi tải lại trang.",
+  "en": "Cloud writing: OFF — changes stay in this browser and are lost on reload."
+ },
+ "Ghi đè các mục có trong file lên dữ liệu hiện tại. Có hỏi xác nhận trước khi ghi.": {
+  "vi": "Ghi đè các mục có trong file lên dữ liệu hiện tại. Có hỏi xác nhận trước khi ghi.",
+  "en": "Overwrites current data with the sections in the file. Asks for confirmation first."
+ },
+ "Gom toàn bộ dữ liệu đang hiển thị (điểm, job, KPI, tài khoản…) vào một file JSON trên máy.": {
+  "vi": "Gom toàn bộ dữ liệu đang hiển thị (điểm, job, KPI, tài khoản…) vào một file JSON trên máy.",
+  "en": "Collects all displayed data (scores, jobs, KPIs, accounts…) into one JSON file on your computer."
+ },
+ "Gợi ý": {
+  "vi": "Gợi ý",
+  "en": "Suggest"
+ },
+ "Gửi": {
+  "vi": "Gửi",
+  "en": "Send"
+ },
+ "Heatmap": {
+  "vi": "Heatmap",
+  "en": "Heatmap"
+ },
+ "Hiện": {
+  "vi": "Hiện",
+  "en": "Show"
+ },
+ "Hoàn thành": {
+  "vi": "Hoàn thành",
+  "en": "Completed"
+ },
+ "Hoàn thành vòng": {
+  "vi": "Hoàn thành vòng",
+  "en": "Complete cycle"
+ },
+ "Hướng dẫn": {
+  "vi": "Hướng dẫn",
+  "en": "Guide"
+ },
+ "Hướng dẫn sử dụng": {
+  "vi": "Hướng dẫn sử dụng",
+  "en": "User guide"
+ },
+ "Hạn (lead-time)": {
+  "vi": "Hạn (lead-time)",
+  "en": "Due date (lead-time)"
+ },
+ "Hạn monitor (để trống nếu không cần)": {
+  "vi": "Hạn monitor (để trống nếu không cần)",
+  "en": "Follow-up deadline (leave empty if not needed)"
+ },
+ "Hội thoại riêng 1-1": {
+  "vi": "Hội thoại riêng 1-1",
+  "en": "Private 1-1 chat"
+ },
+ "Hủy đồng ý xóa": {
+  "vi": "Hủy đồng ý xóa",
+  "en": "Withdraw delete vote"
+ },
+ "Import Excel": {
+  "vi": "Import Excel",
+  "en": "Import Excel"
+ },
+ "Issues": {
+  "vi": "Issues",
+  "en": "Issues"
+ },
+ "Job Completed — chỉ xem lại": {
+  "vi": "Job Completed — chỉ xem lại",
+  "en": "Job Completed — view only"
+ },
+ "Job Note": {
+  "vi": "Job Note",
+  "en": "Job Note"
+ },
+ "Job Note — Cấu hình cột": {
+  "vi": "Job Note — Cấu hình cột",
+  "en": "Job Note — Column settings"
+ },
+ "Job mới": {
+  "vi": "Job mới",
+  "en": "New job"
+ },
+ "KHÔI PHỤC từ file sao lưu?": {
+  "vi": "KHÔI PHỤC từ file sao lưu?",
+  "en": "RESTORE from backup file?"
+ },
+ "KPI": {
+  "vi": "KPI",
+  "en": "KPI"
+ },
+ "KPI cả team": {
+  "vi": "KPI cả team",
+  "en": "Team KPIs"
+ },
+ "Khung kỹ năng": {
+  "vi": "Khung kỹ năng",
+  "en": "Skills framework"
+ },
+ "Khôi phục": {
+  "vi": "Khôi phục",
+  "en": "Restore"
+ },
+ "Khôi phục lên cloud": {
+  "vi": "Khôi phục lên cloud",
+  "en": "Restore to cloud"
+ },
+ "Khôi phục xong nhưng {n} mục ghi cloud lỗi — kiểm tra mạng rồi thử lại.": {
+  "vi": "Khôi phục xong nhưng {n} mục ghi cloud lỗi — kiểm tra mạng rồi thử lại.",
+  "en": "Restore finished but {n} section(s) failed to write to the cloud — check the network and try again."
+ },
+ "Không ai có skill dưới 7 trong phạm vi đang lọc.": {
+  "vi": "Không ai có skill dưới 7 trong phạm vi đang lọc.",
+  "en": "Nobody has a skill below 7 in the current filter."
+ },
+ "Không chọn ai = cả đội.": {
+  "vi": "Không chọn ai = cả đội.",
+  "en": "None selected = whole team."
+ },
+ "Không có case": {
+  "vi": "Không có case",
+  "en": "No cases"
+ },
+ "Không có data để xóa": {
+  "vi": "Không có data để xóa",
+  "en": "No data to delete"
+ },
+ "Không có giá trị": {
+  "vi": "Không có giá trị",
+  "en": "No values"
+ },
+ "Không có job khớp bộ lọc": {
+  "vi": "Không có job khớp bộ lọc",
+  "en": "No jobs match the filters"
+ },
+ "Không có job nào khớp bộ lọc": {
+  "vi": "Không có job nào khớp bộ lọc",
+  "en": "No jobs match the filters"
+ },
+ "Không có kỹ năng nào khớp bộ lọc.": {
+  "vi": "Không có kỹ năng nào khớp bộ lọc.",
+  "en": "No skills match the filter."
+ },
+ "Không có sheet điểm nào trong file.": {
+  "vi": "Không có sheet điểm nào trong file.",
+  "en": "No score sheets found in the file."
+ },
+ "Không có skill nào khớp bộ lọc.": {
+  "vi": "Không có skill nào khớp bộ lọc.",
+  "en": "No skills match the filter."
+ },
+ "Không có thay đổi chưa lưu": {
+  "vi": "Không có thay đổi chưa lưu",
+  "en": "No unsaved changes"
+ },
+ "Không gắn file: đợt mới sao chép điểm của đợt trước để chấm tiếp.": {
+  "vi": "Không gắn file: đợt mới sao chép điểm của đợt trước để chấm tiếp.",
+  "en": "No file: the new session copies scores from the previous session."
+ },
+ "Không khớp tìm kiếm": {
+  "vi": "Không khớp tìm kiếm",
+  "en": "No match"
+ },
+ "Không kết nối được cloud": {
+  "vi": "Không kết nối được cloud",
+  "en": "Cannot connect to cloud"
+ },
+ "Không thấy cột SO Number / Job Description. Tiêu đề:": {
+  "vi": "Không thấy cột SO Number / Job Description. Tiêu đề:",
+  "en": "SO Number / Job Description columns not found. Header:"
+ },
+ "Không tìm thấy hội thoại": {
+  "vi": "Không tìm thấy hội thoại",
+  "en": "Conversation not found"
+ },
+ "Không tải được app Ghi quan sát.": {
+  "vi": "Không tải được app Ghi quan sát.",
+  "en": "Could not load the Observation app."
+ },
+ "Không đọc được file": {
+  "vi": "Không đọc được file",
+  "en": "Cannot read file"
+ },
+ "Không đọc được file Excel.": {
+  "vi": "Không đọc được file Excel.",
+  "en": "Could not read the Excel file."
+ },
+ "Không đọc được điểm trong file — đã tạo đợt trống.": {
+  "vi": "Không đọc được điểm trong file — đã tạo đợt trống.",
+  "en": "Could not read scores from the file — an empty session was created."
+ },
+ "Kế hoạch": {
+  "vi": "Kế hoạch",
+  "en": "Plan item"
+ },
+ "Kết quả KPI": {
+  "vi": "Kết quả KPI",
+  "en": "KPI results"
+ },
+ "Kết thúc": {
+  "vi": "Kết thúc",
+  "en": "End"
+ },
+ "Kỳ": {
+  "vi": "Kỳ",
+  "en": "Period"
+ },
+ "Kỹ năng": {
+  "vi": "Kỹ năng",
+  "en": "Skills"
+ },
+ "Link Case (Drive / SharePoint / folder)": {
+  "vi": "Link Case (Drive / SharePoint / folder)",
+  "en": "Case link (Drive / SharePoint / folder)"
+ },
+ "Loại": {
+  "vi": "Loại",
+  "en": "Type"
+ },
+ "Loại case": {
+  "vi": "Loại case",
+  "en": "Case type"
+ },
+ "Lưu & khóa cả đợt": {
+  "vi": "Lưu & khóa cả đợt",
+  "en": "Save & lock session"
+ },
+ "Lưu & khóa {name}": {
+  "vi": "Lưu & khóa {name}",
+  "en": "Save & lock {name}"
+ },
+ "Lưu và khóa cả đợt \"{label}\"? Sau khi khóa không sửa được nữa, muốn chấm lại phải tạo đợt mới.": {
+  "vi": "Lưu và khóa cả đợt \"{label}\"? Sau khi khóa không sửa được nữa, muốn chấm lại phải tạo đợt mới.",
+  "en": "Save and lock the whole session \"{label}\"? It cannot be edited after locking; create a new session to re-score."
+ },
+ "Lấy SBU từ Skills": {
+  "vi": "Lấy SBU từ Skills",
+  "en": "Sync SBU from Skills"
+ },
+ "Lịch sử sửa": {
+  "vi": "Lịch sử sửa",
+  "en": "Edit history"
+ },
+ "Lọc Status = Job Incomplete": {
+  "vi": "Lọc Status = Job Incomplete",
+  "en": "Filter Status = Job Incomplete"
+ },
+ "Lọc…": {
+  "vi": "Lọc…",
+  "en": "Filter…"
+ },
+ "Lỗi Excel: ": {
+  "vi": "Lỗi Excel: ",
+  "en": "Excel error: "
+ },
+ "Lỗi file": {
+  "vi": "Lỗi file",
+  "en": "File error"
+ },
+ "Lỗi import": {
+  "vi": "Lỗi import",
+  "en": "Import error"
+ },
+ "Lỗi đọc file": {
+  "vi": "Lỗi đọc file",
+  "en": "File read error"
+ },
+ "Mã PIN admin": {
+  "vi": "Mã PIN admin",
+  "en": "Admin PIN"
+ },
+ "Mô tả": {
+  "vi": "Mô tả",
+  "en": "Description"
+ },
+ "Mật khẩu": {
+  "vi": "Mật khẩu",
+  "en": "Password"
+ },
+ "Mật khẩu admin": {
+  "vi": "Mật khẩu admin",
+  "en": "Admin password"
+ },
+ "Mật khẩu hiện tại": {
+  "vi": "Mật khẩu hiện tại",
+  "en": "Current password"
+ },
+ "Mật khẩu mới": {
+  "vi": "Mật khẩu mới",
+  "en": "New password"
+ },
+ "Mật khẩu mới (≥ 4 ký tự)": {
+  "vi": "Mật khẩu mới (≥ 4 ký tự)",
+  "en": "New password (≥ 4 characters)"
+ },
+ "Mọi status": {
+  "vi": "Mọi status",
+  "en": "All statuses"
+ },
+ "Mọi team": {
+  "vi": "Mọi team",
+  "en": "All teams"
+ },
+ "Mọi thiết bị Fixed thì case tự chuyển Fixed.": {
+  "vi": "Mọi thiết bị Fixed thì case tự chuyển Fixed.",
+  "en": "When all devices are Fixed, the case becomes Fixed automatically."
+ },
+ "Mọi đợt đều đã khóa. Tạo đợt mới để chấm tiếp.": {
+  "vi": "Mọi đợt đều đã khóa. Tạo đợt mới để chấm tiếp.",
+  "en": "All sessions are locked. Create a new session to keep scoring."
+ },
+ "Mỗi người một thẻ: các skill dưới {n}, nhóm theo SBU → Level, điểm thấp lên trước.": {
+  "vi": "Mỗi người một thẻ: các skill dưới {n}, nhóm theo SBU → Level, điểm thấp lên trước.",
+  "en": "One card per person: skills below {n}, grouped by SBU → Level, lowest first."
+ },
+ "Mở file sao lưu để xem": {
+  "vi": "Mở file sao lưu để xem",
+  "en": "Open backup file to view"
+ },
+ "Mở file sao lưu để xem?": {
+  "vi": "Mở file sao lưu để xem?",
+  "en": "Open backup file to view?"
+ },
+ "Mục chấm thái độ": {
+  "vi": "Mục chấm thái độ",
+  "en": "Attitude assessment items"
+ },
+ "Mục thái độ": {
+  "vi": "Mục thái độ",
+  "en": "Attitude items"
+ },
+ "NHÓM": {
+  "vi": "NHÓM",
+  "en": "GROUP"
+ },
+ "Nguồn dữ liệu": {
+  "vi": "Nguồn dữ liệu",
+  "en": "Data source"
+ },
+ "Ngày": {
+  "vi": "Ngày",
+  "en": "Date"
+ },
+ "Người cần ưu tiên": {
+  "vi": "Người cần ưu tiên",
+  "en": "People to prioritise"
+ },
+ "Người input": {
+  "vi": "Người input",
+  "en": "Entered by"
+ },
+ "Người nhập": {
+  "vi": "Người nhập",
+  "en": "Entered by"
+ },
+ "Người được chấm": {
+  "vi": "Người được chấm",
+  "en": "People to assess"
+ },
+ "Nhãn": {
+  "vi": "Nhãn",
+  "en": "Label"
+ },
+ "Nhập Excel": {
+  "vi": "Nhập Excel",
+  "en": "Import Excel"
+ },
+ "Nhập cấu trúc kỹ năng": {
+  "vi": "Nhập cấu trúc kỹ năng",
+  "en": "Import skill structure"
+ },
+ "Nhập cấu trúc: thay toàn bộ cây kỹ năng; nếu file có cột tên người thì thay cả danh sách thành viên.": {
+  "vi": "Nhập cấu trúc: thay toàn bộ cây kỹ năng; nếu file có cột tên người thì thay cả danh sách thành viên.",
+  "en": "Import structure: replaces the whole skill tree; if the file has name columns, the member list is replaced too."
+ },
+ "Nhập file JSON từ app cũ; dữ liệu online được giữ, chỉ thêm mục chưa có": {
+  "vi": "Nhập file JSON từ app cũ; dữ liệu online được giữ, chỉ thêm mục chưa có",
+  "en": "Import JSON from the old app; online data is kept, only missing items are added"
+ },
+ "Nhập lại": {
+  "vi": "Nhập lại",
+  "en": "Re-enter"
+ },
+ "Nhập nội dung action": {
+  "vi": "Nhập nội dung action",
+  "en": "Enter the action text"
+ },
+ "Nhập nội dung rồi bấm Gửi": {
+  "vi": "Nhập nội dung rồi bấm Gửi",
+  "en": "Type a message, then click Send"
+ },
+ "Nhập tin nhắn… Enter gửi · Shift+Enter xuống dòng · @tên để giao việc": {
+  "vi": "Nhập tin nhắn… Enter gửi · Shift+Enter xuống dòng · @tên để giao việc",
+  "en": "Type a message… Enter sends · Shift+Enter new line · @name to assign"
+ },
+ "Nhập điểm": {
+  "vi": "Nhập điểm",
+  "en": "Enter scores"
+ },
+ "Nhập điểm từ file? Cấu trúc kỹ năng sẽ được thay bằng cấu trúc trong file.": {
+  "vi": "Nhập điểm từ file? Cấu trúc kỹ năng sẽ được thay bằng cấu trúc trong file.",
+  "en": "Import scores from file? The skill structure will be replaced by the one in the file."
+ },
+ "Nên tải file sao lưu trước khi khôi phục hoặc nhập Excel.": {
+  "vi": "Nên tải file sao lưu trước khi khôi phục hoặc nhập Excel.",
+  "en": "Download a backup before restoring or importing Excel."
+ },
+ "Nếu tài khoản của anh không có trong file, anh sẽ bị đăng xuất.": {
+  "vi": "Nếu tài khoản của anh không có trong file, anh sẽ bị đăng xuất.",
+  "en": "If your account is not in the file, you will be signed out."
+ },
+ "Nội dung": {
+  "vi": "Nội dung",
+  "en": "Content"
+ },
+ "Nội dung thực hiện": {
+  "vi": "Nội dung thực hiện",
+  "en": "Execution details"
+ },
+ "Nội dung…": {
+  "vi": "Nội dung…",
+  "en": "Details…"
+ },
+ "PDCA": {
+  "vi": "PDCA",
+  "en": "PDCA"
+ },
+ "PIN hiện tại": {
+  "vi": "PIN hiện tại",
+  "en": "Current PIN"
+ },
+ "PIN mới (≥ 4 ký tự)": {
+  "vi": "PIN mới (≥ 4 ký tự)",
+  "en": "New PIN (≥ 4 characters)"
+ },
+ "Pending Job": {
+  "vi": "Pending Job",
+  "en": "Pending Job"
+ },
+ "Quan sát Team": {
+  "vi": "Quan sát Team",
+  "en": "Team observations"
+ },
+ "Quay lại": {
+  "vi": "Quay lại",
+  "en": "Back"
+ },
+ "Quyền theo tab": {
+  "vi": "Quyền theo tab",
+  "en": "Permissions per tab"
+ },
+ "Quá hạn": {
+  "vi": "Quá hạn",
+  "en": "Overdue"
+ },
+ "Quá hạn (> 7 ngày)": {
+  "vi": "Quá hạn (> 7 ngày)",
+  "en": "Overdue (> 7 days)"
+ },
+ "Quản lý": {
+  "vi": "Quản lý",
+  "en": "Manage"
+ },
+ "Report CRM: SAP ID · Account · Notes": {
+  "vi": "Report CRM: SAP ID · Account · Notes",
+  "en": "CRM report: SAP ID · Account · Notes"
+ },
+ "Sao lưu / Khôi phục": {
+  "vi": "Sao lưu / Khôi phục",
+  "en": "Backup / Restore"
+ },
+ "Sharepoint Job": {
+  "vi": "Sharepoint Job",
+  "en": "Sharepoint Job"
+ },
+ "Skill nóng (nhiều người yếu)": {
+  "vi": "Skill nóng (nhiều người yếu)",
+  "en": "Hot skills (many people weak)"
+ },
+ "Suggest / Gợi ý": {
+  "vi": "Suggest / Gợi ý",
+  "en": "Suggest"
+ },
+ "Số liệu": {
+  "vi": "Số liệu",
+  "en": "Actual"
+ },
+ "Sửa": {
+  "vi": "Sửa",
+  "en": "Edit"
+ },
+ "Sửa activity": {
+  "vi": "Sửa activity",
+  "en": "Edit activity"
+ },
+ "Sửa case": {
+  "vi": "Sửa case",
+  "en": "Edit case"
+ },
+ "Sửa ghi chú": {
+  "vi": "Sửa ghi chú",
+  "en": "Edit note"
+ },
+ "Sửa job": {
+  "vi": "Sửa job",
+  "en": "Edit job"
+ },
+ "Sửa thông tin job": {
+  "vi": "Sửa thông tin job",
+  "en": "Edit job info"
+ },
+ "TB": {
+  "vi": "TB",
+  "en": "Avg"
+ },
+ "Tab": {
+  "vi": "Tab",
+  "en": "Tab"
+ },
+ "Team TB": {
+  "vi": "Team TB",
+  "en": "Team avg"
+ },
+ "Thay toàn bộ cây kỹ năng bằng cấu trúc trong file?": {
+  "vi": "Thay toàn bộ cây kỹ năng bằng cấu trúc trong file?",
+  "en": "Replace the whole skill tree with the structure in this file?"
+ },
+ "Theo Level": {
+  "vi": "Theo Level",
+  "en": "By level"
+ },
+ "Theo SBU": {
+  "vi": "Theo SBU",
+  "en": "By SBU"
+ },
+ "Theo người": {
+  "vi": "Theo người",
+  "en": "By person"
+ },
+ "Theo đợt chấm": {
+  "vi": "Theo đợt chấm",
+  "en": "By assessment"
+ },
+ "Thành viên": {
+  "vi": "Thành viên",
+  "en": "Members"
+ },
+ "Thành viên & kỹ năng": {
+  "vi": "Thành viên & kỹ năng",
+  "en": "Members & skills"
+ },
+ "Thái độ": {
+  "vi": "Thái độ",
+  "en": "Attitude"
+ },
+ "Thái độ & Hành vi": {
+  "vi": "Thái độ & Hành vi",
+  "en": "Attitude & behaviour"
+ },
+ "Thái độ từng người (CM · GT · KL)": {
+  "vi": "Thái độ từng người (CM · GT · KL)",
+  "en": "Attitude per person (CM · GT · KL)"
+ },
+ "Thái độ — Chuyên môn · Giao tiếp · Kỷ luật": {
+  "vi": "Thái độ — Chuyên môn · Giao tiếp · Kỷ luật",
+  "en": "Attitude — Expertise · Communication · Discipline"
+ },
+ "Thêm KPI": {
+  "vi": "Thêm KPI",
+  "en": "Add KPI"
+ },
+ "Thêm SBU mới (vd: Vision System)…": {
+  "vi": "Thêm SBU mới (vd: Vision System)…",
+  "en": "Add new SBU (e.g. Vision System)…"
+ },
+ "Thêm action": {
+  "vi": "Thêm action",
+  "en": "Add action"
+ },
+ "Thêm action tiếp theo cho vòng PDCA sau…": {
+  "vi": "Thêm action tiếp theo cho vòng PDCA sau…",
+  "en": "Add a next action for the next PDCA cycle…"
+ },
+ "Thêm category vào {l}…": {
+  "vi": "Thêm category vào {l}…",
+  "en": "Add category to {l}…"
+ },
+ "Thêm ghi chú": {
+  "vi": "Thêm ghi chú",
+  "en": "Add note"
+ },
+ "Thêm job": {
+  "vi": "Thêm job",
+  "en": "Add job"
+ },
+ "Thêm khách hàng": {
+  "vi": "Thêm khách hàng",
+  "en": "Add customer"
+ },
+ "Thêm kế hoạch sẽ thực hiện…": {
+  "vi": "Thêm kế hoạch sẽ thực hiện…",
+  "en": "Add a plan to carry out…"
+ },
+ "Thêm option…": {
+  "vi": "Thêm option…",
+  "en": "Add option…"
+ },
+ "Thêm pending job": {
+  "vi": "Thêm pending job",
+  "en": "Add pending job"
+ },
+ "Thêm skill…": {
+  "vi": "Thêm skill…",
+  "en": "Add skill…"
+ },
+ "Thêm thành viên…": {
+  "vi": "Thêm thành viên…",
+  "en": "Add member…"
+ },
+ "Thông báo": {
+  "vi": "Thông báo",
+  "en": "Notifications"
+ },
+ "Tin nhắn hiện với mọi tài khoản đã đăng nhập": {
+  "vi": "Tin nhắn hiện với mọi tài khoản đã đăng nhập",
+  "en": "Messages are visible to all signed-in accounts"
+ },
+ "Tiêu đề": {
+  "vi": "Tiêu đề",
+  "en": "Title"
+ },
+ "Tiến độ": {
+  "vi": "Tiến độ",
+  "en": "Progress"
+ },
+ "Tiến độ (xóa session)": {
+  "vi": "Tiến độ (xóa session)",
+  "en": "Progress (delete session)"
+ },
+ "Tiến độ chung": {
+  "vi": "Tiến độ chung",
+  "en": "Overall progress"
+ },
+ "Toàn đội": {
+  "vi": "Toàn đội",
+  "en": "Whole team"
+ },
+ "Trang sẽ hiện dữ liệu trong file thay cho dữ liệu cloud. KHÔNG ghi gì lên cloud. Tải lại trang để quay về dữ liệu cloud.": {
+  "vi": "Trang sẽ hiện dữ liệu trong file thay cho dữ liệu cloud. KHÔNG ghi gì lên cloud. Tải lại trang để quay về dữ liệu cloud.",
+  "en": "The page will show the file's data instead of cloud data. NOTHING is written to the cloud. Reload the page to return to cloud data."
+ },
+ "Trao đổi": {
+  "vi": "Trao đổi",
+  "en": "Chat"
+ },
+ "Trọng số": {
+  "vi": "Trọng số",
+  "en": "Weight"
+ },
+ "Trọng số %": {
+  "vi": "Trọng số %",
+  "en": "Weight %"
+ },
+ "Trọng tâm (SBU / skill / vấn đề)": {
+  "vi": "Trọng tâm (SBU / skill / vấn đề)",
+  "en": "Focus (SBU / skill / issue)"
+ },
+ "Tài khoản": {
+  "vi": "Tài khoản",
+  "en": "Account"
+ },
+ "Tài khoản & phân quyền": {
+  "vi": "Tài khoản & phân quyền",
+  "en": "Accounts & permissions"
+ },
+ "Tài khoản admin": {
+  "vi": "Tài khoản admin",
+  "en": "Admin account"
+ },
+ "Tài khoản cần đặt lại": {
+  "vi": "Tài khoản cần đặt lại",
+  "en": "Account to reset"
+ },
+ "Tài khoản của tôi": {
+  "vi": "Tài khoản của tôi",
+  "en": "My account"
+ },
+ "Tên dự án *": {
+  "vi": "Tên dự án *",
+  "en": "Project title *"
+ },
+ "Tên đăng nhập": {
+  "vi": "Tên đăng nhập",
+  "en": "Username"
+ },
+ "Tìm SO / account / assigned…": {
+  "vi": "Tìm SO / account / assigned…",
+  "en": "Search SO / account / assigned…"
+ },
+ "Tìm WO / ship to / territory…": {
+  "vi": "Tìm WO / ship to / territory…",
+  "en": "Search WO / ship to / territory…"
+ },
+ "Tìm kiếm…": {
+  "vi": "Tìm kiếm…",
+  "en": "Search…"
+ },
+ "Tìm trong danh sách...": {
+  "vi": "Tìm trong danh sách...",
+  "en": "Search list..."
+ },
+ "Tìm tài khoản…": {
+  "vi": "Tìm tài khoản…",
+  "en": "Find account…"
+ },
+ "Tóm tắt — ưu tiên training": {
+  "vi": "Tóm tắt — ưu tiên training",
+  "en": "Summary — training priorities"
+ },
+ "Tạo": {
+  "vi": "Tạo",
+  "en": "Create"
+ },
+ "Tạo case": {
+  "vi": "Tạo case",
+  "en": "Create case"
+ },
+ "Tạo dự án": {
+  "vi": "Tạo dự án",
+  "en": "Create project"
+ },
+ "Tạo dự án để theo dõi cải tiến theo vòng Plan → Do → Check → Action": {
+  "vi": "Tạo dự án để theo dõi cải tiến theo vòng Plan → Do → Check → Action",
+  "en": "Create a project to track improvement through Plan → Do → Check → Action"
+ },
+ "Tạo job": {
+  "vi": "Tạo job",
+  "en": "Create job"
+ },
+ "Tạo đợt": {
+  "vi": "Tạo đợt",
+  "en": "Create session"
+ },
+ "Tạo đợt chấm mới": {
+  "vi": "Tạo đợt chấm mới",
+  "en": "New assessment session"
+ },
+ "Tạo đợt mới": {
+  "vi": "Tạo đợt mới",
+  "en": "New session"
+ },
+ "Tải file": {
+  "vi": "Tải file",
+  "en": "Download"
+ },
+ "Tải file sao lưu JSON": {
+  "vi": "Tải file sao lưu JSON",
+  "en": "Download JSON backup"
+ },
+ "Tất cả các đợt": {
+  "vi": "Tất cả các đợt",
+  "en": "All sessions"
+ },
+ "Tối đa 10 điểm, tự lưu trước khi import / sửa / xóa. Xếp theo số WO nhiều nhất. Bấm một dòng để khôi phục.": {
+  "vi": "Tối đa 10 điểm, tự lưu trước khi import / sửa / xóa. Xếp theo số WO nhiều nhất. Bấm một dòng để khôi phục.",
+  "en": "Up to 10 points, saved automatically before import / edit / delete. Sorted by most WOs. Click a row to restore."
+ },
+ "Tổng ({n} skill)": {
+  "vi": "Tổng ({n} skill)",
+  "en": "Total ({n} skills)"
+ },
+ "Tổng quan": {
+  "vi": "Tổng quan",
+  "en": "Dashboard"
+ },
+ "Tổng quan / Dashboard": {
+  "vi": "Tổng quan / Dashboard",
+  "en": "Dashboard"
+ },
+ "Tổng trọng số": {
+  "vi": "Tổng trọng số",
+  "en": "Total weight"
+ },
+ "Từng skill": {
+  "vi": "Từng skill",
+  "en": "Per skill"
+ },
+ "Tự tính điểm cả team": {
+  "vi": "Tự tính điểm cả team",
+  "en": "Auto-score whole team"
+ },
+ "Vai trò admin: thấy và sửa được tất cả, kể cả Cài đặt.": {
+  "vi": "Vai trò admin: thấy và sửa được tất cả, kể cả Cài đặt.",
+  "en": "Admin role: can see and edit everything, including Settings."
+ },
+ "Vòng": {
+  "vi": "Vòng",
+  "en": "Cycle"
+ },
+ "Vòng hiện tại #{n}": {
+  "vi": "Vòng hiện tại #{n}",
+  "en": "Current cycle #{n}"
+ },
+ "Vòng {n}": {
+  "vi": "Vòng {n}",
+  "en": "Cycle {n}"
+ },
+ "Vòng {n} đã hoàn thành.": {
+  "vi": "Vòng {n} đã hoàn thành.",
+  "en": "Cycle {n} completed."
+ },
+ "Vòng {n} đã hoàn thành. Bấm \"Bắt đầu vòng mới\" để lưu vòng này vào lịch sử.": {
+  "vi": "Vòng {n} đã hoàn thành. Bấm \"Bắt đầu vòng mới\" để lưu vòng này vào lịch sử.",
+  "en": "Cycle {n} completed. Click \"Start new cycle\" to save this cycle to history."
+ },
+ "Xem dữ liệu trong file ngay trên trang. Chỉ xem trong trình duyệt, không ghi lên cloud.": {
+  "vi": "Xem dữ liệu trong file ngay trên trang. Chỉ xem trong trình duyệt, không ghi lên cloud.",
+  "en": "View the file's data on this page. Browser only, nothing is written to the cloud."
+ },
+ "Xem kết quả": {
+  "vi": "Xem kết quả",
+  "en": "View results"
+ },
+ "Xong": {
+  "vi": "Xong",
+  "en": "Done"
+ },
+ "Xuất / nhập Excel điểm: ở tab Chấm điểm.": {
+  "vi": "Xuất / nhập Excel điểm: ở tab Chấm điểm.",
+  "en": "Score Excel export / import: in the Assess tab."
+ },
+ "Xuất Excel": {
+  "vi": "Xuất Excel",
+  "en": "Export Excel"
+ },
+ "Xuất Excel điểm": {
+  "vi": "Xuất Excel điểm",
+  "en": "Export scores to Excel"
+ },
+ "Xuống dòng được · Ctrl+Enter để thêm": {
+  "vi": "Xuống dòng được · Ctrl+Enter để thêm",
+  "en": "Multi-line OK · Ctrl+Enter to add"
+ },
+ "Xác nhận PIN mới": {
+  "vi": "Xác nhận PIN mới",
+  "en": "Confirm new PIN"
+ },
+ "Xác nhận mật khẩu không khớp": {
+  "vi": "Xác nhận mật khẩu không khớp",
+  "en": "Passwords do not match"
+ },
+ "Xác nhận mật khẩu mới": {
+  "vi": "Xác nhận mật khẩu mới",
+  "en": "Confirm new password"
+ },
+ "Xóa (admin)": {
+  "vi": "Xóa (admin)",
+  "en": "Delete (admin)"
+ },
+ "Xóa KPI": {
+  "vi": "Xóa KPI",
+  "en": "Delete KPI"
+ },
+ "Xóa KPI này?": {
+  "vi": "Xóa KPI này?",
+  "en": "Delete this KPI?"
+ },
+ "Xóa SBU": {
+  "vi": "Xóa SBU",
+  "en": "Delete SBU"
+ },
+ "Xóa SBU {s} và toàn bộ skill bên trong?": {
+  "vi": "Xóa SBU {s} và toàn bộ skill bên trong?",
+  "en": "Delete SBU {s} and all its skills?"
+ },
+ "Xóa Sharepoint job này?": {
+  "vi": "Xóa Sharepoint job này?",
+  "en": "Delete this Sharepoint job?"
+ },
+ "Xóa action này? (vẫn xem lại được trong lịch sử)": {
+  "vi": "Xóa action này? (vẫn xem lại được trong lịch sử)",
+  "en": "Delete this action? (it stays visible in the history)"
+ },
+ "Xóa action này? (vẫn xem lại được trong mục Action đã xóa)": {
+  "vi": "Xóa action này? (vẫn xem lại được trong mục Action đã xóa)",
+  "en": "Delete this action? (still viewable under Deleted actions)"
+ },
+ "Xóa activity này?": {
+  "vi": "Xóa activity này?",
+  "en": "Delete this activity?"
+ },
+ "Xóa bởi": {
+  "vi": "Xóa bởi",
+  "en": "Deleted by"
+ },
+ "Xóa case": {
+  "vi": "Xóa case",
+  "en": "Delete case"
+ },
+ "Xóa case này?": {
+  "vi": "Xóa case này?",
+  "en": "Delete this case?"
+ },
+ "Xóa category": {
+  "vi": "Xóa category",
+  "en": "Delete category"
+ },
+ "Xóa category {c}?": {
+  "vi": "Xóa category {c}?",
+  "en": "Delete category {c}?"
+ },
+ "Xóa data": {
+  "vi": "Xóa data",
+  "en": "Delete data"
+ },
+ "Xóa dự án này?": {
+  "vi": "Xóa dự án này?",
+  "en": "Delete this project?"
+ },
+ "Xóa hội thoại": {
+  "vi": "Xóa hội thoại",
+  "en": "Delete conversation"
+ },
+ "Xóa job": {
+  "vi": "Xóa job",
+  "en": "Delete job"
+ },
+ "Xóa khách hàng": {
+  "vi": "Xóa khách hàng",
+  "en": "Delete customer"
+ },
+ "Xóa khách hàng \"{n}\" và mọi case?": {
+  "vi": "Xóa khách hàng \"{n}\" và mọi case?",
+  "en": "Delete customer \"{n}\" and all its cases?"
+ },
+ "Xóa pending job này?": {
+  "vi": "Xóa pending job này?",
+  "en": "Delete this pending job?"
+ },
+ "Xóa skill": {
+  "vi": "Xóa skill",
+  "en": "Delete skill"
+ },
+ "Xóa toàn bộ Pending Job?\nApp sẽ lưu điểm khôi phục trước khi xóa.": {
+  "vi": "Xóa toàn bộ Pending Job?\nApp sẽ lưu điểm khôi phục trước khi xóa.",
+  "en": "Delete ALL Pending Jobs?\nA restore point will be saved first."
+ },
+ "Xóa toàn bộ Sharepoint Job?": {
+  "vi": "Xóa toàn bộ Sharepoint Job?",
+  "en": "Delete all Sharepoint Jobs?"
+ },
+ "Xóa {m} khỏi danh sách thành viên? Điểm cũ vẫn giữ.": {
+  "vi": "Xóa {m} khỏi danh sách thành viên? Điểm cũ vẫn giữ.",
+  "en": "Remove {m} from members? Existing scores are kept."
+ },
+ "Xóa đợt": {
+  "vi": "Xóa đợt",
+  "en": "Delete session"
+ },
+ "Xóa đợt chấm": {
+  "vi": "Xóa đợt chấm",
+  "en": "Delete assessment"
+ },
+ "Xóa đợt chấm \"{name}\"? Điểm số trong đợt này cũng sẽ bị xóa.": {
+  "vi": "Xóa đợt chấm \"{name}\"? Điểm số trong đợt này cũng sẽ bị xóa.",
+  "en": "Delete assessment \"{name}\"? Its scores will also be deleted."
+ },
+ "Xóa đợt này? Điểm số trong đợt cũng sẽ bị xóa.": {
+  "vi": "Xóa đợt này? Điểm số trong đợt cũng sẽ bị xóa.",
+  "en": "Delete this session? Its scores will also be deleted."
+ },
+ "cách nhau bởi dấu ,": {
+  "vi": "cách nhau bởi dấu ,",
+  "en": "separate with commas"
+ },
+ "không kết nối được": {
+  "vi": "không kết nối được",
+  "en": "cannot connect"
+ },
+ "mục": {
+  "vi": "mục",
+  "en": "items"
+ },
+ "người": {
+  "vi": "người",
+  "en": "people"
+ },
+ "nhiều WO nhất": {
+  "vi": "nhiều WO nhất",
+  "en": "most WOs"
+ },
+ "nên = 100%": {
+  "vi": "nên = 100%",
+  "en": "should be 100%"
+ },
+ "quá hạn": {
+  "vi": "quá hạn",
+  "en": "overdue"
+ },
+ "so với đợt đầu": {
+  "vi": "so với đợt đầu",
+  "en": "vs first"
+ },
+ "thay đổi chưa lưu": {
+  "vi": "thay đổi chưa lưu",
+  "en": "unsaved changes"
+ },
+ "thành viên": {
+  "vi": "thành viên",
+  "en": "members"
+ },
+ "thấp nhất": {
+  "vi": "thấp nhất",
+  "en": "lowest"
+ },
+ "vd: 20": {
+  "vi": "vd: 20",
+  "en": "e.g. 20"
+ },
+ "vd: 3 ngày": {
+  "vi": "vd: 3 ngày",
+  "en": "e.g. 3 days"
+ },
+ "vd: Gary Do — Nâng kỹ năng Metal Detector Basic": {
+  "vi": "vd: Gary Do — Nâng kỹ năng Metal Detector Basic",
+  "en": "e.g. Gary Do — Improve Metal Detector Basic"
+ },
+ "vd: Machine Utilization": {
+  "vi": "vd: Machine Utilization",
+  "en": "e.g. Machine Utilization"
+ },
+ "vd: X-ray Basic Installation, Utilization thấp...": {
+  "vi": "vd: X-ray Basic Installation, Utilization thấp...",
+  "en": "e.g. X-ray Basic Installation, low utilization..."
+ },
+ "xong {d}": {
+  "vi": "xong {d}",
+  "en": "done {d}"
+ },
+ "{a} plan · {b} đạt · {c} chưa": {
+  "vi": "{a} plan · {b} đạt · {c} chưa",
+  "en": "{a} plans · {b} passed · {c} not yet"
+ },
+ "{a} đang chạy · {b} hoàn thành": {
+  "vi": "{a} đang chạy · {b} hoàn thành",
+  "en": "{a} active · {b} completed"
+ },
+ "{name} đã lưu & khóa trong đợt này — chỉ xem.": {
+  "vi": "{name} đã lưu & khóa trong đợt này — chỉ xem.",
+  "en": "{name} is saved & locked in this session — view only."
+ },
+ "{n} Job Description đổi": {
+  "vi": "{n} Job Description đổi",
+  "en": "{n} Job Descriptions changed"
+ },
+ "{n} cập nhật (Pending)": {
+  "vi": "{n} cập nhật (Pending)",
+  "en": "{n} updated (Pending)"
+ },
+ "{n} mục": {
+  "vi": "{n} mục",
+  "en": "{n} items"
+ },
+ "{n} người": {
+  "vi": "{n} người",
+  "en": "{n} people"
+ },
+ "{n} người có điểm chưa lưu": {
+  "vi": "{n} người có điểm chưa lưu",
+  "en": "{n} people have unsaved scores"
+ },
+ "{n} quá hạn": {
+  "vi": "{n} quá hạn",
+  "en": "{n} overdue"
+ },
+ "{n} skill cần training": {
+  "vi": "{n} skill cần training",
+  "en": "{n} skills need training"
+ },
+ "{n} vòng cũ": {
+  "vi": "{n} vòng cũ",
+  "en": "{n} past cycles"
+ },
+ "{n} đợt đã khóa (xem ở Tổng quan / Tiến độ)": {
+  "vi": "{n} đợt đã khóa (xem ở Tổng quan / Tiến độ)",
+  "en": "{n} locked sessions (see Dashboard / Progress)"
+ },
+ "{n} → Completed (không còn trong file)": {
+  "vi": "{n} → Completed (không còn trong file)",
+  "en": "{n} → Completed (no longer in file)"
+ },
+ "{p} người · {s} lượt skill dưới 7": {
+  "vi": "{p} người · {s} lượt skill dưới 7",
+  "en": "{p} people · {s} skill scores below 7"
+ },
+ "Đang kết nối…": {
+  "vi": "Đang kết nối…",
+  "en": "Connecting…"
+ },
+ "Đang làm": {
+  "vi": "Đang làm",
+  "en": "In progress"
+ },
+ "Đang nhập...": {
+  "vi": "Đang nhập...",
+  "en": "Importing..."
+ },
+ "Đang xem file backup": {
+  "vi": "Đang xem file backup",
+  "en": "Viewing backup file"
+ },
+ "Đi job": {
+  "vi": "Đi job",
+  "en": "Job"
+ },
+ "Điểm": {
+  "vi": "Điểm",
+  "en": "Score"
+ },
+ "Điểm = số liệu / target × 10 (thấp hơn = tốt thì ngược lại)": {
+  "vi": "Điểm = số liệu / target × 10 (thấp hơn = tốt thì ngược lại)",
+  "en": "Score = actual / target × 10 (inverted when lower is better)"
+ },
+ "Điểm khôi phục Pending Job": {
+  "vi": "Điểm khôi phục Pending Job",
+  "en": "Pending Job restore points"
+ },
+ "Điểm kỹ năng từng người": {
+  "vi": "Điểm kỹ năng từng người",
+  "en": "Skill scores per person"
+ },
+ "Điểm trung bình theo bộ lọc qua các đợt": {
+  "vi": "Điểm trung bình theo bộ lọc qua các đợt",
+  "en": "Average score for the filter across assessments"
+ },
+ "Điểm tổng": {
+  "vi": "Điểm tổng",
+  "en": "Total score"
+ },
+ "Điểm tổng = Σ (điểm × trọng số) / Σ trọng số": {
+  "vi": "Điểm tổng = Σ (điểm × trọng số) / Σ trọng số",
+  "en": "Total score = Σ (score × weight) / Σ weight"
+ },
+ "Điểm và danh sách người lấy theo file. Skill / người mới trong file được thêm vào cấu hình.": {
+  "vi": "Điểm và danh sách người lấy theo file. Skill / người mới trong file được thêm vào cấu hình.",
+  "en": "Scores and people come from the file. New skills / people in the file are added to the config."
+ },
+ "Đánh dấu đã đọc": {
+  "vi": "Đánh dấu đã đọc",
+  "en": "Mark as read"
+ },
+ "Đánh giá theo": {
+  "vi": "Đánh giá theo",
+  "en": "Evaluated by"
+ },
+ "Đã ghi nhận đồng ý xóa ({n}/{total}). Cần mọi người trong hội thoại đồng ý.": {
+  "vi": "Đã ghi nhận đồng ý xóa ({n}/{total}). Cần mọi người trong hội thoại đồng ý.",
+  "en": "Delete vote recorded ({n}/{total}). Everyone in the conversation must agree."
+ },
+ "Đã hủy import": {
+  "vi": "Đã hủy import",
+  "en": "Import cancelled"
+ },
+ "Đã hủy đồng ý xóa": {
+  "vi": "Đã hủy đồng ý xóa",
+  "en": "Delete vote withdrawn"
+ },
+ "Đã khôi phục {n} mục lên cloud.": {
+  "vi": "Đã khôi phục {n} mục lên cloud.",
+  "en": "Restored {n} section(s) to the cloud."
+ },
+ "Đã khôi phục {n} mục trong trình duyệt (ghi cloud đang tắt).": {
+  "vi": "Đã khôi phục {n} mục trong trình duyệt (ghi cloud đang tắt).",
+  "en": "Restored {n} section(s) in the browser (cloud writing is off)."
+ },
+ "Đã lưu & khóa cả đợt": {
+  "vi": "Đã lưu & khóa cả đợt",
+  "en": "Session saved & locked"
+ },
+ "Đã lưu & khóa {name}": {
+  "vi": "Đã lưu & khóa {name}",
+  "en": "Saved & locked {name}"
+ },
+ "Đã lưu mục thái độ": {
+  "vi": "Đã lưu mục thái độ",
+  "en": "Attitude items saved"
+ },
+ "Đã mở file sao lưu (chỉ xem trong trình duyệt)": {
+  "vi": "Đã mở file sao lưu (chỉ xem trong trình duyệt)",
+  "en": "Backup file opened (browser view only)"
+ },
+ "Đã nhập {n} dòng": {
+  "vi": "Đã nhập {n} dòng",
+  "en": "Imported {n} rows"
+ },
+ "Đã nhập {n} đợt": {
+  "vi": "Đã nhập {n} đợt",
+  "en": "Imported {n} sessions"
+ },
+ "Đã qua ngày bắt đầu mà job vẫn Pending": {
+  "vi": "Đã qua ngày bắt đầu mà job vẫn Pending",
+  "en": "Start date has passed but the job is still Pending"
+ },
+ "Đã tạo đợt (sao chép điểm đợt trước)": {
+  "vi": "Đã tạo đợt (sao chép điểm đợt trước)",
+  "en": "Session created (copied previous scores)"
+ },
+ "Đã tạo đợt và nhập điểm cho {n} người": {
+  "vi": "Đã tạo đợt và nhập điểm cho {n} người",
+  "en": "Session created with scores for {n} people"
+ },
+ "Đã tải file sao lưu": {
+  "vi": "Đã tải file sao lưu",
+  "en": "Backup downloaded"
+ },
+ "Đã xong": {
+  "vi": "Đã xong",
+  "en": "Done"
+ },
+ "Đã xóa hội thoại (đủ đồng ý)": {
+  "vi": "Đã xóa hội thoại (đủ đồng ý)",
+  "en": "Conversation deleted (everyone agreed)"
+ },
+ "Đã xóa toàn bộ Sharepoint Job data": {
+  "vi": "Đã xóa toàn bộ Sharepoint Job data",
+  "en": "All Sharepoint Job data deleted"
+ },
+ "Đã xóa toàn bộ · có thể khôi phục lại bằng nút Khôi phục": {
+  "vi": "Đã xóa toàn bộ · có thể khôi phục lại bằng nút Khôi phục",
+  "en": "All deleted · use Restore to bring it back"
+ },
+ "Đã xóa đợt": {
+  "vi": "Đã xóa đợt",
+  "en": "Session deleted"
+ },
+ "Đã đặt lại mật khẩu cho": {
+  "vi": "Đã đặt lại mật khẩu cho",
+  "en": "Password reset for"
+ },
+ "Đã đặt lại mật khẩu cho {u}": {
+  "vi": "Đã đặt lại mật khẩu cho {u}",
+  "en": "Password reset for {u}"
+ },
+ "Đã đổi PIN": {
+  "vi": "Đã đổi PIN",
+  "en": "PIN changed"
+ },
+ "Đã đổi mật khẩu": {
+  "vi": "Đã đổi mật khẩu",
+  "en": "Password changed"
+ },
+ "Đăng nhập": {
+  "vi": "Đăng nhập",
+  "en": "Sign in"
+ },
+ "Đăng nhập để dùng Trao đổi": {
+  "vi": "Đăng nhập để dùng Trao đổi",
+  "en": "Sign in to use Chat"
+ },
+ "Đăng nhập để gửi tin nhắn.": {
+  "vi": "Đăng nhập để gửi tin nhắn.",
+  "en": "Sign in to send messages."
+ },
+ "Đăng xuất": {
+  "vi": "Đăng xuất",
+  "en": "Sign out"
+ },
+ "Đặt lại mật khẩu": {
+  "vi": "Đặt lại mật khẩu",
+  "en": "Reset password"
+ },
+ "Đề xuất xóa: {n}/{total} đã đồng ý": {
+  "vi": "Đề xuất xóa: {n}/{total} đã đồng ý",
+  "en": "Delete proposal: {n}/{total} agreed"
+ },
+ "Để trống sẽ đặt theo chu kỳ và ngày": {
+  "vi": "Để trống sẽ đặt theo chu kỳ và ngày",
+  "en": "Leave blank to name by cycle and date"
+ },
+ "Đồng bộ dữ liệu cũ": {
+  "vi": "Đồng bộ dữ liệu cũ",
+  "en": "Sync old data"
+ },
+ "Đổi PIN": {
+  "vi": "Đổi PIN",
+  "en": "Change PIN"
+ },
+ "Đổi mật khẩu": {
+  "vi": "Đổi mật khẩu",
+  "en": "Change password"
+ },
+ "Đổi nhóm, tên hiển thị và mô tả. Mã mục giữ nguyên để điểm cũ không bị lệch.": {
+  "vi": "Đổi nhóm, tên hiển thị và mô tả. Mã mục giữ nguyên để điểm cũ không bị lệch.",
+  "en": "Change group, display name and description. Item codes stay the same so old scores still match."
+ },
+ "Đổi tên, kiểu nhập và danh sách option cho từng cột. Cài đặt lưu trên trình duyệt này.": {
+  "vi": "Đổi tên, kiểu nhập và danh sách option cho từng cột. Cài đặt lưu trên trình duyệt này.",
+  "en": "Rename columns, change input type and options. Saved in this browser."
+ },
+ "Đội ngũ": {
+  "vi": "Đội ngũ",
+  "en": "Team"
+ },
+ "Đợt": {
+  "vi": "Đợt",
+  "en": "Round"
+ },
+ "Đợt chấm": {
+  "vi": "Đợt chấm",
+  "en": "Session"
+ },
+ "Đợt cần xuất": {
+  "vi": "Đợt cần xuất",
+  "en": "Sessions to export"
+ },
+ "Đợt mới nhất": {
+  "vi": "Đợt mới nhất",
+  "en": "Latest session"
+ },
+ "Đợt nhập": {
+  "vi": "Đợt nhập",
+  "en": "Entry round"
+ },
+ "đang chạy": {
+  "vi": "đang chạy",
+  "en": "in progress"
+ },
+ "đang kết nối…": {
+  "vi": "đang kết nối…",
+  "en": "connecting…"
+ },
+ "điểm": {
+  "vi": "điểm",
+  "en": "scores"
+ },
+ "đã hoàn thành": {
+  "vi": "đã hoàn thành",
+  "en": "completed"
+ },
+ "đã kết nối": {
+  "vi": "đã kết nối",
+  "en": "connected"
+ }
+}

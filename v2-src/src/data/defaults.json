@@ -1,0 +1,249 @@
+{
+ "skills": {
+  "Metal Detector": {
+   "Basic": {
+    "Installation": [
+     "Đấu điện nguồn & tín hiệu I/O",
+     "Config thông số máy (sensitivity, frequency)",
+     "Setup product & auto-learn",
+     "Training vận hành cho khách hàng"
+    ],
+    "Performance Verification": [
+     "Sensitivity test bằng test card chuẩn",
+     "Reject mechanism verification",
+     "Sensitivity report & sign-off"
+    ],
+    "Preventive Maintenance": [
+     "PM checklist execution",
+     "Vệ sinh aperture & conveyor",
+     "Kiểm tra belt & reject mechanism",
+     "Earth continuity check"
+    ]
+   },
+   "Advance": {
+    "Troubleshooting": [
+     "Coil balance check & diagnosis",
+     "Phase angle optimization",
+     "Product Effect management & Auto Learn",
+     "Interference & false reject diagnosis",
+     "Pipeline & throat detector specifics"
+    ],
+    "Advanced Setup": [
+     "Frequency selection & switching",
+     "Multi-simultaneous frequency setup",
+     "Remote monitoring configuration"
+    ]
+   },
+   "Expert": {
+    "Advanced Diagnosis": [
+     "Complex intermittent fault isolation",
+     "Root cause analysis (5-Why / Fishbone)",
+     "Cross-interference multi-machine diagnosis"
+    ],
+    "Knowledge Leadership": [
+     "Training delivery cho junior FTs",
+     "Knowledge documentation",
+     "Customer technical consultation"
+    ]
+   }
+  },
+  "Checkweigher": {
+   "Basic": {
+    "Installation": [
+     "Đấu điện nguồn & tín hiệu reject",
+     "Cân chỉnh cơ khí (leveling, alignment)",
+     "Config thông số sản phẩm & limits",
+     "Training vận hành cho khách hàng"
+    ],
+    "Performance Verification": [
+     "Static & dynamic accuracy test",
+     "Reject timing & confirmation sensor check",
+     "OIML R51 performance report"
+    ],
+    "Preventive Maintenance": [
+     "Load cell visual inspection",
+     "Belt replacement & tensioning",
+     "Sensor & photocell check",
+     "Calibration với quả cân chuẩn"
+    ]
+   },
+   "Advance": {
+    "Troubleshooting": [
+     "Load cell fault diagnosis & replacement",
+     "Belt speed & timing fault",
+     "Signal noise & vibration issues",
+     "Reject solenoid & confirmation fault"
+    ],
+    "Advanced Calibration": [
+     "Dynamic test & statistical analysis",
+     "Speed optimization (infeed / weigh / outfeed)",
+     "Auto-zero & drift compensation"
+    ]
+   },
+   "Expert": {
+    "Advanced Diagnosis": [
+     "Complex multi-lane system diagnosis",
+     "OIML / NTEP validation protocol",
+     "Performance optimization under production"
+    ],
+    "Knowledge Leadership": [
+     "Training delivery cho junior FTs",
+     "Validation documentation (IQ/OQ/PQ)",
+     "Customer technical consultation"
+    ]
+   }
+  },
+  "X-ray": {
+   "Basic": {
+    "Installation": [
+     "Radiation safety check & dosimeter setup",
+     "Đấu điện nguồn & tín hiệu",
+     "Config detection zones & thresholds",
+     "Setup sản phẩm & auto-learn image",
+     "Training vận hành cho khách hàng"
+    ],
+    "Performance Verification": [
+     "Detection test với phantom chuẩn (glass/SS/ceramic)",
+     "Image quality & contrast check",
+     "X-ray dose rate measurement",
+     "Performance report & sign-off"
+    ],
+    "Preventive Maintenance": [
+     "PM checklist execution",
+     "Belt replacement & alignment",
+     "Detector & generator visual check",
+     "Shielding integrity check",
+     "Safety interlock verification"
+    ]
+   },
+   "Advance": {
+    "Troubleshooting": [
+     "Generator fault diagnosis",
+     "Flat-panel detector issues",
+     "Image quality degradation diagnosis",
+     "False reject / miss detection diagnosis",
+     "Reject mechanism & conveyor fault"
+    ],
+    "Advanced Setup": [
+     "kV / mA optimization",
+     "Beam alignment & collimation",
+     "Detection algorithm fine-tuning",
+     "Multi-lane & dual-energy setup"
+    ]
+   },
+   "Expert": {
+    "Advanced Diagnosis": [
+     "Complex multi-failure diagnosis",
+     "Dose rate optimization & compliance",
+     "Application feasibility assessment",
+     "IQ / OQ / PQ validation execution"
+    ],
+    "Knowledge Leadership": [
+     "Training delivery cho junior FTs",
+     "Radiation safety documentation",
+     "Customer technical consultation"
+    ]
+   }
+  },
+  "TNL": {
+   "Basic": {
+    "Installation": [
+     "Đấu điện nguồn & tín hiệu",
+     "Config thông số cơ bản",
+     "Setup & commissioning",
+     "Training vận hành cho khách hàng"
+    ],
+    "Performance Verification": [
+     "Functional test & verification",
+     "Performance report & sign-off"
+    ],
+    "Preventive Maintenance": [
+     "PM checklist execution",
+     "Visual inspection & cleaning",
+     "Calibration check"
+    ]
+   },
+   "Advance": {
+    "Troubleshooting": [
+     "Fault diagnosis & isolation",
+     "Advanced parameter setup",
+     "Integration & communication issues"
+    ]
+   },
+   "Expert": {
+    "Advanced Diagnosis": [
+     "Complex system diagnosis",
+     "Root cause analysis",
+     "Performance optimization"
+    ],
+    "Knowledge Leadership": [
+     "Training delivery cho junior FTs",
+     "Technical documentation",
+     "Customer consultation"
+    ]
+   }
+  }
+ },
+ "attItems": [
+  {
+   "id": "speed",
+   "group": "cm",
+   "label": "Job Speed",
+   "desc": "Execution vs standard time"
+  },
+  {
+   "id": "docs",
+   "group": "cm",
+   "label": "Documentation",
+   "desc": "Ability to find & use manuals"
+  },
+  {
+   "id": "solve",
+   "group": "cm",
+   "label": "Self-Problem Solving",
+   "desc": "Resolves issues independently"
+  },
+  {
+   "id": "report",
+   "group": "cm",
+   "label": "Reporting Quality",
+   "desc": "Accuracy & completeness"
+  },
+  {
+   "id": "gt_customer",
+   "group": "gt",
+   "label": "Customer Communication",
+   "desc": "Clear & respectful with customer/site"
+  },
+  {
+   "id": "gt_team",
+   "group": "gt",
+   "label": "Team Coordination",
+   "desc": "Updates and asks teammates in time"
+  },
+  {
+   "id": "gt_handover",
+   "group": "gt",
+   "label": "Info Handover",
+   "desc": "Hands over enough context"
+  },
+  {
+   "id": "kl_sop",
+   "group": "kl",
+   "label": "SOP & Safety",
+   "desc": "Follows process and safety rules"
+  },
+  {
+   "id": "kl_time",
+   "group": "kl",
+   "label": "Punctuality & Commitment",
+   "desc": "On time and keeps deadlines"
+  },
+  {
+   "id": "proactive",
+   "group": "kl",
+   "label": "Proactiveness",
+   "desc": "Learns/acts without being told"
+  }
+ ]
+}

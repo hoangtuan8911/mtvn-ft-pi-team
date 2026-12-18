@@ -114,7 +114,7 @@ Database: `teamperformance-a5879` (Realtime Database, asia-southeast1). Mỗi m�
 
 | Mục | Nội dung |
 |---|---|
-| `cfg` | `{ members: [tên], skills: {SBU: {Level: {Category: [skill]}}}, skillCat2: {"SBU‖Lvl‖Cat‖skill": cat2}, skillComm: {"SBU‖Lvl‖Cat‖skill": true}, attItems }` skillComm = skill gắn nhãn Giao tiếp (Cài đặt → Khung kỹ năng); 2 dòng thái độ tự tính "Chuyên môn skill" / "Job communication" ở `src/lib/attAuto.js`, không lưu vào scores. Skill mới thêm ở Cài đặt → Thành viên & kỹ năng, hoặc admin thêm ngay trong "Chấm nhanh" (không trùng tên skill cùng SBU: findSameSkill). |
+| `cfg` | `{ members: [tên], skills: {SBU: {Level: {Category: [skill]}}}, skillCat2: {"SBU‖Lvl‖Cat‖skill": cat2}, skillComm: {"SBU‖Lvl‖Cat‖skill": true}, attItems }` skillComm = skill gắn nhãn Giao tiếp (Cài đặt → Khung kỹ năng); 2 dòng thái độ tự tính "Chuyên môn skill" (0.5E+0.3A+0.2B) / "Job communication" (0.6E+0.4 còn lại) ở `src/lib/attAuto.js`, không lưu vào scores. Skill mới thêm ở Cài đặt → Thành viên & kỹ năng, hoặc admin thêm ngay trong "Chấm nhanh" (không trùng tên skill cùng SBU: findSameSkill). |
 | `sessions` | `[{ id, date, cycle, label, members, locked, lockedMembers, note }]` — các đợt chấm điểm (`note`: ghi chú của "Chấm nhanh", hiện ở Tiến độ) |
 | `scores` | `{ sessId: { member: { "SBU‖Lvl‖Cat‖skill": điểm, "attitude‖itemId": điểm } } }` (‖ là `\|\|`) |
 | `actions` | việc theo người của bản cũ (sheet "Action Items" khi xuất Excel; tab PDCA không dùng) |

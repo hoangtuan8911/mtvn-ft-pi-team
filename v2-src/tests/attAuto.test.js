@@ -22,8 +22,9 @@ test('Chuyên môn skill: hệ số theo level, level chưa chấm = 0, bỏ ski
   assert.equal(skillProScore({ Nick: { 'MD||Expert||Lead||Tư vấn khách hàng': 9 } }, 'Nick', flat), null) // chỉ có skill Giao tiếp
 })
 
-test('Job communication: TB skill gắn nhãn, chưa chấm thì trống', () => {
-  assert.equal(commScore({ Nick: { 'MD||Basic||Inst||Đào tạo khách hàng': 6, 'MD||Expert||Lead||Tư vấn khách hàng': 8 } }, 'Nick', flat), 7)
+test('Job communication: 0.6×Expert + 0.4×phần còn lại, phần chưa chấm = 0, chưa chấm gì thì trống', () => {
+  assert.ok(Math.abs(commScore({ Nick: { 'MD||Basic||Inst||Đào tạo khách hàng': 6, 'MD||Expert||Lead||Tư vấn khách hàng': 8 } }, 'Nick', flat) - (0.6 * 8 + 0.4 * 6)) < 1e-9)
+  assert.ok(Math.abs(commScore({ Nick: { 'MD||Basic||Inst||Đào tạo khách hàng': 9 } }, 'Nick', flat) - 0.4 * 9) < 1e-9)
   assert.equal(commScore({ Nick: { 'MD||Basic||Inst||Lắp máy': 9 } }, 'Nick', flat), null)
 })
 

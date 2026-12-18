@@ -3679,8 +3679,8 @@
   "vi": "Tự tính: 0.5×Expert + 0.3×Advance + 0.2×Basic",
   "en": "Auto: 0.5×Expert + 0.3×Advance + 0.2×Basic"
  },
- "Tự tính: trung bình các skill gắn nhãn Giao tiếp": {
-  "vi": "Tự tính: trung bình các skill gắn nhãn Giao tiếp",
-  "en": "Auto: average of skills tagged Communication"
+ "Tự tính: 0.6×Expert + 0.4×Basic/Advance của skill Giao tiếp": {
+  "vi": "Tự tính: 0.6×Expert + 0.4×Basic/Advance của skill Giao tiếp",
+  "en": "Auto: 0.6×Expert + 0.4×Basic/Advance of Communication skills"
  }
 }

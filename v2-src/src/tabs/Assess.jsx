@@ -4,8 +4,9 @@
 // Cách chấm (giữ như bản cũ): điểm nằm ở bản nháp đến khi bấm "Lưu & khóa" từng người hoặc cả đợt.
 // Người / đợt đã khóa thì chỉ xem; đợt đã khóa không hiện ở đây (xem ở Tổng quan / Tiến độ).
 import { useState } from 'react'
-import { ClipboardCheck, Eye, Plus, Trash2, Save, Lock, HeartHandshake, CircleDot } from 'lucide-react'
-import { Card, Button, Segmented, Empty, Select, ViewOnlyNote, useFlash, FlashText, cx, ChipRow } from '../ui/ui.jsx'
+import { ClipboardCheck, Eye, Plus, Trash2, Save, Lock, HeartHandshake, CircleDot, Search } from 'lucide-react'
+import { Card, Button, Segmented, Empty, Select, Input, ViewOnlyNote, useFlash, FlashText, cx, ChipRow } from '../ui/ui.jsx'
+import { filterBySearch } from '../lib/settings.js'
 import { useData } from '../data/DataContext.jsx'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useNotify } from '../lib/notify.js'
@@ -77,6 +78,7 @@ function SessionScoring({ team, canEdit }) {
   const [draft, setDraft] = useState(null) // { id, values: {tên: {khóa: điểm}}, dirty: {tên: true} }
   const [member, setMember] = useState(null)
   const [f, setF] = useState(() => ({ ...EMPTY_FILTER, sbu: team.sbus.slice(0, 1) }))
+  const [q, setQ] = useState('') // ô Tìm skill: lọc thêm trong các skill đang hiện theo bộ lọc
   const [showNew, setShowNew] = useState(false)
   const [busy, setBusy] = useState(false)
 
@@ -184,7 +186,7 @@ function SessionScoring({ team, canEdit }) {
   // Skill theo bộ lọc, nhóm SBU → Level → Category (giữ thứ tự cây skill)
   const tree = []
   const child = (list, k, v, make) => list.find((x) => x[k] === v) || (list.push(make), make)
-  filterSkills(team.flat, f).forEach((s) => {
+  filterBySearch(filterSkills(team.flat, f), q).forEach((s) => {
     const a = child(tree, 'sbu', s.sbu, { sbu: s.sbu, lvls: [] })
     const b = child(a.lvls, 'lvl', s.lvl, { lvl: s.lvl, cats: [] })
     child(b.cats, 'cat', s.cat, { cat: s.cat, items: [] }).items.push(s)
@@ -263,6 +265,10 @@ function SessionScoring({ team, canEdit }) {
 
           <div className="flex flex-wrap items-center gap-2 justify-between">
             <TeamFilters team={team} value={f} onChange={setF} show={['sbu', 'lvl', 'cat', 'cat2']} />
+            <div className="relative w-full sm:w-56">
+              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Input className="pl-8" value={q} placeholder={t('Tìm skill…')} onChange={(e) => setQ(e.target.value)} />
+            </div>
             <Legend items={SCALE_LEGEND.map((s) => [s.range, s.label, s.v])} />
           </div>
 

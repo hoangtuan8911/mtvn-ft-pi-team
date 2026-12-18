@@ -158,4 +158,7 @@ test('Chấm nhanh: gợi ý skill theo từ khóa, ưu tiên cùng nhóm', () =
   // có skill chứa đủ mọi từ → chỉ hiện những skill đó
   const f3 = flattenSkills({ X: { B: { C: ['Cấu hình thông số máy (độ nhạy, tần số)', 'Kiểm tra động cơ'] } } })
   assert.deepEqual(S.searchSkills(f3, 'Độ nhạy').map((s) => s.item), ['Cấu hình thông số máy (độ nhạy, tần số)'])
+  // filterBySearch: giữ thứ tự, ô trống giữ cả danh sách
+  assert.deepEqual(S.filterBySearch(flat, 'bang tai').map((s) => s.item), ['Cân chỉnh băng tải', 'Thay băng tải', 'Thay băng tải TNL'])
+  assert.equal(S.filterBySearch(flat, ' a ').length, flat.length)
 })

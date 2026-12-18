@@ -3580,5 +3580,9 @@
  "Không thấy skill nào có từ khóa này.": {
   "vi": "Không thấy skill nào có từ khóa này.",
   "en": "No skill matches this keyword."
+ },
+ "Tìm skill…": {
+  "vi": "Tìm skill…",
+  "en": "Find skill…"
  }
 }

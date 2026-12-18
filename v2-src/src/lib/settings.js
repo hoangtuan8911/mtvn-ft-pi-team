@@ -176,6 +176,12 @@ export function searchSkills(flat, q, at = {}, limit = 6) {
     .slice(0, limit)
     .map((x) => x.s)
 }
+/** Lọc danh sách skill theo ô tìm (cách khớp như searchSkills), giữ nguyên thứ tự cây. Ô trống / từ quá ngắn → giữ cả danh sách. */
+export function filterBySearch(list, q) {
+  if (!String(q || '').split(/\s+/).some((w) => w.length >= 2)) return list
+  const keys = new Set(searchSkills(list, q, {}, Infinity).map((s) => s.key))
+  return list.filter((s) => keys.has(s.key))
+}
 /** Thêm skill mới vào nhóm (tạo nhóm nếu chưa có) — dùng ở Chấm nhanh. Trùng skill cùng SBU thì không thêm. */
 export function addNewSkill(skills, c2, sbu, lvl, cat, name) {
   if (findSameSkill(skills, sbu, name)) return { skills, skillCat2: c2 }

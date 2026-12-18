@@ -4,8 +4,9 @@
 // Dự án gắn skill: lúc tạo chọn SBU → Level → các skill; xong Check thì điểm ghi vào một đợt chấm mới.
 // Bố cục: trái là danh sách dự án, phải là chi tiết; trên điện thoại xem từng bước (danh sách → chi tiết).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Plus, Target, User, TriangleAlert, ArrowRight, Check } from 'lucide-react'
+import { Plus, Target, User, TriangleAlert, ArrowRight, Check, Search } from 'lucide-react'
 import { Card, Button, Modal, Field, Input, Select, Badge, Empty, ViewOnlyNote, cx } from '../ui/ui.jsx'
+import { filterBySearch } from '../lib/settings.js'
 import { useData } from '../data/DataContext.jsx'
 import { newId, today } from '../data/ids.js'
 import { pdcaScoreSession } from '../lib/assess.js'
@@ -193,11 +194,18 @@ export default function Pdca() {
   )
 }
 
-/** Chọn SBU → Level → các skill thuộc Level đó (gom theo Category). Không chọn SBU = dự án không gắn skill. */
+/**
+ * Chọn SBU → Level → các skill thuộc Level đó (gom theo Category). Không chọn SBU = dự án không gắn skill.
+ * Lọc thêm theo Category và ô Tìm skill (filterBySearch) cho danh sách dài; skill đã chọn vẫn giữ khi bị lọc ẩn.
+ */
 function SkillPicker({ team, draft, setDraft }) {
   const t = useT()
+  const [cat, setCat] = useState('')
+  const [q, setQ] = useState('')
   const levels = draft.sbu ? Object.keys(team.skills[draft.sbu] || {}) : []
-  const items = team.flat.filter((s) => s.sbu === draft.sbu && s.lvl === draft.level)
+  const all = team.flat.filter((s) => s.sbu === draft.sbu && s.lvl === draft.level)
+  const allCats = [...new Set(all.map((s) => s.cat))]
+  const items = filterBySearch(all.filter((s) => !cat || s.cat === cat), q)
   const cats = [...new Set(items.map((s) => s.cat))]
   const toggle = (key) =>
     setDraft({ ...draft, skills: draft.skills.includes(key) ? draft.skills.filter((k) => k !== key) : [...draft.skills, key] })
@@ -207,7 +215,7 @@ function SkillPicker({ team, draft, setDraft }) {
         <Field label="SBU">
           <Select
             value={draft.sbu}
-            onChange={(e) => setDraft({ ...draft, sbu: e.target.value, level: '', skills: [] })}
+            onChange={(e) => (setDraft({ ...draft, sbu: e.target.value, level: '', skills: [] }), setCat(''))}
             options={[{ value: '', label: t('Không gắn skill') }, ...team.sbus]}
           />
         </Field>
@@ -215,7 +223,7 @@ function SkillPicker({ team, draft, setDraft }) {
           <Select
             value={draft.level}
             disabled={!draft.sbu}
-            onChange={(e) => setDraft({ ...draft, level: e.target.value, skills: [] })}
+            onChange={(e) => (setDraft({ ...draft, level: e.target.value, skills: [] }), setCat(''))}
             options={[{ value: '', label: '—' }, ...levels]}
           />
         </Field>
@@ -224,6 +232,13 @@ function SkillPicker({ team, draft, setDraft }) {
         <div>
           <div className="text-xs font-medium text-slate-600 mb-1">
             {t('Skill cho Plan')} · <span className="text-slate-400">{t('{n} đã chọn', { n: draft.skills.length })}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 mb-2">
+            <Select value={cat} onChange={(e) => setCat(e.target.value)} options={[{ value: '', label: t('Tất cả Category') }, ...allCats]} />
+            <div className="relative">
+              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Input className="pl-8" value={q} placeholder={t('Tìm skill…')} onChange={(e) => setQ(e.target.value)} />
+            </div>
           </div>
           <div className="max-h-64 overflow-auto rounded-lg border border-slate-200 p-2 space-y-2">
             {cats.map((c) => (
@@ -248,7 +263,7 @@ function SkillPicker({ team, draft, setDraft }) {
                 </div>
               </div>
             ))}
-            {!items.length && <div className="text-xs text-slate-400 italic">{t('Level này chưa có skill.')}</div>}
+            {!items.length && <div className="text-xs text-slate-400 italic">{all.length ? t('Không thấy skill nào có từ khóa này.') : t('Level này chưa có skill.')}</div>}
           </div>
         </div>
       )}

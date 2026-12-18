@@ -5,8 +5,16 @@
 // - id = ngày giờ dạng 'YYYY-MM-DD-HHmm' (vd '2026-12-19-0930'), luôn lớn hơn id cũ (so sánh theo chữ).
 // - KHÔNG sửa, gộp hay đổi id mục đã deploy: máy đã xem sẽ bị hiện lại hoặc bỏ sót.
 // - Viết ngắn, tiếng Việt, theo cách người dùng thấy. Không có mục mới thì pop-up không hiện.
-// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
+// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
+  {
+    id: '2026-12-18l',
+    date: '18/12/2026',
+    items: [
+      'Chấm điểm: có ô "Tìm skill…" cạnh bộ lọc, gõ từ khóa (không cần dấu) để chỉ hiện skill khớp trong SBU/Level/Category đang lọc.',
+      'PDCA → tạo dự án gắn skill: chọn Category và ô "Tìm skill…" để lọc danh sách skill của Level; skill đã chọn vẫn giữ khi bị lọc ẩn.',
+    ],
+  },
   {
     id: '2026-12-18k',
     date: '18/12/2026',

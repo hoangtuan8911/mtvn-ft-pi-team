@@ -95,7 +95,7 @@ export function AuthProvider({ children }) {
     logout,
     resetPassword,
     can: (key) => canEdit(sess, isAdmin, key),
-    canSee: (tabId) => canShow(sess, isAdmin, tabId),
+    canSee: (tabId) => canShow(sess, false, tabId), // admin cũng theo cột "Hiện" của mình
     who: (sess && (sess.name || sess.login)) || 'user',
   }
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>

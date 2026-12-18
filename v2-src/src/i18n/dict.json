@@ -2835,9 +2835,9 @@
   "vi": "Tự tính điểm cả team",
   "en": "Auto-score whole team"
  },
- "Vai trò admin: thấy và sửa được tất cả, kể cả Cài đặt.": {
-  "vi": "Vai trò admin: thấy và sửa được tất cả, kể cả Cài đặt.",
-  "en": "Admin role: can see and edit everything, including Settings."
+ "Admin sửa được tất cả. Bỏ chọn \"Hiện\" để ẩn bớt tab cho gọn; Cài đặt luôn hiện để mở lại.": {
+  "vi": "Admin sửa được tất cả. Bỏ chọn \"Hiện\" để ẩn bớt tab cho gọn; Cài đặt luôn hiện để mở lại.",
+  "en": "Admins can edit everything. Untick \"Show\" to hide tabs and keep the menu tidy; Settings always stays visible so you can turn them back on."
  },
  "Vòng": {
   "vi": "Vòng",

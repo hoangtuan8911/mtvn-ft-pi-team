@@ -88,7 +88,7 @@ export const HELP = {
   settings: [
     '"Tài khoản của tôi": đổi mật khẩu (ít nhất 4 ký tự).',
     'Admin: "Thành viên & kỹ năng" để thêm / xóa người và sửa khung kỹ năng; bấm tên để đổi, X hoặc thùng rác để xóa; mọi thay đổi tự lưu.',
-    '"Tài khoản & phân quyền": chọn một người, đặt lại mật khẩu, tick Hiện / Sửa cho từng tab.',
+    '"Tài khoản & phân quyền": chọn một người, đặt lại mật khẩu, tick Hiện / Sửa cho từng tab. Admin cũng bỏ chọn "Hiện" ở tài khoản của mình để ẩn bớt tab cho gọn.',
     '"Sao lưu / Khôi phục": tải file JSON về máy; "Mở file để xem" chỉ hiện trong trình duyệt; "Khôi phục" ghi đè dữ liệu và luôn hỏi lại trước khi ghi.',
     'Nên tải file sao lưu trước khi khôi phục hoặc nhập Excel.',
   ],

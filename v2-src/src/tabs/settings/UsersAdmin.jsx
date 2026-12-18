@@ -55,26 +55,27 @@ function UserDetail({ u, users, onBack }) {
 
       <div className="rounded-lg border border-slate-200 p-3">
         <div className="text-sm font-semibold text-slate-700 mb-2">{t('Quyền theo tab')}</div>
-        {u.role === 'admin' ? (
-          <p className="text-sm text-violet-700">{t('Vai trò admin: thấy và sửa được tất cả, kể cả Cài đặt.')}</p>
-        ) : (
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-[11px] text-slate-500 text-left">
-                <th className="font-semibold py-1">{t('Tab')}</th>
-                <th className="font-semibold w-16 text-center">{t('Hiện')}</th>
-                <th className="font-semibold w-16 text-center">{t('Sửa')}</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {PERM_KEYS.map((k) => {
-                const p = u.perms[k.id]
-                return (
-                  <tr key={k.id} className={cx(!p.show && 'text-slate-400')}>
-                    <td className="py-1.5">{t(k.label)}</td>
-                    <td className="text-center">
-                      <input type="checkbox" className="w-4 h-4 accent-brand-600" checked={p.show} onChange={() => save('app_users', togglePerm(users, u.id, k.id, 'show'))} />
-                    </td>
+        {u.role === 'admin' && (
+          <p className="text-xs text-violet-700 mb-2">{t('Admin sửa được tất cả. Bỏ chọn "Hiện" để ẩn bớt tab cho gọn; Cài đặt luôn hiện để mở lại.')}</p>
+        )}
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-[11px] text-slate-500 text-left">
+              <th className="font-semibold py-1">{t('Tab')}</th>
+              <th className="font-semibold w-16 text-center">{t('Hiện')}</th>
+              {u.role !== 'admin' && <th className="font-semibold w-16 text-center">{t('Sửa')}</th>}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {PERM_KEYS.map((k) => {
+              const p = u.perms[k.id]
+              return (
+                <tr key={k.id} className={cx(!p.show && 'text-slate-400')}>
+                  <td className="py-1.5">{t(k.label)}</td>
+                  <td className="text-center">
+                    <input type="checkbox" className="w-4 h-4 accent-brand-600" checked={p.show} onChange={() => save('app_users', togglePerm(users, u.id, k.id, 'show'))} />
+                  </td>
+                  {u.role !== 'admin' && (
                     <td className="text-center">
                       <input
                         type="checkbox"
@@ -84,12 +85,12 @@ function UserDetail({ u, users, onBack }) {
                         onChange={() => save('app_users', togglePerm(users, u.id, k.id, 'edit'))}
                       />
                     </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        )}
+                  )}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   )

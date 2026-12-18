@@ -33,13 +33,14 @@ export function canEdit(sess, pin, key) {
   return !!(e && (e.edit === true || e === true))
 }
 
-/** Quyền xem tab: khách chỉ thấy Tổng quan và Gợi ý; Cài đặt cần đăng nhập. */
+/** Quyền xem tab: khách chỉ thấy Tổng quan và Gợi ý; Cài đặt cần đăng nhập và luôn hiện.
+ *  Admin cũng theo cột "Hiện" của mình (để ẩn bớt tab cho gọn); quyền sửa của admin không đổi. */
 export function canShow(sess, pin, tabId) {
   if (pin) return true
   if (tabId === 'settings') return !!(sess && sess.login)
   if (!sess || !sess.login) return tabId === 'dashboard' || tabId === 'suggest'
   const key = TAB_PERM[tabId]
-  if (!key || sess.role === 'admin') return true
+  if (!key) return true
   const e = sess.perms && sess.perms[key]
   if (e && typeof e === 'object') return e.show !== false
   return true

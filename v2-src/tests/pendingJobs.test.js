@@ -52,11 +52,11 @@ test('actLead: quá hạn, còn hạn, xong sớm/muộn', () => {
 
 test('scanOverdue: báo mỗi action quá hạn 1 lần / người / ngày, chỉ người xem được', () => {
   const jobs = [{ id: 'j1', woNumber: '400', actions: [{ id: 'a1', leadTime: '2026-12-10', content: 'Chờ hàng' }, { id: 'a2', leadTime: '2026-12-30' }] }]
-  const users = [{ login: 'Gary' }, { login: 'ben' }, { login: '' }]
+  const users = [{ login: 'Nick' }, { login: 'ben' }, { login: '' }]
   const canAccess = (u) => u.login !== 'ben'
   const items = scanOverdue(jobs, [], users, canAccess, '2026-12-18')
   assert.equal(items.length, 1)
-  assert.equal(items[0].to, 'gary')
+  assert.equal(items[0].to, 'nick')
   assert.equal(items[0].from, 'system')
   assert.equal(items[0].tab, 'pendingjobs')
   assert.equal(items[0].jobId, 'j1')
@@ -67,37 +67,37 @@ test('scanOverdue: báo mỗi action quá hạn 1 lần / người / ngày, ch�
 })
 
 test('parseNotesBlob tách nhiều ghi chú trong một ô', () => {
-  const a = parseNotesBlob('Ghi chú đầu 05-Dec-2026 Gary Do: chờ hàng - 07Dec2026 Ben: đã nhận')
+  const a = parseNotesBlob('Ghi chú đầu 05-Dec-2026 Nick Lai: chờ hàng - 07Dec2026 Ben: đã nhận')
   assert.equal(a.length, 3)
   assert.equal(a[0].content, 'Ghi chú đầu')
-  assert.deepEqual([a[1].date, a[1].person, a[1].content], ['2026-12-05', 'Gary Do', 'chờ hàng'])
+  assert.deepEqual([a[1].date, a[1].person, a[1].content], ['2026-12-05', 'Nick Lai', 'chờ hàng'])
   assert.deepEqual([a[2].date, a[2].person, a[2].content], ['2026-12-07', 'Ben', 'đã nhận'])
 })
 
 test('matchMember khớp tên đầy đủ / một phần', () => {
-  const m = ['Gary Do', 'Ace Nguyen']
-  assert.equal(matchMember('gary do', m), 'Gary Do')
+  const m = ['Nick Lai', 'Ace Nguyen']
+  assert.equal(matchMember('nick lai', m), 'Nick Lai')
   assert.equal(matchMember('Ace', m), 'Ace Nguyen')
   assert.equal(matchMember('Someone', m), 'Someone')
 })
 
 const REPORT = [
   ['SAP ID', 'Work Order Status', 'Sub Work Type', 'Account Name', 'Service Territory', 'City', 'Technician First Name', 'Technician Last Name', 'Actual Start', 'Internal Note'],
-  ['400', 'Job Incomplete', 'Repair', 'Cty A &amp; B', 'VN-HCM-PI', 'HCM', 'Gary', 'Do', '05-Dec-2026', '05-Dec-2026 Gary Do: chờ hàng'],
-  ['400', 'Job Incomplete', 'Repair', 'Cty A &amp; B', 'VN-HCM-PI', 'HCM', 'Ace', 'Nguyen', '05-Dec-2026', '05-Dec-2026 Gary Do: chờ hàng'],
+  ['400', 'Job Incomplete', 'Repair', 'Cty A &amp; B', 'VN-HCM-PI', 'HCM', 'Nick', 'Lai', '05-Dec-2026', '05-Dec-2026 Nick Lai: chờ hàng'],
+  ['400', 'Job Incomplete', 'Repair', 'Cty A &amp; B', 'VN-HCM-PI', 'HCM', 'Ace', 'Nguyen', '05-Dec-2026', '05-Dec-2026 Nick Lai: chờ hàng'],
   ['401', 'Completed', 'PM', 'Cty C', 'VN-HN-PI', 'HN', 'Ben', 'Pham', '2026-12-01', ''],
   ['402', 'Job Incomplete', 'PM', 'Cty D', 'SG-XX', 'X', 'Ben', 'Pham', '', ''],
 ]
 
 test('parseImport: report CRM, bỏ territory ngoài HCM/HN, gộp dòng trùng WO', () => {
-  const r = parseImport(REPORT, ['Gary Do', 'Ace Nguyen', 'Ben Pham'])
+  const r = parseImport(REPORT, ['Nick Lai', 'Ace Nguyen', 'Ben Pham'])
   assert.equal(r.isReport, true)
   assert.equal(r.skipped, 1)
   assert.equal(r.hasHcmPi, true)
   assert.equal(r.jobs.length, 2)
   const j = r.jobs[0]
   assert.equal(j.shipTo, 'Cty A & B')
-  assert.equal(j.ftHost, 'Gary Do')
+  assert.equal(j.ftHost, 'Nick Lai')
   assert.equal(j.ftSupport, 'Ace Nguyen')
   assert.equal(j.woType, 'Repair')
   assert.equal(j.actions.length, 1) // ghi chú trùng bị bỏ
@@ -114,13 +114,13 @@ test('mergeImport: gộp, giữ Ship to và action trên web, đếm Incomplete�
     ],
     lastImport: { at: 'old' },
   }
-  const inc = parseImport(REPORT, ['Gary Do', 'Ace Nguyen', 'Ben Pham']).jobs
+  const inc = parseImport(REPORT, ['Nick Lai', 'Ace Nguyen', 'Ben Pham']).jobs
   const { jobs, stats } = mergeImport(online, inc)
   assert.equal(jobs.length, 3)
   const j400 = jobs.find((j) => j.woNumber === '400')
   assert.equal(j400.id, 'w1')
   assert.equal(j400.shipTo, 'Tên sửa trên web')
-  assert.equal(j400.ftHost, 'Gary Do')
+  assert.equal(j400.ftHost, 'Nick Lai')
   assert.deepEqual(j400.actions.map((a) => a.date), ['2026-12-10', '2026-12-05']) // mới nhất trước
   assert.equal(jobs.find((j) => j.woNumber === '401').woStatus, 'Completed')
   assert.deepEqual(stats, { matchedJobs: 2, addedJobs: 0, addedActs: 1, dupActs: 0, completed: 1 })

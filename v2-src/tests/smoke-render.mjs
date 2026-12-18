@@ -1,7 +1,7 @@
 // Thử hiển thị mọi tab + cả khung app bằng dữ liệu mẫu, không cần trình duyệt.
 // Chạy: npm run smoke   (dùng Vite SSR để nạp file .jsx)
 // Thử với file sao lưu thật: DATA_FILE=/đường/dẫn/backup.json npm run smoke (file này KHÔNG đưa vào repo)
-// Với mỗi vai (khách / admin / gary) render từng tab; lỗi hoặc cảnh báo React → báo FAIL.
+// Với mỗi vai (khách / admin / nick) render từng tab; lỗi hoặc cảnh báo React → báo FAIL.
 import { createServer } from 'vite'
 import React from 'react'
 import { renderToString } from 'react-dom/server'

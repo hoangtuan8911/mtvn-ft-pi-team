@@ -166,7 +166,7 @@ export default function Pdca() {
               <Input
                 autoFocus
                 value={draft.title}
-                placeholder={t('vd: Gary Do — Nâng kỹ năng Metal Detector Basic')}
+                placeholder={t('vd: Nick Lai — Nâng kỹ năng Metal Detector Basic')}
                 onChange={(e) => setDraft({ ...draft, title: e.target.value })}
                 onKeyDown={(e) => e.key === 'Enter' && create()}
               />

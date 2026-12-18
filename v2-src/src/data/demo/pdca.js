@@ -24,7 +24,7 @@ export default function () {
         cycles: [],
         createdAt: day(-3),
         phases: {
-          Plan: ph([plan('t_p1', 'Đọc manual lắp đặt X37'), plan('t_p2', 'Đi kèm 2 job lắp đặt với Gary'), plan('t_p3', 'Tự lắp 1 máy có người giám sát')], 'Ưu tiên khách hàng ở HCM'),
+          Plan: ph([plan('t_p1', 'Đọc manual lắp đặt X37'), plan('t_p2', 'Đi kèm 2 job lắp đặt với Nick'), plan('t_p3', 'Tự lắp 1 máy có người giám sát')], 'Ưu tiên khách hàng ở HCM'),
           Do: ph(),
           Check: ph(),
           Action: ph(),
@@ -108,8 +108,8 @@ export default function () {
       },
       {
         id: 'proj_demo_done',
-        title: 'Gary Do — Đào tạo nội bộ Performance Verification',
-        member: 'Gary Do',
+        title: 'Nick Lai — Đào tạo nội bộ Performance Verification',
+        member: 'Nick Lai',
         focus: 'Performance Verification',
         currentPhase: 'Action',
         cycleNumber: 1,

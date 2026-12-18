@@ -57,7 +57,7 @@ const squash = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim()
 /** "Dấu vân tay" một action để bỏ trùng khi gộp: ngày|người|nội dung */
 export const actFingerprint = (a) => [parseDate(a.date) || '', squash(a.person), squash(a.content || a.raw)].join('|')
 
-/** Một dòng ghi chú "05-Dec-2026 Gary Do: nội dung" → action */
+/** Một dòng ghi chú "05-Dec-2026 Nick Lai: nội dung" → action */
 export function parseAction(s) {
   s = String(s == null ? '' : s).replace(/\t/g, ' ').replace(/\u00a0/g, ' ').trim()
   if (!s) return null

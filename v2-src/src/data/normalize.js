@@ -2,7 +2,7 @@
 import { newId, nowIso } from './ids.js'
 import defaults from './defaults.json' with { type: 'json' }
 
-export const DEFAULT_MEMBERS = ['Gary Do', 'Ace Nguyen', 'Ben Pham', 'Triton Vo', 'David Phu']
+export const DEFAULT_MEMBERS = ['Nick Lai', 'Ace Nguyen', 'Ben Pham', 'Triton Vo', 'David Phu']
 export const DEFAULT_SKILLS = defaults.skills
 export const DEFAULT_ATT_ITEMS = defaults.attItems
 export const LEVELS = ['Basic', 'Advance', 'Expert']

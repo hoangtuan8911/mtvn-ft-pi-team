@@ -20,20 +20,20 @@ const users = () => normUsers(makeTeamDemo().app_users)
 
 test('đổi mật khẩu của tôi: kiểm tra mật khẩu cũ, lưu dạng băm hashPw', () => {
   const u = users()
-  assert.equal(S.changeOwnPassword(u, 'gary', 'sai', 'abcd', 'abcd').error, 'Mật khẩu hiện tại không đúng')
-  assert.equal(S.changeOwnPassword(u, 'gary', 'demo', 'abc', 'abc').error, 'Mật khẩu mới tối thiểu 4 ký tự')
-  assert.equal(S.changeOwnPassword(u, 'gary', 'demo', 'abcd', 'abce').error, 'Xác nhận mật khẩu không khớp')
-  const r = S.changeOwnPassword(u, 'gary', 'demo', 'moi12', 'moi12')
-  const g = r.users.list.find((x) => x.login === 'gary')
-  assert.equal(g.pw, hashPw('gary', 'moi12'))
+  assert.equal(S.changeOwnPassword(u, 'nick', 'sai', 'abcd', 'abcd').error, 'Mật khẩu hiện tại không đúng')
+  assert.equal(S.changeOwnPassword(u, 'nick', 'demo', 'abc', 'abc').error, 'Mật khẩu mới tối thiểu 4 ký tự')
+  assert.equal(S.changeOwnPassword(u, 'nick', 'demo', 'abcd', 'abce').error, 'Xác nhận mật khẩu không khớp')
+  const r = S.changeOwnPassword(u, 'nick', 'demo', 'moi12', 'moi12')
+  const g = r.users.list.find((x) => x.login === 'nick')
+  assert.equal(g.pw, hashPw('nick', 'moi12'))
   assert.ok(pwOk(g, 'moi12'))
   assert.ok(r.users.rev > 0)
-  assert.equal(u.list.find((x) => x.login === 'gary').pw, hashPw('gary', 'demo'), 'không sửa dữ liệu gốc')
+  assert.equal(u.list.find((x) => x.login === 'nick').pw, hashPw('nick', 'demo'), 'không sửa dữ liệu gốc')
 })
 
 test('admin reset mật khẩu theo id', () => {
   const r = S.adminResetPassword(users(), 'u2', 'pass1', 'pass1')
-  assert.equal(r.users.list.find((x) => x.id === 'u2').pw, hashPw('gary', 'pass1'))
+  assert.equal(r.users.list.find((x) => x.id === 'u2').pw, hashPw('nick', 'pass1'))
   assert.equal(S.adminResetPassword(users(), 'u9', 'pass1', 'pass1').error, 'Chọn user cần reset')
 })
 

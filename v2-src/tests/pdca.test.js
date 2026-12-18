@@ -8,8 +8,8 @@ import {
 import makeDemo from '../src/data/demo/pdca.js'
 
 test('dự án mới đúng cấu trúc bản cũ', () => {
-  const p = newProject(['Gary Do', 'Ace Nguyen'], '2026-12-01')
-  assert.equal(p.member, 'Gary Do')
+  const p = newProject(['Nick Lai', 'Ace Nguyen'], '2026-12-01')
+  assert.equal(p.member, 'Nick Lai')
   assert.equal(p.currentPhase, 'Plan')
   assert.equal(p.cycleNumber, 1)
   assert.equal(p.completed, false)

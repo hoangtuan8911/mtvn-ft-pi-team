@@ -40,7 +40,7 @@ export function makeTeamDemo() {
       list: [
         { id: 'u1', login: 'admin', name: 'Admin Demo', role: 'admin', pw: hashPw('admin', 'demo'), perms: {} },
         {
-          id: 'u2', login: 'gary', name: 'Gary Do', role: 'user', pw: hashPw('gary', 'demo'),
+          id: 'u2', login: 'nick', name: 'Nick Lai', role: 'user', pw: hashPw('nick', 'demo'),
           perms: { dashboard: perm(true, false), assess: perm(true, false), pending: perm(true, true), jobnote: perm(true, true), conversation: perm(true, true), kpi: perm(false, false) },
         },
       ],

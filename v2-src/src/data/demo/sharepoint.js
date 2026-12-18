@@ -13,9 +13,9 @@ export default function () {
       jobs: [
         {
           id: 'sj_demo_1', soNumber: '4500123401', euAccount: 'Công ty Thực phẩm An Bình',
-          jobDescription: 'Lắp đặt 2 máy dò kim loại line đóng gói', assigned: 'Gary Do', plannedStart: day(3), jobStatus: 'Pending',
-          actions: [{ id: 'sja_1', date: day(-1), person: 'Gary Do', content: 'Đã xác nhận lịch với khách' }],
-          history: [], edits: [{ at: at(-1), who: 'Gary Do', what: 'thêm action' }],
+          jobDescription: 'Lắp đặt 2 máy dò kim loại line đóng gói', assigned: 'Nick Lai', plannedStart: day(3), jobStatus: 'Pending',
+          actions: [{ id: 'sja_1', date: day(-1), person: 'Nick Lai', content: 'Đã xác nhận lịch với khách' }],
+          history: [], edits: [{ at: at(-1), who: 'Nick Lai', what: 'thêm action' }],
         },
         {
           id: 'sj_demo_2', soNumber: '4500123402', euAccount: 'Nhà máy Nước giải khát Sông Xanh',

@@ -17,9 +17,9 @@ cd v2-src
 npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
-#   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
+#   tài khoản mẫu: admin / demo  (admin),  nick / demo  (user thường)
 npm test             # chạy test logic (node --test), hiện 118 test
-npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
+npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / nick
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
 

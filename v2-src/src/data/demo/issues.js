@@ -33,9 +33,9 @@ export default function () {
                 { device_id: 'dv_2', device: 'Metal Detector M30', serial: 'MD-1002', status: 'Fixed' },
               ],
               activities: [
-                act('a_1', { date: day(-11), activity: 'Hướng dẫn khách kiểm tra cáp đầu dò qua điện thoại', activity_type: 'Remote Support', pic: 'Gary Do', lead_time: day(-9), task_done: true, done_date: day(-10), lead_delta_days: -1, result: 'Lỗi vẫn còn' }),
+                act('a_1', { date: day(-11), activity: 'Hướng dẫn khách kiểm tra cáp đầu dò qua điện thoại', activity_type: 'Remote Support', pic: 'Nick Lai', lead_time: day(-9), task_done: true, done_date: day(-10), lead_delta_days: -1, result: 'Lỗi vẫn còn' }),
                 act('a_2', { date: day(-6), activity: 'Đi onsite thay board điều khiển', activity_type: 'Onsite', pic: 'Ace Nguyen', wo_number: 'WO-5521', lead_time: day(-2) }),
-                act('a_3', { date: day(-1), activity: 'Gửi mail nhà máy hỏi linh kiện thay thế', activity_type: 'Email to factory', pic: 'Gary Do', lead_time: day(4) }),
+                act('a_3', { date: day(-1), activity: 'Gửi mail nhà máy hỏi linh kiện thay thế', activity_type: 'Email to factory', pic: 'Nick Lai', lead_time: day(4) }),
               ],
               edit_log: [log('Admin Demo', 'thêm activity', -1), log('Admin Demo', 'tạo case', -12)],
             },

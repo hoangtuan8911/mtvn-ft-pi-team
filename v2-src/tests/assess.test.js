@@ -10,27 +10,27 @@ const ATT = [{ id: 'speed', group: 'cm', label: 'Job Speed', desc: '' }]
 const K = 'Metal Detector||Basic||Installation||Đấu điện'
 const base = () => ({
   sessions: [
-    { id: 's1', date: '2026-01-01', cycle: 'Plan', label: 'A', members: ['Gary Do', 'Ace Nguyen'] },
-    { id: 's2', date: '2026-06-01', cycle: 'Do', label: 'B', members: ['Gary Do', 'Ace Nguyen'] },
+    { id: 's1', date: '2026-01-01', cycle: 'Plan', label: 'A', members: ['Nick Lai', 'Ace Nguyen'] },
+    { id: 's2', date: '2026-06-01', cycle: 'Do', label: 'B', members: ['Nick Lai', 'Ace Nguyen'] },
   ],
-  scores: { s1: { 'Gary Do': { [K]: 3 } }, s2: { 'Gary Do': { [K]: 6 }, 'Ace Nguyen': { [K]: 4 } } },
+  scores: { s1: { 'Nick Lai': { [K]: 3 } }, s2: { 'Nick Lai': { [K]: 6 }, 'Ace Nguyen': { [K]: 4 } } },
 })
 
 test('tạo đợt mới: không có chu kỳ PDCA, điền sẵn điểm hiện tại (đợt mới nhất có điểm)', () => {
   const { sessions, scores } = base()
-  const r = createSession({ sessions, scores, form: { date: '2026-12-01', label: '' }, members: ['Gary Do', 'Ace Nguyen', 'Ben Pham'], picked: ['Gary Do'], id: 'new' })
+  const r = createSession({ sessions, scores, form: { date: '2026-12-01', label: '' }, members: ['Nick Lai', 'Ace Nguyen', 'Ben Pham'], picked: ['Nick Lai'], id: 'new' })
   assert.equal(r.sessions.length, 3)
-  assert.deepEqual(r.sess, { id: 'new', date: '2026-12-01', label: 'Đợt chấm 2026-12-01', members: ['Gary Do'] })
+  assert.deepEqual(r.sess, { id: 'new', date: '2026-12-01', label: 'Đợt chấm 2026-12-01', members: ['Nick Lai'] })
   assert.deepEqual(r.scores.new, scores.s2)
-  r.scores.new['Gary Do'][K] = 9
-  assert.equal(scores.s2['Gary Do'][K], 6, 'bản sao độc lập, đợt cũ không đổi')
+  r.scores.new['Nick Lai'][K] = 9
+  assert.equal(scores.s2['Nick Lai'][K], 6, 'bản sao độc lập, đợt cũ không đổi')
 })
 
 test('điền sẵn theo đợt mới nhất theo ngày, bỏ qua đợt trống', () => {
   const { sessions, scores } = base()
   // đợt trống nằm cuối danh sách, đợt s2 nằm trước s1 trong mảng
-  const list = [sessions[1], sessions[0], { id: 's3', date: '2026-07-01', label: 'trống', members: ['Gary Do'] }]
-  const r = createSession({ sessions: list, scores: { ...scores, s3: {} }, form: { date: '2026-12-01', label: 'X' }, members: ['Gary Do'], picked: [], id: 'n' })
+  const list = [sessions[1], sessions[0], { id: 's3', date: '2026-07-01', label: 'trống', members: ['Nick Lai'] }]
+  const r = createSession({ sessions: list, scores: { ...scores, s3: {} }, form: { date: '2026-12-01', label: 'X' }, members: ['Nick Lai'], picked: [], id: 'n' })
   assert.deepEqual(r.scores.n, scores.s2)
 })
 
@@ -50,17 +50,17 @@ test('lưu & khóa một người, rồi cả đợt; xóa đợt', () => {
   draft = setDraftScore(draft, 'Ace Nguyen', 'attitude||speed', 5)
   const r1 = saveMember({ sessions, scores, sessId: 's2', member: 'Ace Nguyen', draft: draft['Ace Nguyen'] })
   assert.deepEqual(r1.scores.s2['Ace Nguyen'], { [K]: 8, 'attitude||speed': 5 })
-  assert.equal(r1.scores.s2['Gary Do'][K], 6)
+  assert.equal(r1.scores.s2['Nick Lai'][K], 6)
   const s2 = r1.sessions.find((s) => s.id === 's2')
-  assert.ok(memLocked(s2, 'Ace Nguyen') && !memLocked(s2, 'Gary Do') && !sessLocked(s2))
+  assert.ok(memLocked(s2, 'Ace Nguyen') && !memLocked(s2, 'Nick Lai') && !sessLocked(s2))
 
   const cleared = setDraftScore(draft, 'Ace Nguyen', K, null)
   assert.equal(K in cleared['Ace Nguyen'], false)
 
-  const r2 = saveAll({ sessions: r1.sessions, scores: r1.scores, sessId: 's2', members: ['Gary Do', 'Ace Nguyen'], draft: { 'Gary Do': { [K]: 10 } } })
+  const r2 = saveAll({ sessions: r1.sessions, scores: r1.scores, sessId: 's2', members: ['Nick Lai', 'Ace Nguyen'], draft: { 'Nick Lai': { [K]: 10 } } })
   const s2b = r2.sessions.find((s) => s.id === 's2')
-  assert.ok(sessLocked(s2b) && memLocked(s2b, 'Gary Do'))
-  assert.equal(r2.scores.s2['Gary Do'][K], 10)
+  assert.ok(sessLocked(s2b) && memLocked(s2b, 'Nick Lai'))
+  assert.equal(r2.scores.s2['Nick Lai'][K], 10)
   assert.equal(r2.scores.s2['Ace Nguyen'][K], 8)
 
   const r3 = deleteSession({ ...r2, id: 's1' })
@@ -69,8 +69,8 @@ test('lưu & khóa một người, rồi cả đợt; xóa đợt', () => {
 })
 
 test('đọc tiêu đề có / không có cột 2nd Category', () => {
-  assert.equal(headerLayout(['SBU', 'Level', 'Category', 'Skill', 'Gary Do']).memStart, 4)
-  const h = headerLayout(['SBU', 'Level', 'Category', '2nd Category', 'Skill', 'Gary Do'])
+  assert.equal(headerLayout(['SBU', 'Level', 'Category', 'Skill', 'Nick Lai']).memStart, 4)
+  const h = headerLayout(['SBU', 'Level', 'Category', '2nd Category', 'Skill', 'Nick Lai'])
   assert.equal(h.iCat2, 3)
   assert.equal(h.iSkill, 4)
   assert.equal(h.memStart, 5)
@@ -78,14 +78,14 @@ test('đọc tiêu đề có / không có cột 2nd Category', () => {
 
 test('nhập sheet điểm → điểm; dòng Attitude theo nhãn → khóa theo id', () => {
   const rows = [
-    ['SBU', 'Level', 'Category', '2nd Category', 'Skill', 'Gary Do', 'Ace Nguyen'],
+    ['SBU', 'Level', 'Category', '2nd Category', 'Skill', 'Nick Lai', 'Ace Nguyen'],
     ['Metal Detector', 'Basic', 'Installation', 'Điện', 'Đấu điện', '7', '6,5'],
     ['Metal Detector', 'Basic', 'Installation', '', 'Lắp băng tải', '', '3'],
     ['Attitude', '—', 'Behaviour', '', 'Job Speed', '8', ''],
   ]
   const p = parseScoreSheet(rows, ATT)
-  assert.deepEqual(p.members, ['Gary Do', 'Ace Nguyen'])
-  assert.deepEqual(p.scores['Gary Do'], { [K]: 7, 'attitude||speed': 8 })
+  assert.deepEqual(p.members, ['Nick Lai', 'Ace Nguyen'])
+  assert.deepEqual(p.scores['Nick Lai'], { [K]: 7, 'attitude||speed': 8 })
   assert.equal(p.scores['Ace Nguyen'][K], 6.5)
   assert.deepEqual(p.skills['Metal Detector'].Basic.Installation, ['Đấu điện', 'Lắp băng tải'])
   assert.equal(p.cat2[K], 'Điện')
@@ -94,17 +94,17 @@ test('nhập sheet điểm → điểm; dòng Attitude theo nhãn → khóa theo
 
 test('bỏ qua sheet job nhập nhầm và sheet không có số', () => {
   assert.equal(parseScoreSheet([['SO Number', 'Account Name', 'x', 'y', 'Technician'], ['1', '2', '3', '4', '5']]), null)
-  assert.equal(parseScoreSheet([['SBU', 'Level', 'Category', 'Skill', 'Gary Do'], ['MD', 'Basic', 'C', 'S', '']]), null)
+  assert.equal(parseScoreSheet([['SBU', 'Level', 'Category', 'Skill', 'Nick Lai'], ['MD', 'Basic', 'C', 'S', '']]), null)
 })
 
 test('gắn file khi tạo đợt: gộp mọi sheet điểm vào một đợt', () => {
   const sheets = [
-    { name: 'S1', rows: [['SBU', 'Level', 'Category', 'Skill', 'Gary Do'], ['Metal Detector', 'Basic', 'Installation', 'Đấu điện', 5]] },
+    { name: 'S1', rows: [['SBU', 'Level', 'Category', 'Skill', 'Nick Lai'], ['Metal Detector', 'Basic', 'Installation', 'Đấu điện', 5]] },
     { name: 'S2', rows: [['SBU', 'Level', 'Category', 'Skill', 'Ben Pham'], ['X-ray', 'Basic', 'Cal', 'Hiệu chuẩn', 4]] },
     { name: 'Sessions', rows: [['ID'], ['x']] },
   ]
   const r = importForSession(sheets, ATT)
-  assert.deepEqual(r.members, ['Gary Do', 'Ben Pham'])
+  assert.deepEqual(r.members, ['Nick Lai', 'Ben Pham'])
   assert.equal(r.scores['Ben Pham']['X-ray||Basic||Cal||Hiệu chuẩn'], 4)
   assert.deepEqual(Object.keys(r.skills), ['Metal Detector', 'X-ray'])
   assert.equal(importForSession([{ name: 'x', rows: [] }]), null)
@@ -117,9 +117,9 @@ test('gộp cây skill không xóa skill cũ', () => {
 
 test('xuất rồi nhập lại toàn bộ → giữ nguyên điểm, ô trống không thành 0', () => {
   const { sessions, scores } = base()
-  scores.s2['Gary Do']['attitude||speed'] = 9
+  scores.s2['Nick Lai']['attitude||speed'] = 9
   const flat = [{ sbu: 'Metal Detector', lvl: 'Basic', cat: 'Installation', cat2: '', item: 'Đấu điện', key: K }]
-  const sheets = buildExport({ members: ['Gary Do', 'Ace Nguyen'], flat, attItems: ATT, sessions, scores, actions: [{ id: 'a1', member: '', date: '2026-01-02', text: 'Học', done: true }] })
+  const sheets = buildExport({ members: ['Nick Lai', 'Ace Nguyen'], flat, attItems: ATT, sessions, scores, actions: [{ id: 'a1', member: '', date: '2026-01-02', text: 'Học', done: true }] })
   assert.deepEqual(sheets.map((s) => s.name), ['2026-01-01 Plan A', '2026-06-01 Do B', 'Action Items', 'Sessions'])
   assert.deepEqual(sheets[0].rows[2], ['Attitude', '—', 'Behaviour', 'Job Speed', '', ''])
   assert.deepEqual(sheets[2].rows[1], ['a1', 'All Team', '2026-01-02', 'Học', '✓'])
@@ -128,7 +128,7 @@ test('xuất rồi nhập lại toàn bộ → giữ nguyên điểm, ô trống
   const r = importAll({ sheets, sessions: [], scores: {}, attItems: ATT })
   assert.equal(r.count, 2)
   assert.deepEqual(r.sessions.map((s) => s.id), ['s1', 's2'])
-  assert.deepEqual(r.scores.s2['Gary Do'], { [K]: 6, 'attitude||speed': 9 })
+  assert.deepEqual(r.scores.s2['Nick Lai'], { [K]: 6, 'attitude||speed': 9 })
   assert.deepEqual(r.scores.s1['Ace Nguyen'], {})
   assert.equal(r.lastId, 's2')
   assert.deepEqual(r.skills['Metal Detector'].Basic.Installation, ['Đấu điện'])
@@ -170,7 +170,7 @@ test('điểm Check PDCA → đợt mới đã khóa, chỉ đổi skill của n
   const r = pdcaScoreSession({ sessions, scores, member: 'Ace Nguyen', changes: { [K]: 9, [K2]: 5 }, label: 'PDCA: A', date: '2026-12-18', id: 'p1' })
   assert.deepEqual(r.sess, { id: 'p1', date: '2026-12-18', label: 'PDCA: A', members: ['Ace Nguyen'], locked: true, lockedMembers: { 'Ace Nguyen': true } })
   assert.deepEqual(r.scores.p1['Ace Nguyen'], { [K]: 9, [K2]: 5 })
-  assert.deepEqual(r.scores.p1['Gary Do'], { [K]: 6 }, 'người khác chép nguyên')
+  assert.deepEqual(r.scores.p1['Nick Lai'], { [K]: 6 }, 'người khác chép nguyên')
   assert.equal(scores.s2['Ace Nguyen'][K], 4, 'đợt cũ không đổi')
   assert.equal(r.sessions.length, 3)
 })
@@ -178,9 +178,9 @@ test('điểm Check PDCA → đợt mới đã khóa, chỉ đổi skill của n
 test('chấm nhanh 1 skill: có ghi chú thì lưu kèm đợt, không có thì không thêm trường note', async () => {
   const { pdcaScoreSession } = await import('../src/lib/assess.js')
   const { sessions, scores } = base()
-  const r = pdcaScoreSession({ sessions, scores, member: 'Gary Do', changes: { [K]: 8 }, label: 'Chấm nhanh', date: '2026-12-18', id: 'q1', note: 'xử lý tốt lỗi X-ray' })
+  const r = pdcaScoreSession({ sessions, scores, member: 'Nick Lai', changes: { [K]: 8 }, label: 'Chấm nhanh', date: '2026-12-18', id: 'q1', note: 'xử lý tốt lỗi X-ray' })
   assert.equal(r.sess.note, 'xử lý tốt lỗi X-ray')
-  assert.equal(r.scores.q1['Gary Do'][K], 8)
-  const r2 = pdcaScoreSession({ sessions, scores, member: 'Gary Do', changes: { [K]: 8 }, label: 'Chấm nhanh', date: '2026-12-18', id: 'q2', note: '' })
+  assert.equal(r.scores.q1['Nick Lai'][K], 8)
+  const r2 = pdcaScoreSession({ sessions, scores, member: 'Nick Lai', changes: { [K]: 8 }, label: 'Chấm nhanh', date: '2026-12-18', id: 'q2', note: '' })
   assert.equal('note' in r2.sess, false)
 })

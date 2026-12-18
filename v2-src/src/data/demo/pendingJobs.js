@@ -13,12 +13,12 @@ export default function () {
     {
       id: 'pj_demo_1', stt: '1', woStatus: 'Job Incomplete', woType: 'Corrective Maintenance', woNumber: '40012345',
       shipTo: 'Công ty Thực phẩm An Phú', model: 'X-ray X34', serials: ['XR34-0012'], jobDescription: 'Máy báo lỗi detector, ảnh nhiễu.',
-      territory: 'VN-HCM-PI', city: 'Bình Dương', ftHost: 'Gary Do', ftSupport: 'Ace Nguyen', startDate: day(-20),
+      territory: 'VN-HCM-PI', city: 'Bình Dương', ftHost: 'Nick Lai', ftSupport: 'Ace Nguyen', startDate: day(-20),
       actions: [
-        act('pj_demo_a1', -3, 'Gary Do', 'Chờ báo giá detector từ nhà máy.', { leadTime: day(-1) }), // quá hạn 1 ngày
+        act('pj_demo_a1', -3, 'Nick Lai', 'Chờ báo giá detector từ nhà máy.', { leadTime: day(-1) }), // quá hạn 1 ngày
         act('pj_demo_a2', -10, 'Ace Nguyen', 'Đã kiểm tra onsite, nghi detector hỏng.'),
       ],
-      history: [], edits: [{ at: day(-20) + ' 09:00:00', who: 'Gary Do', what: 'tạo job' }],
+      history: [], edits: [{ at: day(-20) + ' 09:00:00', who: 'Nick Lai', what: 'tạo job' }],
     },
     {
       id: 'pj_demo_2', stt: '2', woStatus: 'Job Incomplete', woType: 'Installation', woNumber: '40012388',
@@ -47,7 +47,7 @@ export default function () {
     {
       id: 'pj_demo_4', stt: '4', woStatus: 'Completed', woType: 'Corrective Maintenance', woNumber: '40012299',
       shipTo: 'Công ty Sữa Đồng Nai', model: 'Checkweigher C33', serials: ['CW33-0456'], jobDescription: 'Thay load cell.',
-      territory: 'VN-HCM-PI', city: 'Đồng Nai', ftHost: 'Ace Nguyen', ftSupport: 'Gary Do', startDate: day(-40),
+      territory: 'VN-HCM-PI', city: 'Đồng Nai', ftHost: 'Ace Nguyen', ftSupport: 'Nick Lai', startDate: day(-40),
       actions: [act('pj_demo_a8', -30, 'Ace Nguyen', 'Đã thay load cell, máy chạy ổn.', { leadTime: day(-28), done: true, doneDate: day(-27) })],
       history: [], edits: [],
     },
@@ -62,7 +62,7 @@ export default function () {
   return {
     pending_jobs: {
       jobs,
-      lastImport: { at: new Date(Date.now() - 86400000).toISOString(), file: 'Pending_report.xlsx', by: 'Gary Do', wo: 4, added: 1, updated: 3, completed: 1, skipped: 2 },
+      lastImport: { at: new Date(Date.now() - 86400000).toISOString(), file: 'Pending_report.xlsx', by: 'Nick Lai', wo: 4, added: 1, updated: 3, completed: 1, skipped: 2 },
     },
   }
 }

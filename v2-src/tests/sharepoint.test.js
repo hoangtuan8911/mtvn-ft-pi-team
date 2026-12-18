@@ -7,7 +7,7 @@ import {
 } from '../src/lib/sharepoint.js'
 import makeDemo from '../src/data/demo/sharepoint.js'
 
-const MEMBERS = ['Gary Do', 'Ace Nguyen', 'Ben Pham']
+const MEMBERS = ['Nick Lai', 'Ace Nguyen', 'Ben Pham']
 
 test('đọc ngày nhiều dạng', () => {
   assert.equal(parseDate(46374), '2026-12-18') // số ngày Excel
@@ -36,14 +36,14 @@ test('tìm cột tiêu đề (kể cả mã SharePoint) và đọc dòng', () =>
   const rows = [
     ['Báo cáo SharePoint', '', ''],
     ['SO Number', 'EU Account', 'Assigned', 'Job Description', 'Planned Start'],
-    ['4500001', 'Cty A', 'gary', 'Lắp máy', 46374],
+    ['4500001', 'Cty A', 'nick', 'Lắp máy', 46374],
     ['', '', '', '', ''],
     ['4500002', 'Cty B', 'Người ngoài', 'Bảo trì', '18-Dec-2026'],
   ]
   assert.equal(findHeader(rows).idx, 1)
   const { jobs } = rowsToJobs(rows, MEMBERS)
   assert.equal(jobs.length, 2)
-  assert.equal(jobs[0].assigned, 'Gary Do')
+  assert.equal(jobs[0].assigned, 'Nick Lai')
   assert.equal(jobs[0].plannedStart, '2026-12-18')
   assert.equal(jobs[1].assigned, 'Người ngoài')
   assert.equal(rowsToJobs([['a']], MEMBERS).error, 'empty')

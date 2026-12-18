@@ -69,7 +69,7 @@ export const HELP = {
   conversation: [
     'Chọn "Tất cả tài khoản" để nhắn cả nhóm, hoặc bấm tên một người để chat riêng.',
     'Enter để gửi, Shift+Enter để xuống dòng. Số đỏ là số tin chưa đọc.',
-    'Gõ "@tên" (vd @gary) để giao việc; người đó nhận thêm thông báo "Được giao việc".',
+    'Gõ "@tên" (vd @nick) để giao việc; người đó nhận thêm thông báo "Được giao việc".',
     '"Xóa hội thoại" là bỏ phiếu: chỉ xóa khi mọi người trong hội thoại cùng đồng ý; bấm lại để hủy phiếu.',
   ],
   actions: [

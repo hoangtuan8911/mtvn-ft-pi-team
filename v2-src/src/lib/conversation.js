@@ -57,7 +57,7 @@ export function voteMembers(thread, logins) {
 
 /**
  * Tìm người được giao việc qua "@tên".
- * Bản cũ lấy hết phần sau @ (kể cả khoảng trắng) nên "@gary làm giúp" không khớp ai.
+ * Bản cũ lấy hết phần sau @ (kể cả khoảng trắng) nên "@nick làm giúp" không khớp ai.
  * Ở đây thử từ dài nhất đến ngắn nhất (theo từng từ), khớp login/tên rồi mới đến "tên chứa".
  */
 export function findAssignee(text, roster) {

@@ -1,15 +1,14 @@
-// Form tạo đợt chấm mới: ngày, chu kỳ PDCA, nhãn, người được chấm, file Excel (tùy chọn).
-// Không gắn file → đợt mới sao chép điểm của đợt trước. Có file → lấy điểm trong file.
+// Form tạo đợt chấm mới: ngày, nhãn, người được chấm, file Excel (tùy chọn). Không chọn chu kỳ PDCA.
+// Không gắn file → đợt mới điền sẵn điểm hiện tại của từng người (đợt chấm mới nhất). Có file → lấy điểm trong file.
 import { useState } from 'react'
 import { Paperclip, X } from 'lucide-react'
-import { Modal, Button, Field, Input, Select, cx } from '../../ui/ui.jsx'
-import { CYCLES } from '../../lib/assess.js'
+import { Modal, Button, Field, Input, cx } from '../../ui/ui.jsx'
 import { today } from '../../data/ids.js'
 import { useT } from '../../i18n/i18n.jsx'
 
 export default function NewSessionModal({ open, onClose, members, onCreate, busy }) {
   const t = useT()
-  const [form, setForm] = useState({ date: today(), cycle: 'Plan', label: '' })
+  const [form, setForm] = useState({ date: today(), label: '' })
   const [picked, setPicked] = useState([])
   const [file, setFile] = useState(null)
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }))
@@ -19,7 +18,7 @@ export default function NewSessionModal({ open, onClose, members, onCreate, busy
   const submit = async () => {
     const ok = await onCreate({ form, picked, file })
     if (ok) {
-      setForm({ date: today(), cycle: 'Plan', label: '' })
+      setForm({ date: today(), label: '' })
       setPicked([])
       setFile(null)
     }
@@ -43,11 +42,8 @@ export default function NewSessionModal({ open, onClose, members, onCreate, busy
         <Field label={t('Ngày')}>
           <Input type="date" value={form.date} onChange={(e) => set('date', e.target.value)} />
         </Field>
-        <Field label={t('Chu kỳ PDCA')}>
-          <Select value={form.cycle} onChange={(e) => set('cycle', e.target.value)} options={CYCLES} />
-        </Field>
-        <Field label={t('Nhãn')} className="col-span-2" hint={t('Để trống sẽ đặt theo chu kỳ và ngày')}>
-          <Input value={form.label} placeholder="Baseline 06/2026" onChange={(e) => set('label', e.target.value)} />
+        <Field label={t('Nhãn')} hint={t('Để trống sẽ đặt theo ngày')}>
+          <Input value={form.label} placeholder="David Review" onChange={(e) => set('label', e.target.value)} />
         </Field>
       </div>
 
@@ -102,7 +98,7 @@ export default function NewSessionModal({ open, onClose, members, onCreate, busy
         <p className="text-[11px] text-slate-400 mt-1">
           {file
             ? t('Điểm và danh sách người lấy theo file. Skill / người mới trong file được thêm vào cấu hình.')
-            : t('Không gắn file: đợt mới sao chép điểm của đợt trước để chấm tiếp.')}
+            : t('Không gắn file: ô điểm điền sẵn điểm hiện tại của từng người, chỉ cần sửa ô có thay đổi.')}
         </p>
       </div>
     </Modal>

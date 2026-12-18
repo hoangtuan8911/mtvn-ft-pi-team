@@ -1,5 +1,7 @@
 // Logic thuần cho tab Chấm điểm (Assess): tạo / lưu & khóa / xóa đợt chấm, nhập / xuất Excel.
-// Không dùng React, không import file JSON → chạy được trong node --test.
+// Không dùng React → chạy được trong node --test.
+import { bestSession } from '../data/normalize.js'
+
 // Cấu trúc dữ liệu giữ đúng bản cũ:
 //   sessions: [{ id, date, cycle, label, members, locked?, lockedMembers?: { tên: true } }]
 //   scores:   { sessId: { tên: { "SBU||Lvl||Cat||skill": điểm, "attitude||<id>": điểm } } }
@@ -23,22 +25,25 @@ export const sessMembers = (s, allMembers) => (s && Array.isArray(s.members) && 
 /* ---------- Tạo / lưu / xóa đợt ---------- */
 
 /**
- * Tạo đợt mới. Không có điểm nhập từ Excel → sao chép toàn bộ điểm của đợt cuối danh sách (như bản cũ).
- * form: { date, cycle, label }, picked: người được chọn (rỗng = cả đội).
+ * Tạo đợt mới: chỉ cần ngày và người được chấm, không chọn chu kỳ PDCA nữa.
+ * Không gắn file → điền sẵn điểm hiện tại = bản sao điểm của đợt chấm mới nhất (theo ngày, có điểm),
+ * nên đợt mới luôn giữ đủ điểm cả đội và Tổng quan chỉ cần đọc đợt cuối cùng.
+ * form: { date, label }, picked: người được chọn (rỗng = cả đội).
  * imported: kết quả importForSession (nếu có gắn file).
+ * Đợt cũ có trường cycle vẫn giữ nguyên; đợt mới không ghi cycle.
  */
 export function createSession({ sessions, scores, form, members, picked, imported, id }) {
-  const label = form.label || `${form.cycle} – ${form.date}`
+  const label = form.label || `Đợt chấm ${form.date}`
   let sessMs = picked && picked.length ? picked.slice() : members.slice()
   let sc
   if (imported) {
     sc = imported.scores
     if (imported.members.length) sessMs = imported.members.slice()
   } else {
-    const prev = sessions[sessions.length - 1]
+    const prev = bestSession(sessions, scores)
     sc = prev && scores[prev.id] ? clone(scores[prev.id]) : {}
   }
-  const sess = { id, date: form.date, cycle: form.cycle, label, members: sessMs }
+  const sess = { id, date: form.date, label, members: sessMs }
   return { sess, sessions: [...sessions, sess], scores: { ...scores, [id]: sc } }
 }
 

@@ -154,7 +154,7 @@ function SessionScoring({ team, canEdit }) {
         members: addMembers(data.cfg.members, imported.members),
       })
       flash(t('Đã tạo đợt và nhập điểm cho {n} người', { n: imported.members.length }))
-    } else if (!file) flash(t('Đã tạo đợt (sao chép điểm đợt trước)'))
+    } else if (!file) flash(t('Đã tạo đợt, điểm hiện tại đã điền sẵn'))
     reset(id)
     setShowNew(false)
     return true
@@ -209,7 +209,7 @@ function SessionScoring({ team, canEdit }) {
               className="w-auto max-w-full"
               value={cur ? cur.id : ''}
               onChange={(e) => pickSession(e.target.value)}
-              options={[...open].reverse().map((s) => ({ value: s.id, label: `${s.date} · [${s.cycle}] ${s.label || s.id}` }))}
+              options={[...open].reverse().map((s) => ({ value: s.id, label: `${s.date} · ${s.cycle ? `[${s.cycle}] ` : ''}${s.label || s.id}` }))}
             />
             {canEdit && (
               <Button size="sm" variant="danger" icon={Trash2} onClick={onDelete}>

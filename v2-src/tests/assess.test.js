@@ -16,22 +16,30 @@ const base = () => ({
   scores: { s1: { 'Gary Do': { [K]: 3 } }, s2: { 'Gary Do': { [K]: 6 }, 'Ace Nguyen': { [K]: 4 } } },
 })
 
-test('tạo đợt mới sao chép điểm của đợt cuối danh sách', () => {
+test('tạo đợt mới: không có chu kỳ PDCA, điền sẵn điểm hiện tại (đợt mới nhất có điểm)', () => {
   const { sessions, scores } = base()
-  const r = createSession({ sessions, scores, form: { date: '2026-12-01', cycle: 'Check', label: '' }, members: ['Gary Do', 'Ace Nguyen', 'Ben Pham'], picked: ['Gary Do'], id: 'new' })
+  const r = createSession({ sessions, scores, form: { date: '2026-12-01', label: '' }, members: ['Gary Do', 'Ace Nguyen', 'Ben Pham'], picked: ['Gary Do'], id: 'new' })
   assert.equal(r.sessions.length, 3)
-  assert.deepEqual(r.sess, { id: 'new', date: '2026-12-01', cycle: 'Check', label: 'Check – 2026-12-01', members: ['Gary Do'] })
+  assert.deepEqual(r.sess, { id: 'new', date: '2026-12-01', label: 'Đợt chấm 2026-12-01', members: ['Gary Do'] })
   assert.deepEqual(r.scores.new, scores.s2)
   r.scores.new['Gary Do'][K] = 9
-  assert.equal(scores.s2['Gary Do'][K], 6, 'bản sao độc lập')
+  assert.equal(scores.s2['Gary Do'][K], 6, 'bản sao độc lập, đợt cũ không đổi')
+})
+
+test('điền sẵn theo đợt mới nhất theo ngày, bỏ qua đợt trống', () => {
+  const { sessions, scores } = base()
+  // đợt trống nằm cuối danh sách, đợt s2 nằm trước s1 trong mảng
+  const list = [sessions[1], sessions[0], { id: 's3', date: '2026-07-01', label: 'trống', members: ['Gary Do'] }]
+  const r = createSession({ sessions: list, scores: { ...scores, s3: {} }, form: { date: '2026-12-01', label: 'X' }, members: ['Gary Do'], picked: [], id: 'n' })
+  assert.deepEqual(r.scores.n, scores.s2)
 })
 
 test('tạo đợt không chọn ai = cả đội; có file thì lấy điểm và người trong file', () => {
   const { sessions, scores } = base()
-  const all = createSession({ sessions, scores, form: { date: 'd', cycle: 'Do', label: 'X' }, members: ['A', 'B'], picked: [], id: 'n1' })
+  const all = createSession({ sessions, scores, form: { date: 'd', label: 'X' }, members: ['A', 'B'], picked: [], id: 'n1' })
   assert.deepEqual(all.sess.members, ['A', 'B'])
   const imported = { members: ['Ben Pham'], skills: {}, cat2: {}, scores: { 'Ben Pham': { [K]: 7 } } }
-  const f = createSession({ sessions, scores, form: { date: 'd', cycle: 'Do', label: 'X' }, members: ['A'], picked: ['A'], imported, id: 'n2' })
+  const f = createSession({ sessions, scores, form: { date: 'd', label: 'X' }, members: ['A'], picked: ['A'], imported, id: 'n2' })
   assert.deepEqual(f.sess.members, ['Ben Pham'])
   assert.deepEqual(f.scores.n2, { 'Ben Pham': { [K]: 7 } })
 })

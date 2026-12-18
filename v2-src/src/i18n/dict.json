@@ -1683,10 +1683,6 @@
   "vi": "Chi tiết từng đợt",
   "en": "Assessment details"
  },
- "Chu kỳ PDCA": {
-  "vi": "Chu kỳ PDCA",
-  "en": "PDCA cycle"
- },
  "Chung": {
   "vi": "Chung",
   "en": "Overall"
@@ -2199,9 +2195,9 @@
   "vi": "Không có thay đổi chưa lưu",
   "en": "No unsaved changes"
  },
- "Không gắn file: đợt mới sao chép điểm của đợt trước để chấm tiếp.": {
-  "vi": "Không gắn file: đợt mới sao chép điểm của đợt trước để chấm tiếp.",
-  "en": "No file: the new session copies scores from the previous session."
+ "Không gắn file: ô điểm điền sẵn điểm hiện tại của từng người, chỉ cần sửa ô có thay đổi.": {
+  "vi": "Không gắn file: ô điểm điền sẵn điểm hiện tại của từng người, chỉ cần sửa ô có thay đổi.",
+  "en": "No file: each score is prefilled with the person's current score; just change the ones that changed."
  },
  "Không khớp tìm kiếm": {
   "vi": "Không khớp tìm kiếm",
@@ -3247,9 +3243,9 @@
   "vi": "Đã qua ngày bắt đầu mà job vẫn Pending",
   "en": "Start date has passed but the job is still Pending"
  },
- "Đã tạo đợt (sao chép điểm đợt trước)": {
-  "vi": "Đã tạo đợt (sao chép điểm đợt trước)",
-  "en": "Session created (copied previous scores)"
+ "Đã tạo đợt, điểm hiện tại đã điền sẵn": {
+  "vi": "Đã tạo đợt, điểm hiện tại đã điền sẵn",
+  "en": "Session created with current scores prefilled"
  },
  "Đã tạo đợt và nhập điểm cho {n} người": {
   "vi": "Đã tạo đợt và nhập điểm cho {n} người",
@@ -3319,9 +3315,9 @@
   "vi": "Đề xuất xóa: {n}/{total} đã đồng ý",
   "en": "Delete proposal: {n}/{total} agreed"
  },
- "Để trống sẽ đặt theo chu kỳ và ngày": {
-  "vi": "Để trống sẽ đặt theo chu kỳ và ngày",
-  "en": "Leave blank to name by cycle and date"
+ "Để trống sẽ đặt theo ngày": {
+  "vi": "Để trống sẽ đặt theo ngày",
+  "en": "Leave blank to name it by date"
  },
  "Đồng bộ dữ liệu cũ": {
   "vi": "Đồng bộ dữ liệu cũ",

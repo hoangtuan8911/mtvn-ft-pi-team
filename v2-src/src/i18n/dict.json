@@ -3456,5 +3456,13 @@
  "Đã đọc {done}/{total} phần": "Read {done}/{total} parts",
  "Tải nguyên vẹn database Firebase, đúng định dạng đang lưu. Không kèm lịch sử sao lưu tự động của bản cũ (rất nặng). Bấm 1 lần để đọc, rồi bấm Lưu file.": "Download the Firebase database exactly as stored. The old version's automatic backup history is left out (very large). Tap once to read, then tap Save file.",
  "Lịch sử sao lưu trên cloud (không tải kèm): {n} bản": "Backup history on the cloud (not included): {n} copies",
- "24 giờ qua: {n} bản": "last 24 hours: {n}"
+ "24 giờ qua: {n} bản": "last 24 hours: {n}",
+ "Chấm nhanh": "Quick score",
+ "Chấm nhanh 1 skill": "Quick score one skill",
+ "Lưu điểm": "Save score",
+ "Điểm hiện tại": "Current score",
+ "Điểm mới": "New score",
+ "Ghi chú (không bắt buộc)": "Note (optional)",
+ "vd: xử lý tốt lỗi X-ray tại khách hàng A": "e.g. handled an X-ray fault well at customer A",
+ "Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.": "Saved as a new scoring session; other skills and other people keep their scores."
 }

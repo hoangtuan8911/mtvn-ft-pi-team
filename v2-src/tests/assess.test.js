@@ -174,3 +174,13 @@ test('điểm Check PDCA → đợt mới đã khóa, chỉ đổi skill của n
   assert.equal(scores.s2['Ace Nguyen'][K], 4, 'đợt cũ không đổi')
   assert.equal(r.sessions.length, 3)
 })
+
+test('chấm nhanh 1 skill: có ghi chú thì lưu kèm đợt, không có thì không thêm trường note', async () => {
+  const { pdcaScoreSession } = await import('../src/lib/assess.js')
+  const { sessions, scores } = base()
+  const r = pdcaScoreSession({ sessions, scores, member: 'Gary Do', changes: { [K]: 8 }, label: 'Chấm nhanh', date: '2026-12-18', id: 'q1', note: 'xử lý tốt lỗi X-ray' })
+  assert.equal(r.sess.note, 'xử lý tốt lỗi X-ray')
+  assert.equal(r.scores.q1['Gary Do'][K], 8)
+  const r2 = pdcaScoreSession({ sessions, scores, member: 'Gary Do', changes: { [K]: 8 }, label: 'Chấm nhanh', date: '2026-12-18', id: 'q2', note: '' })
+  assert.equal('note' in r2.sess, false)
+})

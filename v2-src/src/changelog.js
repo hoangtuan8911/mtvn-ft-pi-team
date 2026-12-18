@@ -5,8 +5,13 @@
 // - id = ngày giờ dạng 'YYYY-MM-DD-HHmm' (vd '2026-12-19-0930'), luôn lớn hơn id cũ (so sánh theo chữ).
 // - KHÔNG sửa, gộp hay đổi id mục đã deploy: máy đã xem sẽ bị hiện lại hoặc bỏ sót.
 // - Viết ngắn, tiếng Việt, theo cách người dùng thấy. Không có mục mới thì pop-up không hiện.
-// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
+// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
+  {
+    id: '2026-12-18g',
+    date: '18/12/2026',
+    items: ['Tổng quan: nút "Chấm nhanh" trên thẻ mỗi người — chọn 1 skill, đổi điểm, ghi chú ngắn. Lưu thành một đợt chấm nhỏ, Tổng quan cập nhật ngay, Tiến độ giữ lịch sử và ghi chú.'],
+  },
   {
     id: '2026-12-18f',
     date: '18/12/2026',

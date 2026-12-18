@@ -1,7 +1,7 @@
 // Tổng quan: điểm kỹ năng và thái độ của từng người theo đợt chấm mới nhất có điểm.
 import { useState } from 'react'
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
-import { Wrench, HeartHandshake, ClipboardList } from 'lucide-react'
+import { Wrench, HeartHandshake, ClipboardList, Zap } from 'lucide-react'
 import { Card, Segmented, Button, Empty } from '../ui/ui.jsx'
 import RadarChart from '../ui/RadarChart.jsx'
 import { useTeam, filterSkills, avgOf, scoreOf, round, PEOPLE_COLORS } from '../lib/team.js'
@@ -10,6 +10,8 @@ import { sbuColor, ATT_GROUPS, avg } from '../data/normalize.js'
 import { useNav } from '../lib/NavContext.jsx'
 import { useT } from '../i18n/i18n.jsx'
 import TeamFilters, { EMPTY_FILTER } from './TeamFilters.jsx'
+import QuickScoreModal from './assess/QuickScoreModal.jsx'
+import { useAuth } from '../lib/AuthContext.jsx'
 
 const GROUP_COLOR = { cm: '#2563eb', gt: '#7c3aed', kl: '#ea580c' }
 const tip = (v, n) => [v > 0 ? Number(v).toFixed(1) : '—', n]
@@ -34,6 +36,8 @@ export default function Dashboard() {
   const [f, setF] = useState(EMPTY_FILTER)
   const [skillView, setSkillView] = useState('radar')
   const [attView, setAttView] = useState('radar')
+  const { can } = useAuth()
+  const [quickFor, setQuickFor] = useState(null) // người đang chấm nhanh
 
   if (!team.sessions.length)
     return (
@@ -91,6 +95,7 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-3">
+      {quickFor && <QuickScoreModal member={quickFor} onClose={() => setQuickFor(null)} />}
       <div className="flex flex-wrap items-center gap-2 justify-between">
         <TeamFilters team={team} value={f} onChange={setF} />
         {sess && (
@@ -124,6 +129,16 @@ export default function Dashboard() {
                     </b>
                   </div>
                 ))}
+                {can('assess') && (
+                  <button
+                    type="button"
+                    onClick={() => setQuickFor(r.name)}
+                    className="mt-1.5 w-full flex items-center justify-center gap-1 rounded-md border border-brand-200 bg-white/70 py-1 text-[11px] font-medium text-brand-700 hover:bg-brand-50"
+                  >
+                    <Zap size={12} />
+                    {t('Chấm nhanh')}
+                  </button>
+                )}
               </div>
             ))}
           </div>

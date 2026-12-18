@@ -48,13 +48,14 @@ export function createSession({ sessions, scores, form, members, picked, importe
 }
 
 /**
- * Điểm Check của PDCA → một đợt chấm mới, đã khóa: chép điểm của đợt mới nhất, đổi đúng các skill
- * của người đó (changes: { khóa skill: điểm }). Đợt cũ không bị sửa.
+ * Điểm Check của PDCA, hoặc "Chấm nhanh 1 skill" ở Tổng quan → một đợt chấm mới, đã khóa: chép điểm của
+ * đợt mới nhất, đổi đúng các skill của người đó (changes: { khóa skill: điểm }). Đợt cũ không bị sửa.
+ * note (không bắt buộc): ghi chú lưu kèm đợt.
  */
-export function pdcaScoreSession({ sessions, scores, member, changes, label, date, id }) {
+export function pdcaScoreSession({ sessions, scores, member, changes, label, date, id, note }) {
   const r = createSession({ sessions, scores, form: { date, label }, members: [member], picked: [member], id })
   r.scores[id][member] = { ...(r.scores[id][member] || {}), ...changes }
-  const sess = { ...r.sess, locked: true, lockedMembers: { [member]: true } }
+  const sess = { ...r.sess, locked: true, lockedMembers: { [member]: true }, ...(note ? { note } : {}) }
   return { sess, sessions: [...sessions, sess], scores: r.scores }
 }
 

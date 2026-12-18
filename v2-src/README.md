@@ -18,7 +18,7 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 114 test
+npm test             # chạy test logic (node --test), hiện 115 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
@@ -115,7 +115,7 @@ Database: `teamperformance-a5879` (Realtime Database, asia-southeast1). Mỗi m�
 | Mục | Nội dung |
 |---|---|
 | `cfg` | `{ members: [tên], skills: {SBU: {Level: {Category: [skill]}}}, skillCat2: {"SBU‖Lvl‖Cat‖skill": cat2}, attItems }` |
-| `sessions` | `[{ id, date, cycle, label, members, locked, lockedMembers }]` — các đợt chấm điểm |
+| `sessions` | `[{ id, date, cycle, label, members, locked, lockedMembers, note }]` — các đợt chấm điểm (`note`: ghi chú của "Chấm nhanh", hiện ở Tiến độ) |
 | `scores` | `{ sessId: { member: { "SBU‖Lvl‖Cat‖skill": điểm, "attitude‖itemId": điểm } } }` (‖ là `\|\|`) |
 | `actions` | việc theo người của bản cũ (sheet "Action Items" khi xuất Excel; tab PDCA không dùng) |
 | `projects` | dự án PDCA: `{ id, title, member, focus, phase, phases: {Plan,Do,Check,Action: {tasks, note, completedAt}}, cycles, cycleNumber, completed }` |

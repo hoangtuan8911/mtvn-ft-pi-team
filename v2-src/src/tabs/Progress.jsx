@@ -206,6 +206,7 @@ export default function Progress() {
                         <span className="text-slate-700">{s.label || s.id}</span>
                         <span className="text-xs text-slate-400">{s.date}</span>
                       </div>
+                      {s.note && <div className="text-[11px] text-slate-500 italic mt-0.5">{s.note}</div>}
                     </td>
                     <ScoreCell v={teamAvg(scores, s.id, people, keys)} />
                     {cells.map((v, i) => (

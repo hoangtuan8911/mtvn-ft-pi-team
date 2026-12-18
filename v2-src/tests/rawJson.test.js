@@ -43,3 +43,11 @@ test('histStats: đếm số bản, bản đầu/cuối, số bản trong 24 gi�
 test('histStats: không có bản nào', () => {
   assert.deepEqual(histStats([]), { count: 0, first: null, last: null, recent: 0 })
 })
+
+import { histToDelete } from '../src/lib/rawJson.js'
+
+test('histToDelete: giữ N bản mới nhất, xóa phần còn lại, khóa lạ thì không xóa', () => {
+  const keys = ['2026-12-18T12:00:00_000Z', 'rác', '2025-01-01T00:00:00_000Z', '2026-12-17T00:00:00_000Z', '2026-12-18T13:00:00_000Z']
+  assert.deepEqual(histToDelete(keys, 2), ['2026-12-17T00:00:00_000Z', '2025-01-01T00:00:00_000Z'])
+  assert.deepEqual(histToDelete(keys, 10), [])
+})

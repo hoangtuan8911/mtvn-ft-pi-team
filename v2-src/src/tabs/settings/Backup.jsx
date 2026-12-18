@@ -3,19 +3,21 @@
 // - Tải file sao lưu: gom dữ liệu đang có ra file.
 // - Mở file để xem: hiện dữ liệu trong file, KHÔNG ghi gì lên cloud (loadBackup).
 // - Khôi phục lên cloud: save() từng mục có trong file, hỏi xác nhận trước. Ghi cloud đang tắt thì chỉ đổi trong trình duyệt.
-// Bản cũ còn sao lưu tự động lên backups/* và "Restore Cloud" từ đó — v2 không dùng backups/* (xem báo cáo).
+// - Dọn lịch sử sao lưu: backups/hist chỉ giữ HIST_KEEP bản mới nhất (anh Nick duyệt 18/12/2026).
+// App tự sao lưu lên backups/* mỗi ngày 1 bản (dailyBackup trong cloudBackup.js).
 import { useState } from 'react'
-import { Cloud, Download, Eye, UploadCloud, CircleCheck, CircleAlert, FileJson } from 'lucide-react'
+import { Cloud, Download, Eye, UploadCloud, CircleCheck, CircleAlert, FileJson, Trash2, Search } from 'lucide-react'
 import { useData } from '../../data/DataContext.jsx'
 import { useT } from '../../i18n/i18n.jsx'
-import { Card, Button, useFlash, FlashText, confirmDo } from '../../ui/ui.jsx'
+import { Card, Button, useFlash, FlashText, confirmDo, ProgressBar } from '../../ui/ui.jsx'
 import { backupFromData } from '../../data/collections.js'
 import { downloadText } from '../../lib/excel.js'
 import { useAuth } from '../../lib/AuthContext.jsx'
 import { backupWorth, backupSummary, backupFileName, restorePlan } from '../../lib/settings.js'
 import { FileButton } from './TeamSkills.jsx'
-import { readRootParts } from '../../data/firebase.js'
-import { rawJsonParts, histStats } from '../../lib/rawJson.js'
+import { readRootParts, listKeys, removeChildren } from '../../data/firebase.js'
+import { HIST_KEEP } from '../../data/cloudBackup.js'
+import { rawJsonParts, histStats, histToDelete } from '../../lib/rawJson.js'
 import { fmtDateTime } from '../../data/ids.js'
 
 const readJson = async (file) => JSON.parse(await file.text())
@@ -41,23 +43,6 @@ function CloudStatus() {
   )
 }
 
-// Thanh tiến trình: % theo số phần đã đọc.
-function ProgressBar({ done, total, mb }) {
-  const t = useT()
-  const pct = Math.round((done / total) * 100)
-  return (
-    <div className="w-full max-w-xs">
-      <div className="flex justify-between text-xs text-slate-500 mb-1">
-        <span>{t('Đã đọc {done}/{total} phần', { done, total })} · {mb} MB</span>
-        <span className="font-semibold text-brand-700">{pct}%</span>
-      </div>
-      <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
-        <div className="h-full rounded-full bg-linear-to-r from-brand-400 to-brand-600 transition-all duration-300" style={{ width: pct + '%' }} />
-      </div>
-    </div>
-  )
-}
-
 function Action({ icon: Icon, title, desc, children, tone = 'slate' }) {
   const color = { slate: 'text-brand-600', amber: 'text-amber-600', red: 'text-red-600' }[tone]
   return (
@@ -69,6 +54,69 @@ function Action({ icon: Icon, title, desc, children, tone = 'slate' }) {
       <p className="text-xs text-slate-500 flex-1">{desc}</p>
       <div>{children}</div>
     </div>
+  )
+}
+
+/**
+ * Dọn lịch sử sao lưu backups/hist: chỉ giữ HIST_KEEP bản mới nhất (anh Nick duyệt 18/12/2026).
+ * Bước 1 "Kiểm tra": đếm số bản (chỉ đọc danh sách khóa). Bước 2 "Xóa": hỏi xác nhận, xóa từng đợt 500 bản, đếm lại.
+ * Chỉ xóa trong backups/hist; dữ liệu chính, backups/latest, prev, meta không bị đụng tới.
+ */
+function HistCleanup() {
+  const t = useT()
+  const [st, setSt] = useState({ state: 'idle' }) // idle | checking | ready {keys, del, stats} | deleting {done,total} | done {deleted, left} | error {msg}
+  const check = async () => {
+    setSt({ state: 'checking' })
+    try {
+      const keys = await listKeys('backups/hist')
+      setSt({ state: 'ready', del: histToDelete(keys, HIST_KEEP), stats: histStats(keys) })
+    } catch (e) {
+      setSt({ state: 'error', msg: t('Không đọc được cloud') + ': ' + (e.message || e) })
+    }
+  }
+  const run = async () => {
+    const { del } = st
+    if (!confirmDo(t('Xóa vĩnh viễn {n} bản sao lưu cũ trên cloud, chỉ giữ {k} bản mới nhất? Không lấy lại được.', { n: del.length.toLocaleString('vi-VN'), k: HIST_KEEP }))) return
+    setSt({ state: 'deleting', done: 0, total: del.length })
+    try {
+      await removeChildren('backups/hist', del, (done) => setSt({ state: 'deleting', done, total: del.length }))
+      const left = (await listKeys('backups/hist')).length
+      setSt({ state: 'done', deleted: del.length, left })
+    } catch (e) {
+      setSt({ state: 'error', msg: t('Xóa bị dừng giữa chừng') + ': ' + (e.message || e) + '. ' + t('Bấm Kiểm tra để xem còn lại bao nhiêu rồi xóa tiếp.') })
+    }
+  }
+  const n = (x) => x.toLocaleString('vi-VN')
+  return (
+    <Action icon={Trash2} tone="amber" title={t('Dọn lịch sử sao lưu')} desc={t('App tự sao lưu lên cloud mỗi ngày 1 bản và chỉ giữ {k} bản mới nhất. Nút này xóa các bản cũ hơn còn tồn từ trước.', { k: HIST_KEEP })}>
+      {st.state === 'ready' ? (
+        <div className="flex flex-col items-start gap-1.5">
+          <span className="text-xs text-slate-600">
+            {t('Đang có {n} bản', { n: n(st.stats.count) })}
+            {st.stats.first && ` · ${fmtDateTime(st.stats.first)} → ${fmtDateTime(st.stats.last)}`}
+          </span>
+          {st.del.length ? (
+            <Button variant="danger" icon={Trash2} onClick={run}>
+              {t('Xóa {n} bản cũ, giữ {k} bản', { n: n(st.del.length), k: HIST_KEEP })}
+            </Button>
+          ) : (
+            <span className="text-xs text-emerald-700">{t('Không có gì để dọn.')}</span>
+          )}
+        </div>
+      ) : st.state === 'deleting' ? (
+        <ProgressBar tone="red" done={st.done} total={st.total} label={t('Đã xóa {done}/{total} bản', { done: n(st.done), total: n(st.total) })} />
+      ) : (
+        <div className="flex flex-col items-start gap-1.5">
+          <Button icon={Search} onClick={check} disabled={st.state === 'checking'}>
+            {st.state === 'checking' ? t('Đang kiểm tra…') : t('Kiểm tra')}
+          </Button>
+          {st.state === 'done' && (
+            <span className="text-xs text-emerald-700">{t('Đã xóa {n} bản, còn {left} bản.', { n: n(st.deleted), left: n(st.left) })}</span>
+          )}
+          {st.state === 'error' && <span className="text-xs text-red-600">{st.msg}</span>}
+        </div>
+      )}
+    </Action>
   )
 }
 
@@ -192,11 +240,12 @@ export default function Backup() {
                 <Button onClick={readRaw} icon={Cloud} disabled={raw.state === 'loading'}>
                   {raw.state === 'loading' ? t('Đang đọc cloud…') : t('Tải bản gốc')}
                 </Button>
-                {raw.state === 'loading' && raw.total > 0 && <ProgressBar done={raw.done} total={raw.total} mb={mbOf(raw.bytes)} />}
+                {raw.state === 'loading' && raw.total > 0 && <ProgressBar done={raw.done} total={raw.total} label={t('Đã đọc {done}/{total} phần', { done: raw.done, total: raw.total }) + ` · ${mbOf(raw.bytes)} MB`} />}
                 {raw.state === 'error' && <span className="text-xs text-red-600">{raw.msg}</span>}
               </div>
             )}
           </Action>
+          {source === 'cloud' && <HistCleanup />}
           <Action icon={Eye} title={t('Mở file sao lưu để xem')} desc={t('Xem dữ liệu trong file ngay trên trang. Chỉ xem trong trình duyệt, không ghi lên cloud.')}>
             <FileButton icon={Eye} accept="application/json,.json" onFile={view}>
               {t('Chọn file…')}

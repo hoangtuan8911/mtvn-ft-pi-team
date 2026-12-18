@@ -119,6 +119,23 @@ export function Select({ className, options, ...p }) {
   )
 }
 
+/** Thanh tiến trình có % (done / total). label: chữ bên trái, vd "Đã đọc 3/11 phần". */
+export function ProgressBar({ done, total, label, tone = 'brand' }) {
+  const pct = total ? Math.round((done / total) * 100) : 0
+  const bar = tone === 'red' ? 'from-red-400 to-red-600' : 'from-brand-400 to-brand-600'
+  return (
+    <div className="w-full max-w-xs">
+      <div className="flex justify-between gap-2 text-xs text-slate-500 mb-1">
+        <span>{label}</span>
+        <span className="font-semibold text-slate-700">{pct}%</span>
+      </div>
+      <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+        <div className={cx('h-full rounded-full bg-linear-to-r transition-all duration-300', bar)} style={{ width: pct + '%' }} />
+      </div>
+    </div>
+  )
+}
+
 export function Badge({ children, color = '#64748b', bg, className, title }) {
   return (
     <span

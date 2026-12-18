@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react'
 import { listen, write, WRITE_ENABLED } from './firebase.js'
 import { COLLECTIONS, emptyData, dataFromBackup, backupFromData } from './collections.js'
-import { pushCloudBackup } from './cloudBackup.js'
+import { pushCloudBackup, dailyBackup } from './cloudBackup.js'
 
 const DataCtx = createContext(null)
 
@@ -65,6 +65,18 @@ export function DataProvider({ children, demo }) {
     }
     return res
   }, [setPath])
+
+  // Tự sao lưu mỗi ngày 1 bản, sau khi đã tải đủ mọi mục từ cloud (không bao giờ sao lưu dữ liệu thiếu).
+  const allLoaded = loaded.length === Object.keys(COLLECTIONS).length
+  const dailyDone = useRef(false)
+  useEffect(() => {
+    if (!WRITE_ENABLED || source !== 'cloud' || !allLoaded || dailyDone.current) return
+    const timer = setTimeout(() => {
+      dailyDone.current = true
+      dailyBackup(backupFromData(dataRef.current, 'daily'))
+    }, 5000)
+    return () => clearTimeout(timer)
+  }, [source, allLoaded])
 
   /** Gọi trước thao tác lớn. Ghi cloud đang bật → sao lưu lên backups/* trước; lỗi thì trả ok:false để dừng thao tác. */
   const backupFirst = useCallback(async (reason) => {

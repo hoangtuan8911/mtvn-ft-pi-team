@@ -1,7 +1,7 @@
 // Kết nối Firebase Realtime Database — cùng database với bản cũ.
 // Ghi cloud đang BẬT (anh Nick duyệt 18/12/2026). Đổi WRITE_ENABLED = false để quay về chỉ đọc.
 import { initializeApp } from 'firebase/app'
-import { getDatabase, ref, onValue, get, set } from 'firebase/database'
+import { getDatabase, ref, onValue, get, set, update } from 'firebase/database'
 import { toFb, fromFb } from './codec.js'
 
 export const WRITE_ENABLED = true
@@ -87,6 +87,23 @@ export async function readRootParts(onProgress = () => {}) {
     onProgress({ done: leaves.length, total: paths.length, bytes })
   }
   return { leaves, histKeys }
+}
+
+/** Danh sách khóa con của một nhánh (REST ?shallow=true, không tải nội dung). */
+export async function listKeys(path) {
+  return Object.keys(JSON.parse(await restText(path, '?shallow=true')) || {})
+}
+
+/** Xóa các mục con `keys` của nhánh `path` (chỉ trong nhánh đó), mỗi lần 500 khóa. onProgress(đã xóa). */
+export async function removeChildren(path, keys, onProgress = () => {}) {
+  if (!WRITE_ENABLED) throw new Error('Ghi cloud đang tắt')
+  const bad = keys.find((k) => !k || /[/.#$[\]]/.test(k))
+  if (bad !== undefined) throw new Error('Khóa không hợp lệ: ' + bad)
+  for (let i = 0; i < keys.length; i += 500) {
+    const chunk = keys.slice(i, i + 500)
+    await update(ref(database(), path), Object.fromEntries(chunk.map((k) => [k, null])))
+    onProgress(Math.min(i + 500, keys.length))
+  }
 }
 
 /** Ghi một mục theo đúng định dạng cũ {_json}. Bị chặn khi WRITE_ENABLED = false. */

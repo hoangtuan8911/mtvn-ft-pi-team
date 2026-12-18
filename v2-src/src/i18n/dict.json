@@ -3464,5 +3464,53 @@
  "Điểm mới": "New score",
  "Ghi chú (không bắt buộc)": "Note (optional)",
  "vd: xử lý tốt lỗi X-ray tại khách hàng A": "e.g. handled an X-ray fault well at customer A",
- "Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.": "Saved as a new scoring session; other skills and other people keep their scores."
+ "Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.": "Saved as a new scoring session; other skills and other people keep their scores.",
+ "Xóa vĩnh viễn {n} bản sao lưu cũ trên cloud, chỉ giữ {k} bản mới nhất? Không lấy lại được.": {
+  "vi": "Xóa vĩnh viễn {n} bản sao lưu cũ trên cloud, chỉ giữ {k} bản mới nhất? Không lấy lại được.",
+  "en": "Permanently delete {n} old cloud backups and keep only the {k} newest? This cannot be undone."
+ },
+ "Xóa bị dừng giữa chừng": {
+  "vi": "Xóa bị dừng giữa chừng",
+  "en": "Deletion stopped partway"
+ },
+ "Bấm Kiểm tra để xem còn lại bao nhiêu rồi xóa tiếp.": {
+  "vi": "Bấm Kiểm tra để xem còn lại bao nhiêu rồi xóa tiếp.",
+  "en": "Press Check to see what is left, then delete again."
+ },
+ "Dọn lịch sử sao lưu": {
+  "vi": "Dọn lịch sử sao lưu",
+  "en": "Clean up backup history"
+ },
+ "App tự sao lưu lên cloud mỗi ngày 1 bản và chỉ giữ {k} bản mới nhất. Nút này xóa các bản cũ hơn còn tồn từ trước.": {
+  "vi": "App tự sao lưu lên cloud mỗi ngày 1 bản và chỉ giữ {k} bản mới nhất. Nút này xóa các bản cũ hơn còn tồn từ trước.",
+  "en": "The app backs up to the cloud once a day and keeps only the {k} newest copies. This button deletes older copies left from before."
+ },
+ "Đang có {n} bản": {
+  "vi": "Đang có {n} bản",
+  "en": "{n} copies now"
+ },
+ "Xóa {n} bản cũ, giữ {k} bản": {
+  "vi": "Xóa {n} bản cũ, giữ {k} bản",
+  "en": "Delete {n} old copies, keep {k}"
+ },
+ "Không có gì để dọn.": {
+  "vi": "Không có gì để dọn.",
+  "en": "Nothing to clean up."
+ },
+ "Đã xóa {done}/{total} bản": {
+  "vi": "Đã xóa {done}/{total} bản",
+  "en": "Deleted {done}/{total} copies"
+ },
+ "Đang kiểm tra…": {
+  "vi": "Đang kiểm tra…",
+  "en": "Checking…"
+ },
+ "Kiểm tra": {
+  "vi": "Kiểm tra",
+  "en": "Check"
+ },
+ "Đã xóa {n} bản, còn {left} bản.": {
+  "vi": "Đã xóa {n} bản, còn {left} bản.",
+  "en": "Deleted {n} copies, {left} left."
+ }
 }

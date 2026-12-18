@@ -18,7 +18,7 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 115 test
+npm test             # chạy test logic (node --test), hiện 116 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
@@ -47,8 +47,8 @@ v2-src/
     App.jsx                khung app: header, menu, nạp tab theo tên
     changelog.js           ghi chú cập nhật cho pop-up "Bản cập nhật mới"
     data/
-      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRootParts (tải bản gốc từng nhánh, bỏ backups/hist) / write
-      cloudBackup.js       sao lưu lên backups/* trước thao tác lớn (định dạng bản cũ)
+      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRootParts (tải bản gốc từng nhánh, bỏ backups/hist) / write / listKeys / removeChildren (xóa từng đợt 500 khóa)
+      cloudBackup.js       sao lưu lên backups/* trước thao tác lớn và mỗi ngày 1 bản (dailyBackup); backups/hist chỉ giữ HIST_KEEP=10 bản
       codec.js             định dạng lưu {_json: "..."} giống bản cũ
       collections.js       danh sách mục dữ liệu + cách chuẩn hóa; đọc/ghi file Backup JSON
       DataContext.jsx      useData(): { data, save(path, value), source, status, ... }
@@ -130,7 +130,7 @@ Database: `teamperformance-a5879` (Realtime Database, asia-southeast1). Mỗi m�
 | `app_users` | `{ list: [{ id, login, name, pw, role, perms: { tab: { show, edit } } }], rev }` |
 | `quan_sat` | `{ obs: [...] }` — dữ liệu app Ghi quan sát nhúng trong tab Chấm điểm |
 | `admin_pin` | PIN admin (chuỗi) — bản cũ chỉ lưu, không dùng để đăng nhập |
-| `backups/*` | bản sao lưu: latest, prev, meta, hist/<thời điểm>. v2 ghi vào đây trước thao tác lớn (khi ghi cloud bật), cùng định dạng bản cũ |
+| `backups/*` | bản sao lưu: latest, prev, meta, hist/<thời điểm>. v2 ghi vào đây trước thao tác lớn và mỗi ngày 1 bản (khi ghi cloud bật), cùng định dạng bản cũ. hist chỉ giữ 10 bản mới nhất (tự xóa bản cũ hơn; admin dọn hết bằng Cài đặt → Sao lưu → Dọn lịch sử sao lưu). App cũ /old/ đã tắt sao lưu tự động 15 phút/lần (18/12/2026), chỉ còn sao lưu trước thao tác lớn |
 
 Mật khẩu lưu dạng băm FNV-1a của `login#matkhau` (xem `lib/auth.js`).
 

@@ -18,7 +18,7 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 107 test
+npm test             # chạy test logic (node --test), hiện 108 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
@@ -27,12 +27,14 @@ Sau khi build, commit `v2-src/`, `index.html`, `app/` (và logo / `quan-sat-embe
 
 ## Pop-up "Bản cập nhật mới"
 
-Lần đầu mở app sau mỗi lần cập nhật, người dùng (đã đăng nhập) thấy pop-up ghi thời gian build và các thay đổi.
-Bấm "Đã hiểu" thì máy / trình duyệt đó không hiện lại (lưu id đã xem ở localStorage `v2_seen_update`).
+Lần đầu mở app sau mỗi lần cập nhật, người dùng (đã đăng nhập) thấy pop-up ghi thời gian build và **chỉ những mục chưa
+thông báo trên máy / trình duyệt đó**. Bấm "Đã hiểu" thì lưu id mới nhất đã xem (localStorage `v2_seen_update`);
+lần sau chỉ hiện mục có id lớn hơn. Không có mục mới thì không hiện. Máy mở lần đầu chỉ thấy mục mới nhất.
 
-Mỗi lần deploy có thay đổi người dùng thấy: mở `src/changelog.js`, **thêm một mục mới lên đầu** với `id` chưa dùng
-(vd `'2026-12-19a'`), `date` và vài dòng `items` ngắn bằng tiếng Việt. Không thêm mục thì pop-up không hiện.
-Logic chọn mục cần hiện: `src/lib/updateNotice.js` (có test).
+Mỗi lần deploy có thay đổi người dùng thấy, mở `src/changelog.js` và **thêm một mục mới lên đầu**:
+- `id` dạng ngày giờ `'YYYY-MM-DD-HHmm'` (vd `'2026-12-19-0930'`), luôn lớn hơn id cũ; `date`; vài dòng `items` ngắn, tiếng Việt.
+- **Không sửa, gộp hay đổi id mục đã deploy**, nếu không máy đã xem sẽ bị hiện lại hoặc bỏ sót.
+Logic chọn mục: `src/lib/updateNotice.js`; test kiểm tra id không trùng và giảm dần.
 
 ## Cấu trúc thư mục
 

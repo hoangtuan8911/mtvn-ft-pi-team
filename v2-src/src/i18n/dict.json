@@ -3393,5 +3393,7 @@
  "Tải bản gốc": "Download raw copy",
  "Tải nguyên vẹn cả database Firebase, đúng định dạng đang lưu, kể cả các bản backups. Dùng làm bản an toàn.": "Download the whole Firebase database exactly as stored, including backups. Keep it as a safety copy.",
  "Tải toàn bộ dữ liệu cloud (bản gốc)": "Download all cloud data (raw)",
- "Đã tải toàn bộ dữ liệu cloud": "Downloaded all cloud data"
+ "Đã tải toàn bộ dữ liệu cloud": "Downloaded all cloud data",
+ "Có thay đổi chưa lưu được lên cloud. Kiểm tra mạng rồi tải lại trang và làm lại.": "Some changes could not be saved to the cloud. Check the connection, reload the page and redo them.",
+ "Đang xem file sao lưu / dữ liệu mẫu.": "Viewing a backup file / sample data."
 }

@@ -1,11 +1,10 @@
 // Kết nối Firebase Realtime Database — cùng database với bản cũ.
-// v2 đang ở CHẾ ĐỘ CHỈ ĐỌC: mọi lệnh ghi bị chặn ở đây, nên không thể làm hỏng dữ liệu thật.
+// Ghi cloud đang BẬT (anh Nick duyệt 18/12/2026). Đổi WRITE_ENABLED = false để quay về chỉ đọc.
 import { initializeApp } from 'firebase/app'
 import { getDatabase, ref, onValue, get, set } from 'firebase/database'
 import { toFb, fromFb } from './codec.js'
 
-// Đổi thành true khi anh duyệt cho v2 ghi lên cloud.
-export const WRITE_ENABLED = false
+export const WRITE_ENABLED = true
 
 const FB_CONFIG = {
   apiKey: 'AIzaSyC51IJLmqkG2k4kDeVEWsv8KkebrZ9Xe_M',

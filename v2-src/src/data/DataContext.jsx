@@ -1,5 +1,5 @@
 // Kho dữ liệu chung của app. Đọc trực tiếp từ Firebase (hoặc file backup / dữ liệu mẫu).
-// Khi WRITE_ENABLED = false: mọi thay đổi chỉ nằm trong bộ nhớ trang, tải lại trang là mất.
+// Khi WRITE_ENABLED = false, hoặc đang xem file / dữ liệu mẫu: mọi thay đổi chỉ nằm trong bộ nhớ trang, tải lại trang là mất.
 import { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react'
 import { listen, write, WRITE_ENABLED } from './firebase.js'
 import { COLLECTIONS, emptyData, dataFromBackup, backupFromData } from './collections.js'

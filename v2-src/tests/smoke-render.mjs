@@ -1,9 +1,11 @@
 // Thử hiển thị mọi tab + cả khung app bằng dữ liệu mẫu, không cần trình duyệt.
 // Chạy: npm run smoke   (dùng Vite SSR để nạp file .jsx)
+// Thử với file sao lưu thật: DATA_FILE=/đường/dẫn/backup.json npm run smoke (file này KHÔNG đưa vào repo)
 // Với mỗi vai (khách / admin / gary) render từng tab; lỗi hoặc cảnh báo React → báo FAIL.
 import { createServer } from 'vite'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
+import { readFileSync } from 'node:fs'
 
 const store = {}
 globalThis.localStorage = {
@@ -31,7 +33,7 @@ try {
   const { TABS } = await load('/src/tabs/registry.js')
   const App = (await load('/src/App.jsx')).default
   const h = React.createElement
-  const demo = makeDemo()
+  const demo = process.env.DATA_FILE ? JSON.parse(readFileSync(process.env.DATA_FILE, 'utf8')) : makeDemo()
   const users = demo.app_users.list || demo.app_users
 
   const roles = [['khách', null], ...users.map((u) => [u.login, { login: u.login, name: u.name, role: u.role, perms: u.perms }])]

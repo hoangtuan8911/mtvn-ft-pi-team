@@ -3,12 +3,11 @@
 Mã nguồn viết lại của app Field Tech PI Dashboard v2. Bản build nằm ở thư mục `../v2/` và chạy tại
 `https://hoangtuan8911.github.io/mtvn-ft-pi-team/v2/`.
 
-> **Đang ở chế độ CHỈ ĐỌC.** App đọc cùng database Firebase với bản cũ nhưng không ghi gì lên cloud.
-> Mọi chỉnh sửa trên trang chỉ nằm trong bộ nhớ trình duyệt và mất khi tải lại.
+> **Ghi cloud đang BẬT** (anh Nick duyệt 18/12/2026). App đọc và ghi cùng database Firebase với bản cũ, đúng định dạng cũ.
 > An toàn khi ghi: `save()` chỉ ghi khi nguồn là cloud (không phải file / dữ liệu mẫu) và mục đó đã tải xong từ cloud.
 > Thao tác lớn (nhập Excel, xóa toàn bộ, khôi phục, nhập cấu trúc kỹ năng) gọi `backupFirst(lý do)` trước; sao lưu lỗi thì dừng.
 > Cài đặt → Sao lưu có nút "Tải toàn bộ dữ liệu cloud (bản gốc)" để giữ bản an toàn trên máy.
-> Muốn bật ghi: đổi `WRITE_ENABLED = true` trong `src/data/firebase.js` (chỉ làm khi anh Nick duyệt).
+> Muốn quay về chỉ đọc: đổi `WRITE_ENABLED = false` trong `src/data/firebase.js`.
 
 ## Chạy thử trên máy
 

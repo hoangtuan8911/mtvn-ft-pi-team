@@ -1,34 +1,32 @@
-# MT Skills Tracker v10
+# Field Tech PI Dashboard v2 · MTVN Field Tech PI Team
 
-PI Field Service · MT Vietnam skills assessment app (built `dist`).
+Link chính: https://hoangtuan8911.github.io/mtvn-ft-pi-team/
 
-**Local rewrite (readable source):** see [`app-src/`](./app-src/) — run on Mac with `npm install && npm run dev`. Not wired to Firebase yet.
+| Thư mục | Nội dung |
+|---|---|
+| `v2-src/` | Mã nguồn app (React + Vite). Hướng dẫn sửa code: [`v2-src/README.md`](./v2-src/README.md) |
+| `index.html`, `app/`, logo, `quan-sat-embed.js` | Bản build của v2 (tạo bằng `npm run build` trong `v2-src/`, đừng sửa tay) |
+| `old/` | App cũ (MT Skills Tracker v10, bản build), mở tại `/old/` để dùng tạm khi cần |
+| `v2/` | Chỉ chuyển hướng link cũ `/v2/` về link chính |
+| `ghi-quan-sat-team/` | App Ghi quan sát Team (trang riêng) |
+| `app-src/` | Bản viết lại thử trước đây (không dùng) |
+| `assets/` | Logo dùng chung cho `ghi-quan-sat-team/` |
+| `tools/` | Script tự động backup trên Mac |
 
-Open root `index.html` via a static host, or serve this folder locally.
+Dữ liệu: Firebase Realtime Database `teamperformance-a5879`, mỗi mục lưu dạng `{_json: "..."}`. v2 và app cũ dùng chung dữ liệu.
 
-Admin PIN is set in **Settings**. Use **View only / Admin** in the header to sign in before creating sessions or saving scores.
+## Quay lại app cũ ở link chính
 
-## Firebase Rules (cross-device / incognito login)
+Cách nhanh (dữ liệu không đổi, chỉ đổi giao diện):
 
-This static app has no Firebase Auth. Realtime Database must allow public read/write for sync to work.
-
-In Firebase Console → Realtime Database → Rules, publish:
-
-```json
-{
-  "rules": {
-    ".read": true,
-    ".write": true
-  }
-}
+```
+git mv old/index.html index.html
+git mv old/assets/index-*.js old/assets/index-*.css old/assets/quan-sat-embed.js assets/
+git commit -m "Quay lại app cũ" && git push
 ```
 
-Or deploy `database.rules.json` from this repo. If Rules block access, the header shows **Cloud bị khóa Rules**. Temporary workaround: Backup JSON on the main PC, then Restore JSON on the other browser before login.
+Hoặc lấy nguyên trạng từ nhánh `backup-2026-12-18`.
 
-### Upload local Backup JSON to cloud
+## Firebase Rules
 
-Admin header button **⬆️ Đẩy file lên Cloud** reads a previously downloaded Backup JSON and writes it to Firebase (`backups/*` + live paths). Requires open Realtime Database Rules. Use this to re-seed cloud from a file kept on your PC (e.g. after data loss).
-
-### Backup trước khi Import Excel
-
-Pending Job / Sharepoint Job **Import Excel** và **Xóa data** gọi `bkRequireCloud` trước khi đổi data. Nếu ghi cloud thất bại → thao tác bị hủy và hiện lỗi. Backup JSON thủ công cũng báo **⛔ LỖI** khi file tải được nhưng cloud fail.
+App chưa có Firebase Auth nên Rules đang mở đọc/ghi (`database.rules.json`). Cần làm bảo mật sau.

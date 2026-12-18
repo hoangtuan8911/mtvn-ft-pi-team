@@ -9,10 +9,12 @@ const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
 }).formatToParts(new Date()).map(x => [x.type, x.value]))
 const BUILD_TIME = `${p.day}-${p.month}-${p.year} ${p.hour}:${p.minute} (UTC+7)`
 
-// Build ra thư mục ../v2 để GitHub Pages phục vụ ở /mtvn-ft-pi-team/v2/
+// Build ra gốc repo (link chính https://hoangtuan8911.github.io/mtvn-ft-pi-team/):
+// index.html + logo + quan-sat-embed.js ở gốc, JS/CSS trong thư mục app/.
+// Không xóa cả thư mục gốc (emptyOutDir: false); thư mục app/ cũ được xóa ở bước prebuild trong package.json.
 export default defineConfig({
   base: './',
   plugins: [react(), tailwindcss()],
   define: { __BUILD_TIME__: JSON.stringify(BUILD_TIME) },
-  build: { outDir: '../v2', emptyOutDir: true, chunkSizeWarningLimit: 3000 },
+  build: { outDir: '..', emptyOutDir: false, assetsDir: 'app', chunkSizeWarningLimit: 3000 },
 })

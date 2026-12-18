@@ -1,7 +1,8 @@
 # Field Tech PI Dashboard v2 (mã nguồn)
 
-Mã nguồn viết lại của app Field Tech PI Dashboard v2. Bản build nằm ở thư mục `../v2/` và chạy tại
-`https://hoangtuan8911.github.io/mtvn-ft-pi-team/v2/`.
+Mã nguồn viết lại của app Field Tech PI Dashboard v2. Bản build nằm ở gốc repo (`../index.html`, `../app/`, logo, `quan-sat-embed.js`) và chạy tại link chính
+`https://hoangtuan8911.github.io/mtvn-ft-pi-team/`. Link cũ `/v2/` tự chuyển về link chính.
+App cũ (bản build trước khi viết lại) giữ ở `../old/` và nhánh `backup-2026-12-18`.
 
 > **Ghi cloud đang BẬT** (anh Nick duyệt 18/12/2026). App đọc và ghi cùng database Firebase với bản cũ, đúng định dạng cũ.
 > An toàn khi ghi: `save()` chỉ ghi khi nguồn là cloud (không phải file / dữ liệu mẫu) và mục đó đã tải xong từ cloud.
@@ -19,10 +20,10 @@ npm run dev          # mở http://localhost:5173
 #   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
 npm test             # chạy test logic (node --test), hiện 94 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
-npm run build        # build ra ../v2  (GitHub Pages phục vụ thư mục này)
+npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
 
-Sau khi build, commit cả `v2-src/` và `v2/` rồi push lên `main`; GitHub Pages tự cập nhật.
+Sau khi build, commit `v2-src/`, `index.html`, `app/` (và logo / `quan-sat-embed.js` nếu đổi) rồi push lên `main`; GitHub Pages tự cập nhật.
 
 ## Cấu trúc thư mục
 

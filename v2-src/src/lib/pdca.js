@@ -6,6 +6,10 @@
 //   Plan / Action: { id, text }
 //   Do:    { id, text, content, startDate, endDate, leadTime }
 //   Check: { id, text, score (0–10 | null), result ('pass'|'fail'|null), note }
+// Dự án gắn skill (mới, không bắt buộc): sbu, level, skills: [khóa skill "SBU||Level||Category||Item"].
+//   Mỗi việc Plan / Do / Check của skill mang thêm skillKey. Xong Check thì điểm các skill này được ghi
+//   vào một đợt chấm mới (xem pdcaScoreSession trong src/lib/assess.js); Check lưu id đợt đó ở scoreSessionId.
+//   Dự án cũ không có các trường này thì chạy như trước.
 
 export const PHASES = ['Plan', 'Do', 'Check', 'Action']
 export const PHASE_COLOR = { Plan: '#3b82f6', Do: '#f59e0b', Check: '#8b5cf6', Action: '#10b981' }
@@ -45,7 +49,27 @@ export function newProject(members = [], date = todayStr()) {
     cycles: [],
     createdAt: date,
     phases: emptyPhases(),
+    sbu: '',
+    level: '',
+    skills: [],
   }
+}
+
+/** Việc Plan cho từng skill: tên việc = tên skill, giữ khóa skill. flat: danh sách từ flattenSkills. */
+export function skillPlanTasks(keys, flat) {
+  return keys.map((key) => {
+    const s = flat.find((x) => x.key === key)
+    return { id: uid('t'), text: s ? s.item : key.split('||').pop(), skillKey: key }
+  })
+}
+
+/** Điểm Check của các skill: { khóa skill: điểm } (bỏ qua ô trống). */
+export function checkSkillScores(p) {
+  const out = {}
+  p.phases.Check.tasks.forEach((t) => {
+    if (t.skillKey && t.score != null && t.score !== '' && !isNaN(Number(t.score))) out[t.skillKey] = Number(t.score)
+  })
+  return out
 }
 
 /** Bổ sung trường thiếu khi đọc dữ liệu (dữ liệu cũ có thể thiếu phase/tasks). */
@@ -66,6 +90,7 @@ export function normProject(p) {
     cycleNumber: src.cycleNumber || 1,
     completed: !!src.completed,
     cycles: Array.isArray(src.cycles) ? src.cycles : [],
+    skills: Array.isArray(src.skills) ? src.skills : [],
     phases,
   }
 }
@@ -75,8 +100,8 @@ export const updateProject = (list, id, fn) => list.map((p) => (p.id === id ? fn
 
 const withPhase = (p, ph, fn) => ({ ...p, phases: { ...p.phases, [ph]: fn(p.phases[ph]) } })
 
-export const addTask = (p, ph, text) =>
-  withPhase(p, ph, (x) => ({ ...x, tasks: [...x.tasks, { id: uid('t'), text }] }))
+export const addTask = (p, ph, text, extra = {}) =>
+  withPhase(p, ph, (x) => ({ ...x, tasks: [...x.tasks, { id: uid('t'), text, ...extra }] }))
 
 export const delTask = (p, ph, taskId) => withPhase(p, ph, (x) => ({ ...x, tasks: x.tasks.filter((t) => t.id !== taskId) }))
 
@@ -84,6 +109,8 @@ export const updTask = (p, ph, taskId, field, value) =>
   withPhase(p, ph, (x) => ({ ...x, tasks: x.tasks.map((t) => (t.id === taskId ? { ...t, [field]: value } : t)) }))
 
 export const setNote = (p, ph, note) => withPhase(p, ph, (x) => ({ ...x, note }))
+
+const sk = (t) => (t.skillKey ? { skillKey: t.skillKey } : {})
 
 /** Khi sang giai đoạn mới: Do lấy danh sách từ Plan, Check lấy từ Do (chỉ khi giai đoạn đó còn trống). */
 export function seedPhase(p, next) {
@@ -93,10 +120,10 @@ export function seedPhase(p, next) {
   if (next === 'Do')
     return {
       ...cur,
-      tasks: p.phases.Plan.tasks.map((t) => ({ id: `t_${stamp}_${t.id}`, text: t.text, content: '', startDate: '', endDate: '', leadTime: '' })),
+      tasks: p.phases.Plan.tasks.map((t) => ({ id: `t_${stamp}_${t.id}`, text: t.text, ...sk(t), content: '', startDate: '', endDate: '', leadTime: '' })),
     }
   if (next === 'Check')
-    return { ...cur, tasks: p.phases.Do.tasks.map((t) => ({ id: `t_${stamp}_${t.id}`, text: t.text, score: null, result: null, note: '' })) }
+    return { ...cur, tasks: p.phases.Do.tasks.map((t) => ({ id: `t_${stamp}_${t.id}`, text: t.text, ...sk(t), score: null, result: null, note: '' })) }
   return cur
 }
 
@@ -134,6 +161,15 @@ export const completeCycle = (p, date = todayStr()) => ({
   completed: true,
 })
 
+/** Vòng mới của dự án gắn skill: Plan có sẵn lại các skill của dự án. */
+function reseedPlan(p) {
+  const ph = emptyPhases()
+  const seen = {}
+  p.phases.Plan.tasks.forEach((t) => t.skillKey && (seen[t.skillKey] = t.text))
+  ph.Plan.tasks = (p.skills || []).map((key) => ({ id: uid('t'), text: seen[key] || key.split('||').pop(), skillKey: key }))
+  return ph
+}
+
 /** Lưu vòng hiện tại vào lịch sử và mở vòng mới từ Plan. */
 export function startNewCycle(p, date = todayStr()) {
   const snap = {
@@ -149,7 +185,7 @@ export function startNewCycle(p, date = todayStr()) {
     currentPhase: 'Plan',
     cycleNumber: (p.cycleNumber || 1) + 1,
     createdAt: date,
-    phases: emptyPhases(),
+    phases: reseedPlan(p),
     cycles: [...(p.cycles || []), snap],
   }
 }

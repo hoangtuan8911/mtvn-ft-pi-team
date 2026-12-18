@@ -162,3 +162,15 @@ test('điểm cũ: đợt có điểm ngay trước, và so điểm có đổi',
   assert.equal(scoreChanged(0, null), true)
   assert.equal(scoreChanged(6, 7), true)
 })
+
+test('điểm Check PDCA → đợt mới đã khóa, chỉ đổi skill của người đó, đợt cũ không đổi', async () => {
+  const { pdcaScoreSession } = await import('../src/lib/assess.js')
+  const { sessions, scores } = base()
+  const K2 = 'X-ray||Basic||Installation||IO'
+  const r = pdcaScoreSession({ sessions, scores, member: 'Ace Nguyen', changes: { [K]: 9, [K2]: 5 }, label: 'PDCA: A', date: '2026-12-18', id: 'p1' })
+  assert.deepEqual(r.sess, { id: 'p1', date: '2026-12-18', label: 'PDCA: A', members: ['Ace Nguyen'], locked: true, lockedMembers: { 'Ace Nguyen': true } })
+  assert.deepEqual(r.scores.p1['Ace Nguyen'], { [K]: 9, [K2]: 5 })
+  assert.deepEqual(r.scores.p1['Gary Do'], { [K]: 6 }, 'người khác chép nguyên')
+  assert.equal(scores.s2['Ace Nguyen'][K], 4, 'đợt cũ không đổi')
+  assert.equal(r.sessions.length, 3)
+})

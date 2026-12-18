@@ -41,15 +41,21 @@ export function PhaseDots({ project }) {
   )
 }
 
-export default function ProjectDetail({ project: p, canEdit, onChange, onDelete, onBack }) {
+export default function ProjectDetail({ project: p, canEdit, onChange, onDelete, onBack, team, onCheckDone }) {
   const t = useT()
   const [report, setReport] = useState(false)
   const idx = PHASES.indexOf(p.currentPhase)
 
-  function doAdvance() {
+  async function doAdvance() {
     const w = advanceWarning(p)
     if (w && !window.confirm(t(w.key, { n: w.n }))) return
-    onChange((x) => advance(x))
+    // Xong Check của dự án gắn skill: ghi điểm vào đợt chấm mới trước, nhớ id đợt ở Check
+    const sid = p.currentPhase === 'Check' && onCheckDone ? await onCheckDone(p) : null
+    if (sid === 'cancel') return
+    onChange((x) => {
+      const a = advance(x)
+      return sid ? { ...a, phases: { ...a.phases, Check: { ...a.phases.Check, scoreSessionId: sid } } } : a
+    })
   }
   function doComplete() {
     const w = completeWarning(p)
@@ -82,6 +88,11 @@ export default function ProjectDetail({ project: p, canEdit, onChange, onDelete,
                 <User size={12} />
                 {p.member || t('Cả team')}
               </span>
+              {p.skills.length > 0 && (
+                <Badge color="#2563eb">
+                  {p.sbu} · {p.level} · {t('{n} skill', { n: p.skills.length })}
+                </Badge>
+              )}
               {p.focus && <span>· {p.focus}</span>}
               <span className="text-slate-400">· {p.createdAt}</span>
             </div>
@@ -120,7 +131,7 @@ export default function ProjectDetail({ project: p, canEdit, onChange, onDelete,
           return (
             <div key={ph} className={cx('border-b border-slate-100 last:border-b-0', !done && !cur && 'opacity-40')}>
               <PhaseHeader phase={ph} num={i + 1} done={done} cur={cur} completedAt={p.phases[ph].completedAt} />
-              {(cur || done) && <PhaseBody project={p} phase={ph} editable={canEdit && cur} onChange={onChange} />}
+              {(cur || done) && <PhaseBody project={p} phase={ph} editable={canEdit && cur} onChange={onChange} team={team} />}
             </div>
           )
         })}
@@ -216,14 +227,32 @@ function DraftInput({ value, onCommit, multiline, ...p }) {
 }
 
 /** Nội dung một giai đoạn. editable = đang ở giai đoạn này và có quyền sửa. */
-function PhaseBody({ project: p, phase, editable, onChange }) {
+function PhaseBody({ project: p, phase, editable, onChange, team }) {
   const t = useT()
   const ph = p.phases[phase]
   const items = ph.tasks
   const upd = (id, field, value) => onChange((x) => updTask(x, phase, id, field, value))
+  const withSkills = p.skills.length > 0 && team
+  // Điểm hiện tại của người này (đợt chấm mới nhất) để so khi chấm Check
+  const latest = team && team.latest
+  const curScore = (key) => {
+    const v = latest && p.member && team.scores[latest.id]?.[p.member]?.[key]
+    return v == null || v === '' ? null : v
+  }
+  const savedSess = team && ph.scoreSessionId && team.sessions.find((s) => s.id === ph.scoreSessionId)
 
   let body
-  if (phase === 'Plan' || phase === 'Action')
+  if (phase === 'Plan' && withSkills)
+    body = (
+      <SkillPlanList
+        items={items}
+        editable={editable}
+        options={team.flat.filter((s) => s.sbu === p.sbu && s.lvl === p.level && !items.some((it) => it.skillKey === s.key))}
+        onAdd={(s) => onChange((x) => ({ ...addTask(x, 'Plan', s.item, { skillKey: s.key }), skills: [...x.skills.filter((k) => k !== s.key), s.key] }))}
+        onDel={(it) => onChange((x) => ({ ...delTask(x, 'Plan', it.id), skills: x.skills.filter((k) => k !== it.skillKey) }))}
+      />
+    )
+  else if (phase === 'Plan' || phase === 'Action')
     body = (
       <SimpleList
         items={items}
@@ -308,6 +337,11 @@ function PhaseBody({ project: p, phase, editable, onChange }) {
           <div key={it.id} className="rounded-lg border border-violet-100 bg-violet-50/30 p-2 space-y-1.5">
             <div className="text-sm font-medium text-slate-800">{it.text}</div>
             <div className="flex flex-wrap items-center gap-2">
+              {it.skillKey && p.member && (
+                <span className="text-xs text-slate-500">
+                  {t('Hiện tại')}: <b style={{ color: scoreColor(curScore(it.skillKey)) }}>{curScore(it.skillKey) ?? '—'}</b>
+                </span>
+              )}
               <span className="text-xs text-slate-400">{t('Điểm')}</span>
               {editable ? (
                 <select
@@ -345,6 +379,14 @@ function PhaseBody({ project: p, phase, editable, onChange }) {
           </div>
         ))}
         {!items.length && <div className="text-xs text-slate-400 italic">{t('Chưa có mục từ Do.')}</div>}
+        {withSkills && !ph.scoreSessionId && editable && (
+          <div className="text-xs text-violet-700">{t('Khi chuyển sang Action, điểm các skill sẽ ghi vào một đợt chấm mới và cập nhật Tổng quan.')}</div>
+        )}
+        {ph.scoreSessionId && (
+          <div className="text-xs font-medium text-emerald-700 inline-flex items-center gap-1">
+            <CircleCheck size={13} /> {t('Đã ghi điểm vào đợt chấm')}: {savedSess ? `${savedSess.date} · ${savedSess.label}` : ph.scoreSessionId}
+          </div>
+        )}
       </div>
     )
 
@@ -378,6 +420,52 @@ function Cell({ label, className, children }) {
     <div className={cx('min-w-0', className)}>
       <div className="md:hidden text-[11px] text-slate-400 mb-0.5">{label}</div>
       {children}
+    </div>
+  )
+}
+
+/** Plan của dự án gắn skill: mỗi dòng là một skill; thêm bằng cách chọn skill cùng SBU / Level. */
+function SkillPlanList({ items, editable, options, onAdd, onDel }) {
+  const t = useT()
+  const [key, setKey] = useState('')
+  const pick = options.find((s) => s.key === key)
+  return (
+    <div className="space-y-1.5">
+      {items.map((it, i) => (
+        <div key={it.id} className="flex items-center gap-2 group">
+          <span className="text-xs font-bold text-slate-400 w-5 shrink-0">{i + 1}</span>
+          <span className="flex-1 text-sm text-slate-700 break-words">
+            {it.text}
+            {it.skillKey && <span className="ml-1.5 text-[11px] text-slate-400">{it.skillKey.split('||')[2]}</span>}
+          </span>
+          {editable && (
+            <IconButton icon={X} title={t('Xóa')} className="sm:opacity-0 sm:group-hover:opacity-100 hover:text-red-600" onClick={() => onDel(it)} />
+          )}
+        </div>
+      ))}
+      {!items.length && <div className="text-xs text-slate-400 italic">{t('Chưa có skill nào.')}</div>}
+      {editable && options.length > 0 && (
+        <div className="flex gap-2 pt-1">
+          <select className="flex-1 min-w-0 h-9 px-2 rounded-lg border border-slate-300 bg-white text-sm" value={key} onChange={(e) => setKey(e.target.value)}>
+            <option value="">{t('Thêm skill cùng Level…')}</option>
+            {options.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.cat} · {s.item}
+              </option>
+            ))}
+          </select>
+          <Button
+            icon={Plus}
+            disabled={!pick}
+            onClick={() => {
+              onAdd(pick)
+              setKey('')
+            }}
+          >
+            {t('Thêm')}
+          </Button>
+        </div>
+      )}
     </div>
   )
 }

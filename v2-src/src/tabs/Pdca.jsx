@@ -1,16 +1,21 @@
 // Tab PDCA: theo dõi dự án cải tiến theo vòng Plan → Do → Check → Action, lưu lịch sử từng vòng.
 // Dữ liệu: mục `projects` (xem cấu trúc ở src/lib/pdca.js). Mục `actions` cũ không dùng ở tab này.
-// Quyền sửa: khóa `pdca`. Không có quyền → chỉ xem.
+// Quyền sửa: khóa `pdca`. Không có quyền → chỉ xem. Ghi điểm Check vào đợt chấm cần thêm quyền `assess`.
+// Dự án gắn skill: lúc tạo chọn SBU → Level → các skill; xong Check thì điểm ghi vào một đợt chấm mới.
 // Bố cục: trái là danh sách dự án, phải là chi tiết; trên điện thoại xem từng bước (danh sách → chi tiết).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Plus, Target, User, TriangleAlert, ArrowRight, Check } from 'lucide-react'
 import { Card, Button, Modal, Field, Input, Select, Badge, Empty, ViewOnlyNote, cx } from '../ui/ui.jsx'
 import { useData } from '../data/DataContext.jsx'
+import { newId, today } from '../data/ids.js'
+import { pdcaScoreSession } from '../lib/assess.js'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useNotify } from '../lib/notify.js'
 import { useTeam } from '../lib/team.js'
 import { useT } from '../i18n/i18n.jsx'
-import { PHASES, PHASE_COLOR, PHASE_BG, PHASE_DESC, newProject, normProject, updateProject, overdueCount } from '../lib/pdca.js'
+import {
+  PHASES, PHASE_COLOR, PHASE_BG, PHASE_DESC, newProject, normProject, updateProject, overdueCount, skillPlanTasks, checkSkillScores,
+} from '../lib/pdca.js'
 import ProjectDetail, { PhaseDots } from './pdca/ProjectDetail.jsx'
 
 export default function Pdca() {
@@ -18,7 +23,8 @@ export default function Pdca() {
   const { data, save } = useData()
   const { can, who } = useAuth()
   const { notify } = useNotify()
-  const { members } = useTeam()
+  const team = useTeam()
+  const { members } = team
   const canEdit = can('pdca')
 
   const projects = useMemo(() => data.projects.map(normProject), [data.projects])
@@ -43,9 +49,35 @@ export default function Pdca() {
   }
   const change = (id, fn) => commit(updateProject(projects, id, fn))
 
+  // Xong Check của dự án gắn skill: ghi điểm vào một đợt chấm mới (đợt cũ giữ nguyên).
+  // Trả về id đợt đã ghi, null (không có gì để ghi, vẫn chuyển giai đoạn) hoặc 'cancel' (người dùng bấm Hủy).
+  async function writeCheckScores(p) {
+    const changes = checkSkillScores(p)
+    const n = Object.keys(changes).length
+    if (!p.member || !n) return null
+    if (!can('assess')) {
+      window.alert(t('Bạn chưa có quyền Sửa ở Chấm điểm nên điểm Check không được ghi vào Tổng quan.'))
+      return null
+    }
+    const label = `PDCA: ${p.title}`
+    if (!window.confirm(t('Ghi điểm Check của {n} skill cho {name} vào đợt chấm mới "{label}"? Tổng quan sẽ lấy điểm này.', { n, name: p.member, label })))
+      return 'cancel'
+    const id = newId('sess')
+    const res = pdcaScoreSession({ sessions: data.sessions, scores: data.scores, member: p.member, changes, label, date: today(), id })
+    await save('sessions', res.sessions)
+    await save('scores', res.scores)
+    notify('assess', 'assess', 'Assess cập nhật', `${who} đã ghi điểm PDCA (${p.member})`)
+    return id
+  }
+
+  const needMember = !!draft && draft.skills.length > 0 && !draft.member
   function create() {
-    if (!draft || !draft.title.trim()) return
-    commit([...projects, { ...draft, title: draft.title.trim() }])
+    if (!draft || !draft.title.trim() || needMember) return
+    let p = { ...draft, title: draft.title.trim() }
+    if (p.skills.length) {
+      p = { ...p, focus: p.focus || `${p.sbu} ${p.level}`, phases: { ...p.phases, Plan: { ...p.phases.Plan, tasks: skillPlanTasks(p.skills, team.flat) } } }
+    } else p = { ...p, sbu: '', level: '' }
+    commit([...projects, p])
     setSelId(draft.id)
     setShowDetail(true)
     setDraft(null)
@@ -105,6 +137,8 @@ export default function Pdca() {
                 project={sel}
                 canEdit={canEdit}
                 onChange={(fn) => change(sel.id, fn)}
+                team={team}
+                onCheckDone={writeCheckScores}
                 onDelete={() => remove(sel.id)}
                 onBack={() => setShowDetail(false)}
               />
@@ -120,7 +154,7 @@ export default function Pdca() {
         footer={
           <>
             <Button onClick={() => setDraft(null)}>{t('Hủy')}</Button>
-            <Button variant="primary" icon={Check} disabled={!draft?.title.trim()} onClick={create}>
+            <Button variant="primary" icon={Check} disabled={!draft?.title.trim() || needMember} onClick={create}>
               {t('Tạo dự án')}
             </Button>
           </>
@@ -137,23 +171,87 @@ export default function Pdca() {
                 onKeyDown={(e) => e.key === 'Enter' && create()}
               />
             </Field>
-            <Field label={t('Thành viên')}>
+            <Field label={t('Thành viên')} hint={needMember ? t('Dự án gắn skill cần chọn một người để ghi điểm.') : undefined}>
               <Select
                 value={draft.member}
                 onChange={(e) => setDraft({ ...draft, member: e.target.value })}
                 options={[{ value: '', label: t('Cả team') }, ...members]}
               />
             </Field>
+            <SkillPicker team={team} draft={draft} setDraft={setDraft} />
             <Field label={t('Trọng tâm (SBU / skill / vấn đề)')}>
               <Input
                 value={draft.focus}
-                placeholder={t('vd: X-ray Basic Installation, Utilization thấp...')}
+                placeholder={draft.skills.length ? `${draft.sbu} ${draft.level}` : t('vd: X-ray Basic Installation, Utilization thấp...')}
                 onChange={(e) => setDraft({ ...draft, focus: e.target.value })}
               />
             </Field>
           </div>
         )}
       </Modal>
+    </div>
+  )
+}
+
+/** Chọn SBU → Level → các skill thuộc Level đó (gom theo Category). Không chọn SBU = dự án không gắn skill. */
+function SkillPicker({ team, draft, setDraft }) {
+  const t = useT()
+  const levels = draft.sbu ? Object.keys(team.skills[draft.sbu] || {}) : []
+  const items = team.flat.filter((s) => s.sbu === draft.sbu && s.lvl === draft.level)
+  const cats = [...new Set(items.map((s) => s.cat))]
+  const toggle = (key) =>
+    setDraft({ ...draft, skills: draft.skills.includes(key) ? draft.skills.filter((k) => k !== key) : [...draft.skills, key] })
+  return (
+    <div className="space-y-2">
+      <div className="grid grid-cols-2 gap-2">
+        <Field label="SBU">
+          <Select
+            value={draft.sbu}
+            onChange={(e) => setDraft({ ...draft, sbu: e.target.value, level: '', skills: [] })}
+            options={[{ value: '', label: t('Không gắn skill') }, ...team.sbus]}
+          />
+        </Field>
+        <Field label="Level">
+          <Select
+            value={draft.level}
+            disabled={!draft.sbu}
+            onChange={(e) => setDraft({ ...draft, level: e.target.value, skills: [] })}
+            options={[{ value: '', label: '—' }, ...levels]}
+          />
+        </Field>
+      </div>
+      {draft.level && (
+        <div>
+          <div className="text-xs font-medium text-slate-600 mb-1">
+            {t('Skill cho Plan')} · <span className="text-slate-400">{t('{n} đã chọn', { n: draft.skills.length })}</span>
+          </div>
+          <div className="max-h-64 overflow-auto rounded-lg border border-slate-200 p-2 space-y-2">
+            {cats.map((c) => (
+              <div key={c}>
+                <div className="text-[11px] font-semibold text-slate-400 mb-1">{c}</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {items
+                    .filter((s) => s.cat === c)
+                    .map((s) => (
+                      <button
+                        key={s.key}
+                        type="button"
+                        onClick={() => toggle(s.key)}
+                        className={cx(
+                          'px-2 py-1 text-xs rounded-lg border text-left',
+                          draft.skills.includes(s.key) ? 'bg-brand-600 text-white border-brand-600' : 'text-slate-600 border-slate-300 hover:border-brand-400',
+                        )}
+                      >
+                        {s.item}
+                      </button>
+                    ))}
+                </div>
+              </div>
+            ))}
+            {!items.length && <div className="text-xs text-slate-400 italic">{t('Level này chưa có skill.')}</div>}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

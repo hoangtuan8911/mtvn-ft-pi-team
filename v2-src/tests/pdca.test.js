@@ -120,3 +120,29 @@ test('dữ liệu mẫu có đủ các trạng thái', () => {
   assert.ok(ps.some((p) => p.cycles.length))
   assert.ok(ps.some((p) => overdueCount(p) > 0))
 })
+
+test('dự án gắn skill: Plan theo skill, Do/Check mang skillKey, điểm Check, vòng mới có lại skill', async () => {
+  const { skillPlanTasks, checkSkillScores, advance, updTask, startNewCycle, completeCycle } = await import('../src/lib/pdca.js')
+  const K1 = 'X-ray||Basic||Installation||Đấu nối IO'
+  const K2 = 'X-ray||Basic||Installation||Cài sản phẩm'
+  const flat = [{ key: K1, item: 'Đấu nối IO' }, { key: K2, item: 'Cài sản phẩm' }]
+  let p = { ...newProject(['David Phu']), sbu: 'X-ray', level: 'Basic', skills: [K1, K2] }
+  p = { ...p, phases: { ...p.phases, Plan: { ...p.phases.Plan, tasks: skillPlanTasks(p.skills, flat) } } }
+  assert.deepEqual(p.phases.Plan.tasks.map((x) => [x.text, x.skillKey]), [['Đấu nối IO', K1], ['Cài sản phẩm', K2]])
+  p = advance(advance(p, 'd1'), 'd2')
+  assert.equal(p.currentPhase, 'Check')
+  assert.deepEqual(p.phases.Check.tasks.map((x) => x.skillKey), [K1, K2])
+  p = updTask(p, 'Check', p.phases.Check.tasks[0].id, 'score', 7)
+  assert.deepEqual(checkSkillScores(p), { [K1]: 7 }, 'ô trống không ghi')
+  p = startNewCycle(completeCycle(advance(p, 'd3'), 'd4'), 'd5')
+  assert.deepEqual(p.phases.Plan.tasks.map((x) => x.skillKey), [K1, K2])
+  assert.equal(p.phases.Plan.tasks[0].text, 'Đấu nối IO')
+})
+
+test('dự án cũ không có skill vẫn chạy như trước', async () => {
+  const { checkSkillScores, startNewCycle } = await import('../src/lib/pdca.js')
+  const old = normProject({ id: 'x', title: 'cũ', phases: { Check: { tasks: [{ id: 'c', text: 'a', score: 8 }] } } })
+  assert.deepEqual(old.skills, [])
+  assert.deepEqual(checkSkillScores(old), {})
+  assert.deepEqual(startNewCycle(old, 'd').phases.Plan.tasks, [])
+})

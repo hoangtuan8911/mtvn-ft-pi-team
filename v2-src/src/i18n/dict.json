@@ -3395,5 +3395,57 @@
  "cũ: {v}": {
   "vi": "cũ: {v}",
   "en": "was: {v}"
+ },
+ "Bạn chưa có quyền Sửa ở Chấm điểm nên điểm Check không được ghi vào Tổng quan.": {
+  "vi": "Bạn chưa có quyền Sửa ở Chấm điểm nên điểm Check không được ghi vào Tổng quan.",
+  "en": "You don't have Edit rights on Assess, so Check scores were not written to the overview."
+ },
+ "Ghi điểm Check của {n} skill cho {name} vào đợt chấm mới \"{label}\"? Tổng quan sẽ lấy điểm này.": {
+  "vi": "Ghi điểm Check của {n} skill cho {name} vào đợt chấm mới \"{label}\"? Tổng quan sẽ lấy điểm này.",
+  "en": "Write the Check scores of {n} skills for {name} into a new session \"{label}\"? The overview will use these scores."
+ },
+ "Dự án gắn skill cần chọn một người để ghi điểm.": {
+  "vi": "Dự án gắn skill cần chọn một người để ghi điểm.",
+  "en": "A skill-linked project needs one person to score."
+ },
+ "Không gắn skill": {
+  "vi": "Không gắn skill",
+  "en": "No skill link"
+ },
+ "Skill cho Plan": {
+  "vi": "Skill cho Plan",
+  "en": "Skills for Plan"
+ },
+ "{n} đã chọn": {
+  "vi": "{n} đã chọn",
+  "en": "{n} selected"
+ },
+ "Level này chưa có skill.": {
+  "vi": "Level này chưa có skill.",
+  "en": "This level has no skills yet."
+ },
+ "{n} skill": {
+  "vi": "{n} skill",
+  "en": "{n} skills"
+ },
+ "Hiện tại": {
+  "vi": "Hiện tại",
+  "en": "Current"
+ },
+ "Khi chuyển sang Action, điểm các skill sẽ ghi vào một đợt chấm mới và cập nhật Tổng quan.": {
+  "vi": "Khi chuyển sang Action, điểm các skill sẽ ghi vào một đợt chấm mới và cập nhật Tổng quan.",
+  "en": "When moving to Action, the skill scores are written to a new session and update the overview."
+ },
+ "Đã ghi điểm vào đợt chấm": {
+  "vi": "Đã ghi điểm vào đợt chấm",
+  "en": "Scores written to session"
+ },
+ "Chưa có skill nào.": {
+  "vi": "Chưa có skill nào.",
+  "en": "No skills yet."
+ },
+ "Thêm skill cùng Level…": {
+  "vi": "Thêm skill cùng Level…",
+  "en": "Add a skill from this level…"
  }
 }

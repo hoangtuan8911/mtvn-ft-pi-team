@@ -225,12 +225,20 @@ export default function Dashboard() {
                   const gAvg = avg(items.map((a) => r[a.id]))
                   return (
                     <div key={g.id} className="mb-1">
-                      <div className="flex justify-between text-[10px] font-bold uppercase">
-                        <span style={{ color: GROUP_COLOR[g.id] }}>{t(g.label)}</span>
-                        <span style={{ color: scoreColor(gAvg) }}>{fmt1(gAvg)}</span>
+                      {/* Dòng nhóm: điểm trung bình nhóm to và đậm hơn điểm chi tiết */}
+                      <div
+                        className="flex items-center justify-between rounded px-1.5 py-0.5 mt-1"
+                        style={{ background: GROUP_COLOR[g.id] + '14', borderLeft: '3px solid ' + GROUP_COLOR[g.id] }}
+                      >
+                        <span className="text-[11px] font-bold uppercase" style={{ color: GROUP_COLOR[g.id] }}>
+                          {t(g.label)}
+                        </span>
+                        <span className="text-sm font-black tabular-nums" style={{ color: scoreColor(gAvg) }}>
+                          {fmt1(gAvg)}
+                        </span>
                       </div>
                       {items.map((a) => (
-                        <div key={a.id} className="flex items-center gap-1 text-xs">
+                        <div key={a.id} className="flex items-center gap-1 text-xs pl-2.5 pr-1.5">
                           <span className="flex-1 truncate text-slate-500" title={a.desc}>
                             {a.label}
                           </span>

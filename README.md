@@ -2,7 +2,9 @@
 
 PI Field Service · MT Vietnam skills assessment app (built `dist`).
 
-Open `index.html` via a static host, or serve this folder locally.
+**Local rewrite (readable source):** see [`app-src/`](./app-src/) — run on Mac with `npm install && npm run dev`. Not wired to Firebase yet.
+
+Open root `index.html` via a static host, or serve this folder locally.
 
 Admin PIN is set in **Settings**. Use **View only / Admin** in the header to sign in before creating sessions or saving scores.
 

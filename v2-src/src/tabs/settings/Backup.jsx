@@ -4,6 +4,7 @@
 // - Mở file để xem: hiện dữ liệu trong file, KHÔNG ghi gì lên cloud (loadBackup).
 // - Khôi phục lên cloud: save() từng mục có trong file, hỏi xác nhận trước. Ghi cloud đang tắt thì chỉ đổi trong trình duyệt.
 // Bản cũ còn sao lưu tự động lên backups/* và "Restore Cloud" từ đó — v2 không dùng backups/* (xem báo cáo).
+import { useState } from 'react'
 import { Cloud, Download, Eye, UploadCloud, CircleCheck, CircleAlert, FileJson } from 'lucide-react'
 import { useData } from '../../data/DataContext.jsx'
 import { useT } from '../../i18n/i18n.jsx'
@@ -67,16 +68,27 @@ export default function Backup() {
   }
 
   // Bản gốc nguyên vẹn của cả database (mỗi mục còn {_json}), kể cả backups/*. Dùng để giữ một bản an toàn trên máy.
-  const downloadRaw = async () => {
+  // Hai bước: đọc cloud trước, rồi bấm "Lưu file" để tải. iPhone (Safari) chỉ cho tải file khi lệnh tải nằm ngay
+  // trong cú bấm, nên không tải ngay sau khi chờ đọc cloud được.
+  const [raw, setRaw] = useState({ state: 'idle' }) // idle | loading | ready {name, text, n, kb} | error {msg}
+  const readRaw = async () => {
+    setRaw({ state: 'loading' })
     try {
-      const raw = await readRoot()
-      if (!raw) return flash(t('Cloud chưa có dữ liệu'))
+      const data = await Promise.race([
+        readRoot(),
+        new Promise((_, rej) => setTimeout(() => rej(new Error(t('quá 60 giây, kiểm tra mạng'))), 60000)),
+      ])
+      if (!data) return setRaw({ state: 'error', msg: t('Cloud chưa có dữ liệu') })
       const at = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
-      downloadText(`mtvn-ft-pi-cloud-raw-${at}.json`, JSON.stringify(raw))
-      flash(t('Đã tải toàn bộ dữ liệu cloud') + ` (${Object.keys(raw).length} ${t('mục')})`)
+      const text = JSON.stringify(data)
+      setRaw({ state: 'ready', name: `mtvn-ft-pi-cloud-raw-${at}.json`, text, n: Object.keys(data).length, kb: Math.round(text.length / 1024) })
     } catch (e) {
-      flash(t('Không đọc được cloud') + ': ' + (e.message || e))
+      setRaw({ state: 'error', msg: t('Không đọc được cloud') + ': ' + (e.message || e) })
     }
+  }
+  const saveRaw = () => {
+    downloadText(raw.name, raw.text)
+    flash(t('Đã tải toàn bộ dữ liệu cloud') + ` (${raw.n} ${t('mục')})`)
   }
 
   const view = async (file) => {
@@ -136,10 +148,24 @@ export default function Backup() {
               {t('Tải file')}
             </Button>
           </Action>
-          <Action icon={Cloud} title={t('Tải toàn bộ dữ liệu cloud (bản gốc)')} desc={t('Tải nguyên vẹn cả database Firebase, đúng định dạng đang lưu, kể cả các bản backups. Dùng làm bản an toàn.')}>
-            <Button onClick={downloadRaw} icon={Cloud} disabled={source !== 'cloud'}>
-              {t('Tải bản gốc')}
-            </Button>
+          <Action icon={Cloud} title={t('Tải toàn bộ dữ liệu cloud (bản gốc)')} desc={t('Tải nguyên vẹn cả database Firebase, đúng định dạng đang lưu, kể cả các bản backups. Dùng làm bản an toàn. Bấm 1 lần để đọc, rồi bấm Lưu file.')}>
+            {source === 'demo' ? (
+              <p className="text-xs text-slate-400">{t('Không dùng được với dữ liệu mẫu.')}</p>
+            ) : raw.state === 'ready' ? (
+              <div className="flex flex-wrap items-center gap-2">
+                <Button variant="primary" onClick={saveRaw} icon={Download}>
+                  {t('Lưu file')} ({raw.kb} KB)
+                </Button>
+                <span className="text-xs text-emerald-700">{t('Đã đọc {n} mục từ cloud', { n: raw.n })}</span>
+              </div>
+            ) : (
+              <div className="flex flex-col items-start gap-1.5">
+                <Button onClick={readRaw} icon={Cloud} disabled={raw.state === 'loading'}>
+                  {raw.state === 'loading' ? t('Đang đọc cloud…') : t('Tải bản gốc')}
+                </Button>
+                {raw.state === 'error' && <span className="text-xs text-red-600">{raw.msg}</span>}
+              </div>
+            )}
           </Action>
           <Action icon={Eye} title={t('Mở file sao lưu để xem')} desc={t('Xem dữ liệu trong file ngay trên trang. Chỉ xem trong trình duyệt, không ghi lên cloud.')}>
             <FileButton icon={Eye} accept="application/json,.json" onFile={view}>

@@ -215,7 +215,7 @@ export default function Issues() {
       </div>
       {msg && <div className={cx('text-sm font-medium', msg.ok ? 'text-emerald-700' : 'text-red-600')}>{msg.text}</div>}
 
-      <div className="grid gap-3 lg:grid-cols-[230px_270px_1fr]">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[230px_270px_1fr]">
         {/* Cột 1: khách hàng */}
         <div className={cx(COL, step !== 'cust' && 'hidden lg:block')}>
           <div className="px-3 py-2 text-xs font-semibold text-slate-500 border-b border-slate-100 sticky top-0 bg-white">{t('Khách hàng')}</div>

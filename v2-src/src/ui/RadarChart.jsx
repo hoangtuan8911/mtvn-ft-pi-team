@@ -14,20 +14,24 @@ export default function RadarChart({ data, people, colors, angleKey, height = 42
   }, [])
   const narrow = width < 520
   const legendW = narrow ? 0 : 110
-  const h = narrow ? Math.min(height, width) + 10 : height
+  const h0 = narrow ? Math.min(height, width) + 10 : height
   const chartW = Math.max(220, width - legendW)
   const cx = legendW + chartW / 2
-  const cy = h / 2
-  const R = Math.max(48, (Math.min(chartW, h) - 28) / 2 - (narrow ? 34 : 44))
+  const short = (s) => (narrow && s.length > 14 ? s.slice(0, 13) + '…' : s)
   const n = data.length
   const ang = (i, k = n) => -Math.PI / 2 + (Math.PI * 2 * i) / Math.max(k, 1)
+  // Chừa chỗ cho nhãn hai bên để nhãn không bị cắt khi màn hẹp
+  const charW = narrow ? 5.6 : 6.8
+  const fitR = Math.min(...data.map((row, i) => chartW / 2 - 24 - Math.abs(Math.cos(ang(i))) * short(String(row[angleKey] ?? '')).length * charW), Infinity)
+  const R = Math.max(48, Math.min((Math.min(chartW, h0) - 28) / 2 - (narrow ? 34 : 44), fitR))
+  const h = narrow ? Math.min(h0, 2 * R + 76) : h0 // màn hẹp: bỏ khoảng trống thừa trên/dưới
+  const cy = h / 2
   const pt = (i, val) => {
     const r = (Math.max(0, Math.min(maxVal, Number(val) || 0)) / maxVal) * R
     return [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r]
   }
-  const short = (s) => (narrow && s.length > 14 ? s.slice(0, 13) + '…' : s)
   return (
-    <div ref={box} className="w-full">
+    <div ref={box} className="w-full overflow-hidden">
       <svg width={width} height={h} viewBox={`0 0 ${width} ${h}`} role="img">
         {[2, 4, 6, 8, 10].map((rv) => {
           const rr = (rv / maxVal) * R

@@ -130,7 +130,7 @@ export default function Backup() {
     <>
       <CloudStatus />
       <Card title={t('Sao lưu / Khôi phục')} icon={FileJson}>
-        <div className="grid sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Action icon={Download} title={t('Tải file sao lưu JSON')} desc={t('Gom toàn bộ dữ liệu đang hiển thị (điểm, job, KPI, tài khoản…) vào một file JSON trên máy.')}>
             <Button onClick={download} icon={Download}>
               {t('Tải file')}

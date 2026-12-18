@@ -103,7 +103,7 @@ export default function UsersAdmin() {
 
   return (
     <Card title={t('Tài khoản & phân quyền')} icon={ShieldCheck}>
-      <div className="grid md:grid-cols-[16rem_1fr] gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-[16rem_1fr] gap-4">
         {/* Trên điện thoại: đang chọn user thì ẩn danh sách */}
         <div className={cx('border border-slate-200 rounded-lg divide-y divide-slate-100 max-h-[28rem] overflow-auto self-start', cur && 'hidden md:block')}>
           {users.list.map((u) => (

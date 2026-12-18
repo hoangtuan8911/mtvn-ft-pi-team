@@ -250,7 +250,7 @@ function TrainingView({ plan }) {
             actions={<span className="text-xs text-slate-500">{t('{p} người · {s} lượt skill dưới 7', { p: cards.length, s: totalWeak })}</span>}
             bodyClass="p-0"
           >
-            <div className="grid md:grid-cols-2 md:divide-x divide-y md:divide-y-0 divide-slate-100">
+            <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-y md:divide-y-0 divide-slate-100">
               <div className="p-3">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 mb-2">
                   <Users size={13} /> {t('Người cần ưu tiên')}

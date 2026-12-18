@@ -93,7 +93,7 @@ export default function Pdca() {
           </Empty>
         </Card>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)] items-start">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[340px_minmax(0,1fr)] items-start">
           <div className={cx('space-y-4', showDetail && 'hidden lg:block')}>
             <ProjectGroup title={t('Đang chạy')} list={active} selId={sel?.id} onOpen={open} />
             <ProjectGroup title={t('Hoàn thành')} list={done} selId={sel?.id} onOpen={open} />

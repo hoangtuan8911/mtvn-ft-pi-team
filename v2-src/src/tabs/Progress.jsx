@@ -145,7 +145,7 @@ export default function Progress() {
         </ChartCard>
       )}
 
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         {multi && sbus.length > 1 && (
           <ChartCard title={t('Theo SBU')} note={note}>
             <SeriesChart data={sbuData} series={sbus.map((s) => [s, sbuColor(s)])} />

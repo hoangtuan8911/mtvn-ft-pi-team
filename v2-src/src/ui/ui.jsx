@@ -10,9 +10,9 @@ export function Card({ title, icon: Icon, actions, children, className, bodyClas
   return (
     <section className={cx('bg-white rounded-xl border border-slate-200 shadow-sm', className)}>
       {(title || actions) && (
-        <header className="flex items-center gap-2 px-4 py-2.5 border-b border-slate-100">
+        <header className="flex flex-wrap items-center gap-2 px-4 py-2.5 border-b border-slate-100">
           {Icon && <Icon size={16} className="text-brand-600 shrink-0" />}
-          {title && <h3 className="text-sm font-semibold text-slate-800 truncate">{title}</h3>}
+          {title && <h3 className="text-sm font-semibold text-slate-800 truncate min-w-0">{title}</h3>}
           <div className="ml-auto flex items-center gap-1.5 flex-wrap justify-end">{actions}</div>
         </header>
       )}

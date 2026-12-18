@@ -27,7 +27,7 @@ export default function Header({ onHelp }) {
       <div className="flex items-center gap-3 px-3 sm:px-5 py-2">
         <img src="./takkebong-logo-192.png" alt="TaKebong" className="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0" />
         <div className="min-w-0">
-          <h1 className="text-base sm:text-xl font-bold text-slate-800 leading-tight truncate">Field Tech PI Dashboard v2</h1>
+          <h1 className="text-[15px] sm:text-xl font-bold text-slate-800 leading-tight sm:truncate">Field Tech PI Dashboard v2</h1>
           <div className="text-[11px] text-slate-500 truncate">PI Field Service · MT Vietnam</div>
         </div>
         <div className="hidden md:block ml-2">

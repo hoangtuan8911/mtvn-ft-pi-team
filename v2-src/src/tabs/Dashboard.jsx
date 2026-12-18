@@ -101,9 +101,9 @@ export default function Dashboard() {
       </div>
 
       {/* KỸ NĂNG */}
-      <div className="grid gap-3 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         <Card title={t('Điểm kỹ năng từng người')} icon={Wrench} bodyClass="p-2">
-          <div className="grid grid-cols-2 gap-2 max-h-[560px] overflow-auto">
+          <div className="grid grid-cols-2 gap-2 lg:max-h-[560px] lg:overflow-auto">
             {personSkill.map((r) => (
               <div key={r.name} className="rounded-lg border border-slate-100 p-2" style={{ background: scoreBg(r.avg) + '80' }}>
                 <div className="flex items-baseline justify-between gap-1">
@@ -208,9 +208,9 @@ export default function Dashboard() {
       </div>
 
       {/* THÁI ĐỘ */}
-      <div className="grid gap-3 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         <Card title={t('Thái độ từng người (CM · GT · KL)')} icon={HeartHandshake} bodyClass="p-2">
-          <div className="grid grid-cols-2 gap-2 max-h-[560px] overflow-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 lg:max-h-[560px] lg:overflow-auto">
             {personAtt.map((r) => (
               <div key={r.name} className="rounded-lg border border-slate-100 p-2" style={{ background: scoreBg(r.avg) + '80' }}>
                 <div className="flex items-baseline justify-between gap-1">

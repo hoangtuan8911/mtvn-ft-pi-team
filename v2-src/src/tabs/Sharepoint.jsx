@@ -189,7 +189,7 @@ export default function Sharepoint() {
         </div>
       )}
 
-      <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.15fr_0.85fr]">
         {/* Danh sách job */}
         <div className={cx(PANE, sel && 'hidden lg:block')}>
           <table className="w-full text-xs">

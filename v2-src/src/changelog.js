@@ -1,0 +1,18 @@
+// Ghi chú cập nhật — hiện thành pop-up "Bản cập nhật mới" lần đầu mở app sau mỗi lần cập nhật.
+// Mỗi lần deploy có thay đổi người dùng thấy: THÊM MỘT MỤC MỚI LÊN ĐẦU danh sách, với id chưa dùng
+// (vd '2026-12-19a'). Máy nào đã đóng pop-up của id đó thì không hiện lại (lưu ở localStorage 'v2_seen_update').
+// Viết ngắn, tiếng Việt, theo cách người dùng thấy. Không có mục mới thì pop-up không hiện.
+export const CHANGELOG = [
+  {
+    id: '2026-12-18a',
+    date: '18/12/2026',
+    items: [
+      'Admin có thể ẩn / hiện từng tab cho mình (Cài đặt).',
+      'Chấm điểm: tạo đợt mới chỉ cần chọn người, không chọn PDCA nữa. Điểm hiện tại được điền sẵn, chỉ sửa điểm thay đổi.',
+      'Chấm điểm: ô nào khác đợt trước sẽ có chữ "cũ: x" để biết điểm trước đó.',
+      'Tổng quan: điểm trung bình của nhóm Chuyên môn / Giao tiếp / Kỷ luật hiện to và rõ hơn điểm chi tiết.',
+      'PDCA: khi tạo mới chọn SBU, Level và các skill. Chấm ở bước Check sẽ ghi vào một đợt chấm mới và cập nhật Tổng quan.',
+      'Sao lưu: nút "Tải bản gốc" sửa lại, bấm 1 lần để đọc cloud rồi bấm "Lưu file".',
+    ],
+  },
+]

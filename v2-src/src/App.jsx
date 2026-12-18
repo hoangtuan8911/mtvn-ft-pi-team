@@ -8,6 +8,7 @@ import Header from './layout/Header.jsx'
 import Nav from './layout/Nav.jsx'
 import ReadOnlyBanner from './layout/ReadOnlyBanner.jsx'
 import HelpModal from './layout/HelpModal.jsx'
+import UpdateNotice from './layout/UpdateNotice.jsx'
 import ErrorBoundary from './ui/ErrorBoundary.jsx'
 
 // Mỗi tab một file trong src/tabs/, chỉ tải khi mở.
@@ -34,7 +35,7 @@ function readHash() {
 }
 
 function Shell() {
-  const { canSee } = useAuth()
+  const { canSee, sess } = useAuth()
   const { loaded, source } = useData()
   const [tab, setTab] = useState(readHash)
   const [focus, setFocus] = useState(null)
@@ -76,6 +77,7 @@ function Shell() {
         <footer className="text-center text-[11px] text-slate-400 py-3">Copyright by Nick Lai (Lại Hoàng Tuấn) · Last update: {__BUILD_TIME__}</footer>
       </div>
       <HelpModal open={help} onClose={() => setHelp(false)} tab={tab} />
+      {sess && <UpdateNotice />}
     </NavCtx.Provider>
   )
 }

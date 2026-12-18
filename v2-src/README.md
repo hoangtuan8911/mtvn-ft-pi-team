@@ -18,12 +18,21 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 94 test
+npm test             # chạy test logic (node --test), hiện 107 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
 
 Sau khi build, commit `v2-src/`, `index.html`, `app/` (và logo / `quan-sat-embed.js` nếu đổi) rồi push lên `main`; GitHub Pages tự cập nhật.
+
+## Pop-up "Bản cập nhật mới"
+
+Lần đầu mở app sau mỗi lần cập nhật, người dùng (đã đăng nhập) thấy pop-up ghi thời gian build và các thay đổi.
+Bấm "Đã hiểu" thì máy / trình duyệt đó không hiện lại (lưu id đã xem ở localStorage `v2_seen_update`).
+
+Mỗi lần deploy có thay đổi người dùng thấy: mở `src/changelog.js`, **thêm một mục mới lên đầu** với `id` chưa dùng
+(vd `'2026-12-19a'`), `date` và vài dòng `items` ngắn bằng tiếng Việt. Không thêm mục thì pop-up không hiện.
+Logic chọn mục cần hiện: `src/lib/updateNotice.js` (có test).
 
 ## Cấu trúc thư mục
 
@@ -34,6 +43,7 @@ v2-src/
   src/
     main.jsx               khởi động; ?demo=1 thì nạp dữ liệu mẫu
     App.jsx                khung app: header, menu, nạp tab theo tên
+    changelog.js           ghi chú cập nhật cho pop-up "Bản cập nhật mới"
     data/
       firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRoot / write
       cloudBackup.js       sao lưu lên backups/* trước thao tác lớn (định dạng bản cũ)

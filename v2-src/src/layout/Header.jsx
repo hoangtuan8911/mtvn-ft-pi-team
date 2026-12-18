@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { LogIn, LogOut, HelpCircle, Cloud, CloudOff, RefreshCw, FileJson, FlaskConical } from 'lucide-react'
+import { LogIn, LogOut, HelpCircle, Cloud, CloudOff, RefreshCw, RotateCw, FileJson, FlaskConical } from 'lucide-react'
 import { useData } from '../data/DataContext.jsx'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useLang } from '../i18n/i18n.jsx'
@@ -18,13 +18,31 @@ function SourceBadge() {
   return <Badge color="#dc2626"><CloudOff size={12} className="mr-1" />{t('Không kết nối được cloud')}</Badge>
 }
 
+// Tải lại trang, lấy bản mới nhất (thêm ?v=... để trình duyệt không dùng trang cũ trong bộ nhớ đệm).
+// Cần khi mở app từ bookmark / màn hình chính iPhone. main.jsx xóa ?v= khỏi địa chỉ sau khi mở.
+function HardReload() {
+  const { t } = useLang()
+  const { editCount } = useData()
+  const reload = () => {
+    if (editCount && !window.confirm(t('Có thay đổi chưa lưu lên cloud, tải lại sẽ mất. Vẫn tải lại?'))) return
+    const u = new URL(window.location.href)
+    u.searchParams.set('v', Date.now())
+    window.location.replace(u.toString())
+  }
+  return (
+    <button type="button" onClick={reload} title={t('Tải lại trang (lấy bản mới nhất)')} className="p-1.5 sm:p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+      <RotateCw size={17} />
+    </button>
+  )
+}
+
 export default function Header({ onHelp }) {
   const { lang, setLang, t } = useLang()
   const { sess, logout } = useAuth()
   const [loginOpen, setLoginOpen] = useState(false)
   return (
     <header className="bg-white border-b border-slate-200">
-      <div className="flex items-center gap-3 px-3 sm:px-5 py-2">
+      <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2">
         <img src="./takkebong-logo-192.png" alt="TaKebong" className="w-10 h-10 sm:w-11 sm:h-11 object-contain shrink-0" />
         <div className="min-w-0">
           <h1 className="text-[15px] sm:text-xl font-bold text-slate-800 leading-tight sm:truncate">Field Tech PI Dashboard v2</h1>
@@ -33,7 +51,7 @@ export default function Header({ onHelp }) {
         <div className="hidden md:block ml-2">
           <SourceBadge />
         </div>
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
           <Clock />
           <div className="flex rounded-md border border-slate-200 overflow-hidden text-[11px] font-bold">
             {['vi', 'en'].map((l) => (
@@ -42,10 +60,11 @@ export default function Header({ onHelp }) {
               </button>
             ))}
           </div>
-          <button type="button" onClick={onHelp} title={t('Hướng dẫn')} className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">
+          <button type="button" onClick={onHelp} title={t('Hướng dẫn')} className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-1.5 rounded-lg text-sm text-slate-600 hover:bg-slate-100">
             <HelpCircle size={18} />
             <span className="hidden lg:inline">{t('Hướng dẫn')}</span>
           </button>
+          <HardReload />
           <NotifBell />
           {sess ? (
             <div className="flex items-center gap-1">
@@ -53,7 +72,7 @@ export default function Header({ onHelp }) {
                 {sess.name || sess.login}
                 {sess.role === 'admin' ? ' · admin' : ''}
               </span>
-              <button type="button" onClick={logout} title={t('Đăng xuất')} className="p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+              <button type="button" onClick={logout} title={t('Đăng xuất')} className="p-1.5 sm:p-2 rounded-lg text-slate-500 hover:bg-slate-100">
                 <LogOut size={17} />
               </button>
             </div>

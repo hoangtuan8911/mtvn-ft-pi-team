@@ -3452,5 +3452,7 @@
  "Không dùng được với dữ liệu mẫu.": "Not available with sample data.",
  "Lưu file": "Save file",
  "Đã đọc {n} mục từ cloud": "Read {n} items from cloud",
- "Đang đọc cloud…": "Reading cloud…"
+ "Đang đọc cloud…": "Reading cloud…",
+ "Có thay đổi chưa lưu lên cloud, tải lại sẽ mất. Vẫn tải lại?": "There are changes not saved to the cloud; reloading will lose them. Reload anyway?",
+ "Tải lại trang (lấy bản mới nhất)": "Reload page (get the latest version)"
 }

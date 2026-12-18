@@ -4,7 +4,7 @@
 // Viết ngắn, tiếng Việt, theo cách người dùng thấy. Không có mục mới thì pop-up không hiện.
 export const CHANGELOG = [
   {
-    id: '2026-12-18a',
+    id: '2026-12-18b',
     date: '18/12/2026',
     items: [
       'Admin có thể ẩn / hiện từng tab cho mình (Cài đặt).',
@@ -13,6 +13,7 @@ export const CHANGELOG = [
       'Tổng quan: điểm trung bình của nhóm Chuyên môn / Giao tiếp / Kỷ luật hiện to và rõ hơn điểm chi tiết.',
       'PDCA: khi tạo mới chọn SBU, Level và các skill. Chấm ở bước Check sẽ ghi vào một đợt chấm mới và cập nhật Tổng quan.',
       'Sao lưu: nút "Tải bản gốc" sửa lại, bấm 1 lần để đọc cloud rồi bấm "Lưu file".',
+      'Nút tải lại trang (mũi tên tròn) trên thanh trên cùng: bấm để lấy bản mới nhất khi mở từ bookmark hoặc màn hình chính.',
     ],
   },
 ]

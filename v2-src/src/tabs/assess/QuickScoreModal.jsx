@@ -1,11 +1,13 @@
-// "Chấm nhanh 1 skill" (mở từ thẻ mỗi người ở Tổng quan): chọn SBU → Level → skill, thấy điểm hiện tại,
-// chọn điểm mới, ghi chú ngắn (không bắt buộc). Lưu = một đợt chấm nhỏ đã khóa, giống điểm Check của PDCA:
+// "Chấm nhanh 1 skill" (mở từ thẻ mỗi người ở Tổng quan): tìm skill bằng ô tìm kiếm, hoặc chọn SBU → Level → Category → skill;
+// thấy điểm hiện tại, chọn điểm mới, ghi chú ngắn (không bắt buộc). Lưu = một đợt chấm nhỏ đã khóa, giống điểm Check của PDCA:
 // chép điểm của đợt mới nhất cho cả đội, chỉ đổi skill đó của người đó → Tổng quan cập nhật ngay, Tiến độ giữ lịch sử.
 // Chỉ hiện cho người có quyền Sửa ở Chấm điểm (khóa `assess`) — kiểm tra ở chỗ mở.
-// Admin có thêm "+ Thêm skill mới": chọn nhóm có sẵn, gõ tên skill (hiện gợi ý skill có từ khóa giống — searchSkills), không được trùng skill cùng SBU (findSameSkill),
-// lưu vào cfg.skills (cây kỹ năng chung, như Cài đặt → Thành viên & kỹ năng) rồi chấm luôn. Người khác để trống.
+// Ô tìm: gõ từ khóa (bỏ hoa/thường, dấu) → lọc toàn bộ skill mọi SBU, mỗi dòng kèm SBU · Level · Category (searchSkills).
+// Admin có thêm "+ Thêm skill mới" (trong Category đã chọn): gõ tên skill (hiện gợi ý skill có từ khóa giống),
+// không được trùng skill cùng SBU (findSameSkill), xác nhận rồi mới lưu vào cfg.skills (cây kỹ năng chung) và chấm luôn.
+// Người khác để trống.
 import { useState } from 'react'
-import { Zap, Plus, Check } from 'lucide-react'
+import { Zap, Plus, Check, Search } from 'lucide-react'
 import { Modal, Button, Field, Select, TextArea, Input } from '../../ui/ui.jsx'
 import { useData } from '../../data/DataContext.jsx'
 import { newId, today } from '../../data/ids.js'
@@ -20,31 +22,54 @@ import ScoreInput from './ScoreInput.jsx'
 
 const NEW = '__new__'
 
+/** Danh sách skill bấm chọn được, mỗi dòng: tên + SBU · Level · Category. */
+function SkillHits({ hits, onPick }) {
+  return (
+    <div className="space-y-1">
+      {hits.map((h) => (
+        <button
+          key={h.key}
+          type="button"
+          onClick={() => onPick(h)}
+          className="w-full text-left rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs hover:border-brand-400 hover:bg-brand-50"
+        >
+          <span className="font-medium text-slate-800">{h.item}</span>
+          <span className="block text-[11px] text-slate-400">
+            {h.sbu} · {h.lvl} · {h.cat}
+          </span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export default function QuickScoreModal({ member, onClose }) {
   const t = useT()
   const { data, save } = useData()
   const { who, isAdmin } = useAuth()
   const { notify } = useNotify()
   const team = useTeam()
+  const [q, setQ] = useState('')
   const [sbu, setSbu] = useState('')
   const [lvl, setLvl] = useState('')
+  const [cat, setCat] = useState('')
   const [key, setKey] = useState('')
   const [score, setScore] = useState(null)
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
-  const [newCat, setNewCat] = useState('')
   const [newName, setNewName] = useState('')
   const [step, setStep] = useState('type') // skill mới: type (đang gõ) → ask (hộp xác nhận) → ok (đã xác nhận, cho chấm)
 
   const sc = (team.latest && team.scores[team.latest.id]) || {}
   const levels = sbu ? Object.keys(team.skills[sbu] || {}) : []
-  const items = team.flat.filter((s) => s.sbu === sbu && s.lvl === lvl)
+  const cats = lvl ? Object.keys(team.skills[sbu]?.[lvl] || {}) : []
+  const items = team.flat.filter((s) => s.sbu === sbu && s.lvl === lvl && s.cat === cat)
+  const found = searchSkills(team.flat, q, { sbu, lvl, cat }, 8)
   const isNew = key === NEW
   const same = isNew ? findSameSkill(team.skills, sbu, newName) : null
-  const cats = lvl ? Object.keys(team.skills[sbu]?.[lvl] || {}) : []
-  const hints = isNew && newCat ? searchSkills(team.flat, newName, { sbu, lvl, cat: newCat }) : []
-  const canNew = isNew && !!newName.trim() && !!newCat && !same
-  const skill = isNew ? (canNew && step === 'ok' ? { item: newName.trim(), cat: newCat } : null) : items.find((s) => s.key === key)
+  const hints = isNew ? searchSkills(team.flat, newName, { sbu, lvl, cat }) : []
+  const canNew = isNew && !!newName.trim() && !same
+  const skill = isNew ? (canNew && step === 'ok' ? { item: newName.trim(), cat } : null) : items.find((s) => s.key === key)
   const cur = skill && !isNew ? scoreOf(sc, member, key) : null
   const curNum = cur == null ? null : Number(cur)
   const pickSkill = (k) => {
@@ -54,6 +79,7 @@ export default function QuickScoreModal({ member, onClose }) {
     const v = scoreOf(sc, member, k)
     setScore(v == null ? null : Number(v)) // bắt đầu từ điểm hiện tại
   }
+  const pickHit = (h) => (setQ(''), setSbu(h.sbu), setLvl(h.lvl), setCat(h.cat), pickSkill(h.key))
   const canSave = !!skill && score != null && score !== curNum && !busy
 
   async function submit() {
@@ -63,9 +89,9 @@ export default function QuickScoreModal({ member, onClose }) {
     if (isNew) {
       // thêm vào cây kỹ năng chung trước, rồi chấm skill vừa thêm
       const cfg = data.cfg
-      const r = addNewSkill(cfg.skills, cfg.skillCat2, sbu, lvl, skill.cat, skill.item)
+      const r = addNewSkill(cfg.skills, cfg.skillCat2, sbu, lvl, cat, skill.item)
       await save('cfg', { ...cfg, skills: r.skills, skillCat2: r.skillCat2 })
-      k = skillKey(sbu, lvl, skill.cat, skill.item)
+      k = skillKey(sbu, lvl, cat, skill.item)
     }
     const id = newId('sess')
     const res = pdcaScoreSession({
@@ -99,74 +125,54 @@ export default function QuickScoreModal({ member, onClose }) {
       }
     >
       <div className="space-y-3">
+        <Field label={t('Tìm skill')}>
+          <div className="relative">
+            <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Input className="pl-8" value={q} placeholder={t('Gõ từ khóa, vd: băng tải')} onChange={(e) => setQ(e.target.value)} />
+          </div>
+        </Field>
+        {q.trim() &&
+          (found.length ? <SkillHits hits={found} onPick={pickHit} /> : <p className="text-xs text-slate-500">{t('Không thấy skill nào có từ khóa này.')}</p>)}
+
         <div className="grid grid-cols-2 gap-2">
           <Field label="SBU">
-            <Select value={sbu} onChange={(e) => (setSbu(e.target.value), setLvl(''), setKey(''), setNewCat(''))} options={[{ value: '', label: '—' }, ...team.sbus]} />
+            <Select value={sbu} onChange={(e) => (setSbu(e.target.value), setLvl(''), setCat(''), setKey(''))} options={[{ value: '', label: '—' }, ...team.sbus]} />
           </Field>
           <Field label="Level">
-            <Select value={lvl} disabled={!sbu} onChange={(e) => (setLvl(e.target.value), setKey(''), setNewCat(''))} options={[{ value: '', label: '—' }, ...levels]} />
+            <Select value={lvl} disabled={!sbu} onChange={(e) => (setLvl(e.target.value), setCat(''), setKey(''))} options={[{ value: '', label: '—' }, ...levels]} />
           </Field>
         </div>
+        <Field label="Category">
+          <Select
+            value={cat}
+            disabled={!lvl}
+            onChange={(e) => (setCat(e.target.value), setKey(''))}
+            options={[{ value: '', label: lvl && !cats.length ? t('Level này chưa có nhóm, thêm ở Cài đặt → Thành viên & kỹ năng') : '—' }, ...cats]}
+          />
+        </Field>
         <Field label="Skill">
           <Select
             value={key}
-            disabled={!lvl}
+            disabled={!cat}
             onChange={(e) => pickSkill(e.target.value)}
             options={[
-              {
-                value: '',
-                label: lvl && !items.length ? t('Level này chưa có skill.') : '—',
-              },
-              ...items.map((s) => ({
-                value: s.key,
-                label: `${s.cat} · ${s.item}`,
-              })),
-              ...(isAdmin && lvl ? [{ value: NEW, label: t('+ Thêm skill mới') }] : []),
+              { value: '', label: cat && !items.length ? t('Level này chưa có skill.') : '—' },
+              ...items.map((s) => ({ value: s.key, label: s.item })),
+              ...(isAdmin && cat ? [{ value: NEW, label: t('+ Thêm skill mới') }] : []),
             ]}
           />
         </Field>
         {isNew && (
           <div className="rounded-lg border border-brand-200 bg-brand-50/50 p-3 space-y-2">
-            <Field label={t('Nhóm (Category)')}>
-              <Select
-                value={newCat}
-                onChange={(e) => (setNewCat(e.target.value), setStep('type'))}
-                options={[
-                  {
-                    value: '',
-                    label: cats.length ? '—' : t('Level này chưa có nhóm, thêm ở Cài đặt → Thành viên & kỹ năng'),
-                  },
-                  ...cats,
-                ]}
-              />
-            </Field>
             <Field label={t('Tên skill mới')} hint={t('Gõ tới đâu hiện skill có từ khóa giống tới đó; có sẵn thì chọn, chưa có mới thêm.')}>
-              <Input value={newName} disabled={!newCat || step !== 'type'} onChange={(e) => setNewName(e.target.value)} />
+              <Input value={newName} disabled={step !== 'type'} onChange={(e) => setNewName(e.target.value)} />
             </Field>
-            {same && (
-              <p className="text-xs text-red-600">
-                {t('Trùng skill đã có: {s}', {
-                  s: `${same.lvl} · ${same.cat} · ${same.item}`,
-                })}
-              </p>
-            )}
+            {same && <p className="text-xs text-red-600">{t('Trùng skill đã có: {s}', { s: `${same.lvl} · ${same.cat} · ${same.item}` })}</p>}
             {hints.length > 0 && step === 'type' && (
-              <div className="space-y-1">
+              <>
                 <p className="text-[11px] text-slate-500">{t('Skill có từ khóa giống:')}</p>
-                {hints.map((h) => (
-                  <button
-                    key={h.key}
-                    type="button"
-                    onClick={() => (setSbu(h.sbu), setLvl(h.lvl), pickSkill(h.key))}
-                    className="w-full text-left rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs hover:border-brand-400 hover:bg-brand-50"
-                  >
-                    <span className="font-medium text-slate-800">{h.item}</span>
-                    <span className="block text-[11px] text-slate-400">
-                      {h.sbu} · {h.lvl} · {h.cat}
-                    </span>
-                  </button>
-                ))}
-              </div>
+                <SkillHits hits={hints} onPick={pickHit} />
+              </>
             )}
             {canNew && step === 'type' && (
               <Button icon={Plus} onClick={() => setStep('ask')}>
@@ -178,7 +184,7 @@ export default function QuickScoreModal({ member, onClose }) {
                 <p className="text-sm font-semibold text-slate-800">{t('Thêm skill mới này?')}</p>
                 <p className="text-sm text-slate-800">{newName.trim()}</p>
                 <p className="text-xs text-slate-500">
-                  {sbu} · {lvl} · {newCat}
+                  {sbu} · {lvl} · {cat}
                 </p>
                 <p className="text-[11px] text-slate-500">{t('Skill mới thêm vào cây kỹ năng chung của {sbu}, áp dụng cho cả đội; người chưa chấm để trống.', { sbu })}</p>
                 <div className="flex flex-wrap gap-2">
@@ -191,9 +197,7 @@ export default function QuickScoreModal({ member, onClose }) {
             )}
             {canNew && step === 'ok' && (
               <p className="text-xs text-emerald-700">
-                {t('Skill mới: {s}. Chấm điểm bên dưới rồi bấm Lưu điểm.', {
-                  s: newName.trim(),
-                })}{' '}
+                {t('Skill mới: {s}. Chấm điểm bên dưới rồi bấm Lưu điểm.', { s: newName.trim() })}{' '}
                 <button type="button" className="underline" onClick={() => setStep('type')}>
                   {t('Đổi')}
                 </button>

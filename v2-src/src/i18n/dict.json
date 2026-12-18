@@ -3568,5 +3568,17 @@
  "Đổi": {
   "vi": "Đổi",
   "en": "Change"
+ },
+ "Tìm skill": {
+  "vi": "Tìm skill",
+  "en": "Find skill"
+ },
+ "Gõ từ khóa, vd: băng tải": {
+  "vi": "Gõ từ khóa, vd: băng tải",
+  "en": "Type a keyword, e.g. conveyor"
+ },
+ "Không thấy skill nào có từ khóa này.": {
+  "vi": "Không thấy skill nào có từ khóa này.",
+  "en": "No skill matches this keyword."
  }
 }

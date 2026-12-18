@@ -16,7 +16,7 @@ const readSeen = () => {
 
 export default function UpdateNotice() {
   const [list, setList] = useState(() => unseenUpdates(CHANGELOG, readSeen()))
-  if (!list.length) return null
+  if (!list.length || typeof document === 'undefined') return null // không có trang (thử hiển thị trên máy chủ)
   const close = () => {
     try {
       localStorage.setItem(KEY, CHANGELOG[0].id)

@@ -13,6 +13,7 @@ function normCfg(v) {
     members: arr(c.members).length ? arr(c.members).filter((m) => !sessLooksJob({ members: [m] })) : DEFAULT_MEMBERS,
     skills: c.skills && Object.keys(c.skills).length ? c.skills : DEFAULT_SKILLS,
     skillCat2: c.skillCat2 && typeof c.skillCat2 === 'object' ? c.skillCat2 : {},
+    skillComm: c.skillComm && typeof c.skillComm === 'object' ? c.skillComm : {}, // { "SBU||Lvl||Cat||skill": true } = skill Giao tiếp
     attItems: normAttItems(c.attItems),
   }
 }

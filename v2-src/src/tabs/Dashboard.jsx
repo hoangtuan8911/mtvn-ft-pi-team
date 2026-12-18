@@ -2,9 +2,10 @@
 import { useState } from 'react'
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts'
 import { Wrench, HeartHandshake, ClipboardList, Zap } from 'lucide-react'
-import { Card, Segmented, Button, Empty } from '../ui/ui.jsx'
+import { Card, Segmented, Button, Empty, cx } from '../ui/ui.jsx'
 import RadarChart from '../ui/RadarChart.jsx'
 import { useTeam, filterSkills, avgOf, scoreOf, round, PEOPLE_COLORS } from '../lib/team.js'
+import { AUTO_ATT, attScores } from '../lib/attAuto.js'
 import { scoreColor, scoreBg, skillLabel, attLabel, fmt1, SCALE_LEGEND } from '../lib/scores.js'
 import { sbuColor, ATT_GROUPS, avg } from '../data/normalize.js'
 import { useNav } from '../lib/NavContext.jsx'
@@ -81,15 +82,17 @@ export default function Dashboard() {
     people.forEach((p) => (row[p] = Number(scoreOf(sc, p, s.key) || 0)))
     return row
   })
-  const att = team.attItems
+  // Thái độ: mục chấm tay + 2 dòng tự tính từ skill (Chuyên môn skill, Job communication), tính ngang hàng
+  const att = [...team.attItems, ...AUTO_ATT]
+  const attOf = Object.fromEntries(people.map((p) => [p, attScores(sc, p, team.attItems, team.flat)]))
   const personAtt = people.map((p) => {
-    const row = { name: p, avg: round(avgOf(sc, p, att.map((a) => 'attitude||' + a.id))) }
-    att.forEach((a) => (row[a.id] = round(scoreOf(sc, p, 'attitude||' + a.id))))
+    const row = { name: p, avg: round(avg(att.map((a) => attOf[p][a.id]))) }
+    att.forEach((a) => (row[a.id] = round(attOf[p][a.id])))
     return row
   })
   const attRadar = att.map((a) => {
     const row = { item: a.label }
-    people.forEach((p) => (row[p] = Number(scoreOf(sc, p, 'attitude||' + a.id) || 0)))
+    people.forEach((p) => (row[p] = Number(attOf[p][a.id] || 0)))
     return row
   })
 
@@ -254,7 +257,7 @@ export default function Dashboard() {
                       </div>
                       {items.map((a) => (
                         <div key={a.id} className="flex items-center gap-1 text-xs pl-2.5 pr-1.5">
-                          <span className="flex-1 truncate text-slate-500" title={a.desc}>
+                          <span className={cx('flex-1 truncate', a.auto ? 'text-teal-700 italic' : 'text-slate-500')} title={a.desc}>
                             {a.label}
                           </span>
                           <b className="tabular-nums" style={{ color: scoreColor(r[a.id]) }}>

@@ -18,7 +18,7 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  nick / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 118 test
+npm test             # chạy test logic (node --test), hiện 122 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / nick
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
@@ -114,7 +114,7 @@ Database: `teamperformance-a5879` (Realtime Database, asia-southeast1). Mỗi m�
 
 | Mục | Nội dung |
 |---|---|
-| `cfg` | `{ members: [tên], skills: {SBU: {Level: {Category: [skill]}}}, skillCat2: {"SBU‖Lvl‖Cat‖skill": cat2}, attItems }` Skill mới thêm ở Cài đặt → Thành viên & kỹ năng, hoặc admin thêm ngay trong "Chấm nhanh" (không trùng tên skill cùng SBU: findSameSkill). |
+| `cfg` | `{ members: [tên], skills: {SBU: {Level: {Category: [skill]}}}, skillCat2: {"SBU‖Lvl‖Cat‖skill": cat2}, skillComm: {"SBU‖Lvl‖Cat‖skill": true}, attItems }` skillComm = skill gắn nhãn Giao tiếp (Cài đặt → Khung kỹ năng); 2 dòng thái độ tự tính "Chuyên môn skill" / "Job communication" ở `src/lib/attAuto.js`, không lưu vào scores. Skill mới thêm ở Cài đặt → Thành viên & kỹ năng, hoặc admin thêm ngay trong "Chấm nhanh" (không trùng tên skill cùng SBU: findSameSkill). |
 | `sessions` | `[{ id, date, cycle, label, members, locked, lockedMembers, note }]` — các đợt chấm điểm (`note`: ghi chú của "Chấm nhanh", hiện ở Tiến độ) |
 | `scores` | `{ sessId: { member: { "SBU‖Lvl‖Cat‖skill": điểm, "attitude‖itemId": điểm } } }` (‖ là `\|\|`) |
 | `actions` | việc theo người của bản cũ (sheet "Action Items" khi xuất Excel; tab PDCA không dùng) |

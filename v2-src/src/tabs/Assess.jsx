@@ -11,7 +11,8 @@ import { useData } from '../data/DataContext.jsx'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useNotify } from '../lib/notify.js'
 import { useTeam, filterSkills, scoreOf } from '../lib/team.js'
-import { scoreColor, scoreBg, SCALE_LEGEND } from '../lib/scores.js'
+import { AUTO_ATT, attScores } from '../lib/attAuto.js'
+import { scoreColor, scoreBg, SCALE_LEGEND, fmt1 } from '../lib/scores.js'
 import { sbuColor, ATT_GROUPS } from '../data/normalize.js'
 import { newId } from '../data/ids.js'
 import {
@@ -113,6 +114,7 @@ function SessionScoring({ team, canEdit }) {
     if (dirtyCount && !window.confirm(t('Có điểm chưa lưu. Bỏ các thay đổi này?'))) return
     reset(id)
   }
+  const autoOf = mem ? attScores(d.values, mem, [], team.flat) : {}
   const change = (key, v) => setDraft({ ...d, values: setDraftScore(d.values, mem, key, v), dirty: { ...d.dirty, [mem]: true } })
 
   const onSaveOne = async () => {
@@ -328,6 +330,17 @@ function SessionScoring({ team, canEdit }) {
                       <ScoreInput att value={scoreOf(d.values, mem, 'attitude||' + a.id)} onChange={(v) => change('attitude||' + a.id, v)} readOnly={readOnly} />
                     </ScoreRow>
                   ))}
+                {/* Dòng tự tính từ điểm skill của đợt này — không chấm tay */}
+                {AUTO_ATT.filter((a) => a.group === g.id).map((a) => (
+                  <ScoreRow key={a.id} title={a.label} sub={t(a.desc)}>
+                    <div className="h-9 rounded-lg border border-teal-200 bg-teal-50 px-3 flex items-center justify-between text-sm">
+                      <span className="text-xs text-teal-700">{t('Tự tính')}</span>
+                      <b className="tabular-nums" style={{ color: scoreColor(autoOf[a.id]) }}>
+                        {fmt1(autoOf[a.id])}
+                      </b>
+                    </div>
+                  </ScoreRow>
+                ))}
               </div>
             ))}
           </section>

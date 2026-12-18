@@ -32,7 +32,14 @@ export function makeTeamDemo() {
   })
   const perm = (show, edit) => ({ show, edit })
   return {
-    cfg: { members: DEFAULT_MEMBERS, skills: DEFAULT_SKILLS, skillCat2: {}, attItems: DEFAULT_ATT_ITEMS },
+    cfg: {
+      members: DEFAULT_MEMBERS,
+      skills: DEFAULT_SKILLS,
+      skillCat2: {},
+      // Mẫu: skill đào tạo / tư vấn gắn nhãn Giao tiếp
+      skillComm: Object.fromEntries(flat.filter((s) => /Training|consultation|Đào tạo|Tư vấn/i.test(s.item)).map((s) => [s.key, true])),
+      attItems: DEFAULT_ATT_ITEMS,
+    },
     sessions,
     scores,
     app_users: {

@@ -1,5 +1,6 @@
 // Cây kỹ năng: SBU → Level (Basic/Advance/Expert) → Category → Skill. Bấm tên để đổi, X / thùng rác để xóa.
-// Mỗi thay đổi lưu ngay vào cfg.skills (+ cfg.skillCat2 khi đổi tên / xóa).
+// Mỗi thay đổi lưu ngay vào cfg.skills (+ cfg.skillCat2, cfg.skillComm khi đổi tên / xóa).
+// Nút "Giao tiếp" cạnh mỗi skill: gắn nhãn → skill tính vào dòng Job communication, không tính vào Chuyên môn skill.
 import { useState } from 'react'
 import { FolderTree, ChevronDown, ChevronRight, Trash2, X, Plus, Pencil } from 'lucide-react'
 import { useData } from '../../data/DataContext.jsx'
@@ -61,15 +62,27 @@ export default function SkillTree() {
   const [closed, setClosed] = useState({}) // khóa nhóm đang thu gọn
   const toggle = (k) => setClosed((c) => ({ ...c, [k]: !c[k] }))
   // Gọi một hàm sửa cây trong lib/settings.js rồi lưu cfg
+  // skillComm cùng dạng khóa với skillCat2 nên chạy lại cùng hàm để đổi tên / xóa khóa theo
   const apply = (fn, ...args) => {
     const r = fn(cfg.skills, cfg.skillCat2, ...args)
-    if (r.skills !== cfg.skills || r.skillCat2 !== cfg.skillCat2) save('cfg', { ...cfg, skills: r.skills, skillCat2: r.skillCat2 })
+    const comm = fn(cfg.skills, cfg.skillComm, ...args).skillCat2
+    if (r.skills !== cfg.skills || r.skillCat2 !== cfg.skillCat2 || comm !== cfg.skillComm)
+      save('cfg', { ...cfg, skills: r.skills, skillCat2: r.skillCat2, skillComm: comm })
+  }
+  const toggleComm = (key) => {
+    const comm = { ...cfg.skillComm }
+    if (comm[key]) delete comm[key]
+    else comm[key] = true
+    save('cfg', { ...cfg, skillComm: comm })
   }
   const Arrow = ({ k }) => (closed[k] ? <ChevronRight size={14} /> : <ChevronDown size={14} />)
 
   return (
     <Card title={t('Khung kỹ năng')} icon={FolderTree}>
-      <p className="text-xs text-slate-500 mb-3">{t('Bấm vào tên để đổi · thùng rác / X để xóa · mọi thay đổi tự lưu.')}</p>
+      <p className="text-xs text-slate-500 mb-3">
+        {t('Bấm vào tên để đổi · thùng rác / X để xóa · mọi thay đổi tự lưu.')}{' '}
+        {t('Nút "Giao tiếp": skill tính vào dòng Job communication, không tính vào Chuyên môn skill.')}
+      </p>
       <div className="space-y-3">
         {Object.entries(cfg.skills).map(([sbu, levels]) => {
           const color = sbuColor(sbu)
@@ -129,7 +142,9 @@ export default function SkillTree() {
                                 {!closed[ck] && (
                                   <div className="px-2 pb-2 pt-1 border-t border-slate-100 space-y-0.5">
                                     {items.map((item) => {
-                                      const c2 = cfg.skillCat2[skillKey(sbu, lvl, cat, item)]
+                                      const key = skillKey(sbu, lvl, cat, item)
+                                      const c2 = cfg.skillCat2[key]
+                                      const isComm = !!cfg.skillComm[key]
                                       return (
                                         <div key={item} className="flex items-center gap-2 py-0.5 px-1 rounded hover:bg-slate-50">
                                           <span className="w-1.5 h-1.5 rounded-full bg-slate-300 shrink-0" />
@@ -137,6 +152,17 @@ export default function SkillTree() {
                                             <InlineEdit value={item} className="text-sm text-slate-700" onSave={(n) => apply(S.renameSkill, sbu, lvl, cat, item, n)} />
                                             {c2 && <div className="text-[10px] text-teal-600 truncate px-1">{c2}</div>}
                                           </div>
+                                          <button
+                                            type="button"
+                                            onClick={() => toggleComm(key)}
+                                            title={t('Gắn / bỏ nhãn Giao tiếp')}
+                                            className={
+                                              'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ' +
+                                              (isComm ? 'border-teal-500 bg-teal-500 text-white' : 'border-slate-200 text-slate-400 hover:border-teal-400 hover:text-teal-600')
+                                            }
+                                          >
+                                            {t('Giao tiếp')}
+                                          </button>
                                           <IconButton icon={X} title={t('Xóa skill')} className="hover:!text-red-600" onClick={() => apply(S.deleteSkill, sbu, lvl, cat, item)} />
                                         </div>
                                       )

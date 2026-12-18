@@ -88,14 +88,14 @@ export function normAttItems(list) {
 
 /* ---------- Skill tree ---------- */
 export const skillKey = (sbu, lvl, cat, item) => `${sbu}||${lvl}||${cat}||${item}`
-/** Trải cây skill thành danh sách {sbu,lvl,cat,cat2,item,key} */
-export function flattenSkills(skills, skillCat2 = {}) {
+/** Trải cây skill thành danh sách {sbu,lvl,cat,cat2,item,key,comm}; comm = gắn nhãn Giao tiếp (cfg.skillComm) */
+export function flattenSkills(skills, skillCat2 = {}, skillComm = {}) {
   return Object.entries(skills || {}).flatMap(([sbu, levels]) =>
     Object.entries(levels || {}).flatMap(([lvl, cats]) =>
       Object.entries(cats || {}).flatMap(([cat, items]) =>
         (Array.isArray(items) ? items : []).map((item) => {
           const key = skillKey(sbu, lvl, cat, item)
-          return { sbu, lvl, cat, cat2: skillCat2[key] || '', item, key }
+          return { sbu, lvl, cat, cat2: skillCat2[key] || '', item, key, comm: !!skillComm[key] }
         }),
       ),
     ),

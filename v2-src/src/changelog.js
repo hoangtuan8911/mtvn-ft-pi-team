@@ -5,8 +5,16 @@
 // - id = ngày giờ dạng 'YYYY-MM-DD-HHmm' (vd '2026-12-19-0930'), luôn lớn hơn id cũ (so sánh theo chữ).
 // - KHÔNG sửa, gộp hay đổi id mục đã deploy: máy đã xem sẽ bị hiện lại hoặc bỏ sót.
 // - Viết ngắn, tiếng Việt, theo cách người dùng thấy. Không có mục mới thì pop-up không hiện.
-// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
+// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l/m' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
+  {
+    id: '2026-12-18m',
+    date: '18/12/2026',
+    items: [
+      'Thái độ có thêm 2 dòng tự tính từ điểm skill: "Chuyên môn skill" (nhóm Chuyên môn) = 0.5×TB Expert + 0.3×TB Advance + 0.2×TB Basic, level chưa chấm tính 0; "Job communication" (nhóm Giao tiếp) = TB các skill gắn nhãn Giao tiếp. Hai dòng này tính ngang hàng với các mục chấm tay trên Tổng quan.',
+      'Cài đặt → Khung kỹ năng: nút "Giao tiếp" cạnh mỗi skill để gắn nhãn. Skill gắn nhãn không tính vào Chuyên môn skill.',
+    ],
+  },
   {
     id: '2026-12-18l',
     date: '18/12/2026',

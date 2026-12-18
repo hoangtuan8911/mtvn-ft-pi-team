@@ -9,7 +9,7 @@ export function useTeam() {
   const { data } = useData()
   const { cfg, sessions, scores } = data
   return useMemo(() => {
-    const flat = flattenSkills(cfg.skills, cfg.skillCat2)
+    const flat = flattenSkills(cfg.skills, cfg.skillCat2, cfg.skillComm)
     const sorted = [...sessions].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.id).localeCompare(String(b.id)))
     return {
       members: cfg.members,
@@ -43,3 +43,4 @@ export const scoreOf = (sc, member, key) => {
 }
 export const avgOf = (sc, member, keys) => avg(keys.map((k) => scoreOf(sc, member, k)))
 export const round = (v, d = 1) => (v == null ? null : parseFloat(Number(v).toFixed(d)))
+

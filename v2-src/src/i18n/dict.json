@@ -3383,14 +3383,38 @@
   "vi": "đã kết nối",
   "en": "connected"
  },
- "Cloud chưa có dữ liệu": "Cloud has no data yet",
- "Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.": "Could not back up to the cloud, so the action was stopped for safety. Check the connection and try again.",
- "Không đọc được cloud": "Could not read the cloud",
- "Tải bản gốc": "Download raw copy",
- "Tải toàn bộ dữ liệu cloud (bản gốc)": "Download all cloud data (raw)",
- "Đã tải toàn bộ dữ liệu cloud": "Downloaded all cloud data",
- "Có thay đổi chưa lưu được lên cloud. Kiểm tra mạng rồi tải lại trang và làm lại.": "Some changes could not be saved to the cloud. Check the connection, reload the page and redo them.",
- "Đang xem file sao lưu / dữ liệu mẫu.": "Viewing a backup file / sample data.",
+ "Cloud chưa có dữ liệu": {
+  "vi": "Cloud chưa có dữ liệu",
+  "en": "Cloud has no data yet"
+ },
+ "Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.": {
+  "vi": "Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.",
+  "en": "Could not back up to the cloud, so the action was stopped for safety. Check the connection and try again."
+ },
+ "Không đọc được cloud": {
+  "vi": "Không đọc được cloud",
+  "en": "Could not read the cloud"
+ },
+ "Tải bản gốc": {
+  "vi": "Tải bản gốc",
+  "en": "Download raw copy"
+ },
+ "Tải toàn bộ dữ liệu cloud (bản gốc)": {
+  "vi": "Tải toàn bộ dữ liệu cloud (bản gốc)",
+  "en": "Download all cloud data (raw)"
+ },
+ "Đã tải toàn bộ dữ liệu cloud": {
+  "vi": "Đã tải toàn bộ dữ liệu cloud",
+  "en": "Downloaded all cloud data"
+ },
+ "Có thay đổi chưa lưu được lên cloud. Kiểm tra mạng rồi tải lại trang và làm lại.": {
+  "vi": "Có thay đổi chưa lưu được lên cloud. Kiểm tra mạng rồi tải lại trang và làm lại.",
+  "en": "Some changes could not be saved to the cloud. Check the connection, reload the page and redo them."
+ },
+ "Đang xem file sao lưu / dữ liệu mẫu.": {
+  "vi": "Đang xem file sao lưu / dữ liệu mẫu.",
+  "en": "Viewing a backup file / sample data."
+ },
  "cũ: {v}": {
   "vi": "cũ: {v}",
   "en": "was: {v}"
@@ -3447,24 +3471,78 @@
   "vi": "Thêm skill cùng Level…",
   "en": "Add a skill from this level…"
  },
- "Không dùng được với dữ liệu mẫu.": "Not available with sample data.",
- "Lưu file": "Save file",
- "Đang đọc cloud…": "Reading cloud…",
- "Có thay đổi chưa lưu lên cloud, tải lại sẽ mất. Vẫn tải lại?": "There are changes not saved to the cloud; reloading will lose them. Reload anyway?",
- "Tải lại trang (lấy bản mới nhất)": "Reload page (get the latest version)",
- "Đã đọc {n} phần từ cloud": "Read {n} parts from the cloud",
- "Đã đọc {done}/{total} phần": "Read {done}/{total} parts",
- "Tải nguyên vẹn database Firebase, đúng định dạng đang lưu. Không kèm lịch sử sao lưu tự động của bản cũ (rất nặng). Bấm 1 lần để đọc, rồi bấm Lưu file.": "Download the Firebase database exactly as stored. The old version's automatic backup history is left out (very large). Tap once to read, then tap Save file.",
- "Lịch sử sao lưu trên cloud (không tải kèm): {n} bản": "Backup history on the cloud (not included): {n} copies",
- "24 giờ qua: {n} bản": "last 24 hours: {n}",
- "Chấm nhanh": "Quick score",
- "Chấm nhanh 1 skill": "Quick score one skill",
- "Lưu điểm": "Save score",
- "Điểm hiện tại": "Current score",
- "Điểm mới": "New score",
- "Ghi chú (không bắt buộc)": "Note (optional)",
- "vd: xử lý tốt lỗi X-ray tại khách hàng A": "e.g. handled an X-ray fault well at customer A",
- "Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.": "Saved as a new scoring session; other skills and other people keep their scores.",
+ "Không dùng được với dữ liệu mẫu.": {
+  "vi": "Không dùng được với dữ liệu mẫu.",
+  "en": "Not available with sample data."
+ },
+ "Lưu file": {
+  "vi": "Lưu file",
+  "en": "Save file"
+ },
+ "Đang đọc cloud…": {
+  "vi": "Đang đọc cloud…",
+  "en": "Reading cloud…"
+ },
+ "Có thay đổi chưa lưu lên cloud, tải lại sẽ mất. Vẫn tải lại?": {
+  "vi": "Có thay đổi chưa lưu lên cloud, tải lại sẽ mất. Vẫn tải lại?",
+  "en": "There are changes not saved to the cloud; reloading will lose them. Reload anyway?"
+ },
+ "Tải lại trang (lấy bản mới nhất)": {
+  "vi": "Tải lại trang (lấy bản mới nhất)",
+  "en": "Reload page (get the latest version)"
+ },
+ "Đã đọc {n} phần từ cloud": {
+  "vi": "Đã đọc {n} phần từ cloud",
+  "en": "Read {n} parts from the cloud"
+ },
+ "Đã đọc {done}/{total} phần": {
+  "vi": "Đã đọc {done}/{total} phần",
+  "en": "Read {done}/{total} parts"
+ },
+ "Tải nguyên vẹn database Firebase, đúng định dạng đang lưu. Không kèm lịch sử sao lưu tự động của bản cũ (rất nặng). Bấm 1 lần để đọc, rồi bấm Lưu file.": {
+  "vi": "Tải nguyên vẹn database Firebase, đúng định dạng đang lưu. Không kèm lịch sử sao lưu tự động của bản cũ (rất nặng). Bấm 1 lần để đọc, rồi bấm Lưu file.",
+  "en": "Download the Firebase database exactly as stored. The old version's automatic backup history is left out (very large). Tap once to read, then tap Save file."
+ },
+ "Lịch sử sao lưu trên cloud (không tải kèm): {n} bản": {
+  "vi": "Lịch sử sao lưu trên cloud (không tải kèm): {n} bản",
+  "en": "Backup history on the cloud (not included): {n} copies"
+ },
+ "24 giờ qua: {n} bản": {
+  "vi": "24 giờ qua: {n} bản",
+  "en": "last 24 hours: {n}"
+ },
+ "Chấm nhanh": {
+  "vi": "Chấm nhanh",
+  "en": "Quick score"
+ },
+ "Chấm nhanh 1 skill": {
+  "vi": "Chấm nhanh 1 skill",
+  "en": "Quick score one skill"
+ },
+ "Lưu điểm": {
+  "vi": "Lưu điểm",
+  "en": "Save score"
+ },
+ "Điểm hiện tại": {
+  "vi": "Điểm hiện tại",
+  "en": "Current score"
+ },
+ "Điểm mới": {
+  "vi": "Điểm mới",
+  "en": "New score"
+ },
+ "Ghi chú (không bắt buộc)": {
+  "vi": "Ghi chú (không bắt buộc)",
+  "en": "Note (optional)"
+ },
+ "vd: xử lý tốt lỗi X-ray tại khách hàng A": {
+  "vi": "vd: xử lý tốt lỗi X-ray tại khách hàng A",
+  "en": "e.g. handled an X-ray fault well at customer A"
+ },
+ "Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.": {
+  "vi": "Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.",
+  "en": "Saved as a new scoring session; other skills and other people keep their scores."
+ },
  "Xóa vĩnh viễn {n} bản sao lưu cũ trên cloud, chỉ giữ {k} bản mới nhất? Không lấy lại được.": {
   "vi": "Xóa vĩnh viễn {n} bản sao lưu cũ trên cloud, chỉ giữ {k} bản mới nhất? Không lấy lại được.",
   "en": "Permanently delete {n} old cloud backups and keep only the {k} newest? This cannot be undone."
@@ -3584,5 +3662,25 @@
  "Tìm skill…": {
   "vi": "Tìm skill…",
   "en": "Find skill…"
+ },
+ "Tự tính": {
+  "vi": "Tự tính",
+  "en": "Auto"
+ },
+ "Gắn / bỏ nhãn Giao tiếp": {
+  "vi": "Gắn / bỏ nhãn Giao tiếp",
+  "en": "Tag / untag as Communication"
+ },
+ "Nút \"Giao tiếp\": skill tính vào dòng Job communication, không tính vào Chuyên môn skill.": {
+  "vi": "Nút \"Giao tiếp\": skill tính vào dòng Job communication, không tính vào Chuyên môn skill.",
+  "en": "\"Communication\" button: the skill counts toward Job communication, not toward Technical skill."
+ },
+ "Tự tính: 0.5×Expert + 0.3×Advance + 0.2×Basic": {
+  "vi": "Tự tính: 0.5×Expert + 0.3×Advance + 0.2×Basic",
+  "en": "Auto: 0.5×Expert + 0.3×Advance + 0.2×Basic"
+ },
+ "Tự tính: trung bình các skill gắn nhãn Giao tiếp": {
+  "vi": "Tự tính: trung bình các skill gắn nhãn Giao tiếp",
+  "en": "Auto: average of skills tagged Communication"
  }
 }

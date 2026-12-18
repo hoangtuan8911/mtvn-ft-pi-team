@@ -34,15 +34,15 @@ export default function Settings() {
 
   return (
     <div className="flex flex-col md:flex-row gap-3 md:gap-4">
-      {/* Menu mục: cột trái trên máy tính, dải cuộn ngang trên điện thoại */}
-      <nav className="md:w-56 shrink-0 flex md:flex-col gap-1 overflow-x-auto pb-1 md:pb-0">
+      {/* Menu mục: cột trái trên máy tính, tự xuống dòng trên điện thoại (không phải vuốt ngang) */}
+      <nav className="md:w-56 shrink-0 flex flex-wrap md:flex-nowrap md:flex-col gap-1.5 md:gap-1">
         {list.map((s) => (
           <button
             key={s.id}
             type="button"
             onClick={() => setCur(s.id)}
             className={cx(
-              'flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-left transition',
+              'flex items-center gap-1.5 md:gap-2 px-2.5 md:px-3 py-1.5 md:py-2 rounded-lg text-[13px] md:text-sm font-medium whitespace-nowrap text-left transition',
               s.id === sec.id
                 ? 'bg-brand-600 text-white shadow-sm'
                 : 'bg-white md:bg-transparent text-slate-600 hover:bg-slate-100 border border-slate-200 md:border-transparent',

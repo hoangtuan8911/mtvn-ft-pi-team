@@ -150,3 +150,15 @@ test('chọn đợt để xuất: mới nhất / tất cả / một đợt; tên
   const names = buildExport({ members: [], flat: [], attItems: [], sessions: dup, scores: {} }).map((s) => s.name)
   assert.deepEqual(names.slice(0, 2), ['2026-01-01 Plan A', '2026-01-01 Plan A_2'])
 })
+
+test('điểm cũ: đợt có điểm ngay trước, và so điểm có đổi', async () => {
+  const { prevSession, scoreChanged } = await import('../src/lib/assess.js')
+  const { sessions, scores } = base()
+  const list = [...sessions, { id: 'e', date: '2026-07-01' }, { id: 'n', date: '2026-08-01' }]
+  assert.equal(prevSession(list, { ...scores, e: {} }, 'n').id, 's2', 'bỏ qua đợt trống')
+  assert.equal(prevSession(list, scores, 's1'), null)
+  assert.equal(scoreChanged(6, '6'), false)
+  assert.equal(scoreChanged(null, ''), false)
+  assert.equal(scoreChanged(0, null), true)
+  assert.equal(scoreChanged(6, 7), true)
+})

@@ -1,6 +1,6 @@
 // Logic thuần cho tab Chấm điểm (Assess): tạo / lưu & khóa / xóa đợt chấm, nhập / xuất Excel.
 // Không dùng React → chạy được trong node --test.
-import { bestSession } from '../data/normalize.js'
+import { bestSession, sessHasScores } from '../data/normalize.js'
 
 // Cấu trúc dữ liệu giữ đúng bản cũ:
 //   sessions: [{ id, date, cycle, label, members, locked?, lockedMembers?: { tên: true } }]
@@ -73,6 +73,19 @@ export function deleteSession({ sessions, scores, id }) {
   const sc = { ...scores }
   delete sc[id]
   return { sessions: sessions.filter((s) => s.id !== id), scores: sc }
+}
+
+/** Đợt có điểm ngay trước đợt curId (sessions đã sắp theo ngày) — dùng để so điểm cũ. */
+export function prevSession(sessions, scores, curId) {
+  const i = sessions.findIndex((s) => s.id === curId)
+  for (let j = i - 1; j >= 0; j--) if (sessHasScores(scores[sessions[j].id])) return sessions[j]
+  return null
+}
+
+/** Điểm có đổi so với điểm cũ không (null / '' = chưa chấm). */
+export function scoreChanged(oldV, newV) {
+  const n = (v) => (v == null || v === '' ? null : Number(v))
+  return n(oldV) !== n(newV)
 }
 
 /** Đặt một điểm trong nháp (null/'' = xóa điểm). */

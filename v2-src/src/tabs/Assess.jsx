@@ -15,7 +15,7 @@ import { sbuColor, ATT_GROUPS } from '../data/normalize.js'
 import { newId } from '../data/ids.js'
 import {
   sessLocked, memLocked, sessMembers, createSession, saveMember, saveAll, deleteSession, setDraftScore,
-  importForSession, importAll, mergeSkills,
+  importForSession, importAll, mergeSkills, prevSession, scoreChanged,
 } from '../lib/assess.js'
 import { useT } from '../i18n/i18n.jsx'
 import TeamFilters, { EMPTY_FILTER } from './TeamFilters.jsx'
@@ -89,6 +89,13 @@ function SessionScoring({ team, canEdit }) {
   const mem = members.includes(member) ? member : members[0]
   const readOnly = !canEdit || memLocked(cur, mem)
   const dirtyCount = Object.keys(d.dirty).length
+  // Điểm cũ = điểm của người này ở đợt có điểm ngay trước đợt đang chấm; ô nào khác điểm cũ thì hiện "cũ: x"
+  const prev = cur && prevSession(team.sessions, team.scores, cur.id)
+  const oldOf = (key) => {
+    if (!prev) return undefined
+    const o = scoreOf(team.scores[prev.id], mem, key)
+    return scoreChanged(o, scoreOf(d.values, mem, key)) ? o : undefined
+  }
   const lockedCount = team.sessions.length - open.length
 
   const persist = async (res) => {
@@ -283,7 +290,7 @@ function SessionScoring({ team, canEdit }) {
                     <div key={c.cat}>
                       <div className="px-4 py-1 bg-slate-50 text-xs font-semibold text-slate-500 border-y border-slate-100">{c.cat}</div>
                       {c.items.map((s) => (
-                        <ScoreRow key={s.key} title={s.item} sub={s.cat2}>
+                        <ScoreRow key={s.key} title={s.item} sub={s.cat2} old={oldOf(s.key)}>
                           <ScoreInput value={scoreOf(d.values, mem, s.key)} onChange={(v) => change(s.key, v)} readOnly={readOnly} />
                         </ScoreRow>
                       ))}
@@ -311,7 +318,7 @@ function SessionScoring({ team, canEdit }) {
                 {team.attItems
                   .filter((a) => a.group === g.id)
                   .map((a) => (
-                    <ScoreRow key={a.id} title={a.label} sub={a.desc}>
+                    <ScoreRow key={a.id} title={a.label} sub={a.desc} old={oldOf('attitude||' + a.id)}>
                       <ScoreInput att value={scoreOf(d.values, mem, 'attitude||' + a.id)} onChange={(v) => change('attitude||' + a.id, v)} readOnly={readOnly} />
                     </ScoreRow>
                   ))}
@@ -341,15 +348,23 @@ function SessionScoring({ team, canEdit }) {
   )
 }
 
-/** Một dòng chấm: tên bên trái, ô điểm bên phải (trên điện thoại xếp dọc). */
-function ScoreRow({ title, sub, children }) {
+/** Một dòng chấm: tên bên trái, ô điểm bên phải (trên điện thoại xếp dọc). old: điểm cũ khi ô đã đổi. */
+function ScoreRow({ title, sub, old, children }) {
+  const t = useT()
   return (
     <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4 px-4 py-2 border-b border-slate-50 hover:bg-slate-50">
       <div className="flex-1 min-w-0">
         <div className="text-sm text-slate-700">{title}</div>
         {sub && <div className="text-xs text-slate-400">{sub}</div>}
       </div>
-      <div className="sm:w-56 shrink-0">{children}</div>
+      <div className="sm:w-56 shrink-0">
+        {children}
+        {old !== undefined && (
+          <div className="text-[11px] font-medium text-amber-700 text-right mt-0.5">
+            {t('cũ: {v}', { v: old == null ? '—' : old })}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

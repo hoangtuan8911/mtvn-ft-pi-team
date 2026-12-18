@@ -23,3 +23,15 @@ export function rawJsonParts(leaves) {
   emit(root)
   return parts
 }
+
+// Thống kê lịch sử sao lưu backups/hist từ danh sách khóa (khóa = thời điểm ISO, '.' đổi thành '_',
+// vd '2026-12-18T12:46:09_123Z'). Trả về { count, first, last, recent } — recent = số bản trong 24 giờ trước `now`.
+export function histStats(keys, now = Date.now()) {
+  const times = keys.map((k) => Date.parse(k.replace(/_(\d{3}Z)$/, '.$1'))).filter((x) => !Number.isNaN(x)).sort((a, b) => a - b)
+  return {
+    count: keys.length,
+    first: times.length ? new Date(times[0]) : null,
+    last: times.length ? new Date(times[times.length - 1]) : null,
+    recent: times.filter((x) => x > now - 86400000 && x <= now).length,
+  }
+}

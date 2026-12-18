@@ -28,3 +28,18 @@ test('khóa có ký tự đặc biệt vẫn ra JSON hợp lệ', () => {
 test('không có gì thì ra {}', () => {
   assert.deepEqual(join([]), {})
 })
+
+import { histStats } from '../src/lib/rawJson.js'
+
+test('histStats: đếm số bản, bản đầu/cuối, số bản trong 24 giờ', () => {
+  const now = Date.parse('2026-12-18T15:00:00Z')
+  const s = histStats(['2026-12-18T12:46:09_123Z', '2025-03-01T08:00:00_000Z', '2026-12-17T16:00:00_000Z', 'rác'], now)
+  assert.equal(s.count, 4)
+  assert.equal(s.first.toISOString(), '2025-03-01T08:00:00.000Z')
+  assert.equal(s.last.toISOString(), '2026-12-18T12:46:09.123Z')
+  assert.equal(s.recent, 2)
+})
+
+test('histStats: không có bản nào', () => {
+  assert.deepEqual(histStats([]), { count: 0, first: null, last: null, recent: 0 })
+})

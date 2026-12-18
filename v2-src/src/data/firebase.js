@@ -38,10 +38,11 @@ export async function readOnce(path) {
 }
 
 // ---- Tải toàn bộ database ở dạng gốc (nút "Tải bản gốc") ----
-// Không đọc cả gốc một lần: database có backups/hist/* (mỗi bản sao lưu cũ là một bản đầy đủ, vài MB, bản cũ
-// không bao giờ xóa) nên đọc một lần rất nặng và bị treo trên điện thoại. Ở đây đọc qua REST từng nhánh:
-// liệt kê khóa bằng ?shallow=true, nhánh backups và backups/hist thì đọc từng bản con.
-const SPLIT = ['backups', 'backups/hist'] // các nhánh được tách nhỏ để đọc từng phần
+// Không đọc cả gốc một lần: bản cũ tự sao lưu đầy đủ vào backups/hist/<thời điểm> (mỗi 15 phút, sau mỗi lần lưu,
+// mỗi lần mở app — mỗi bản vài MB, không bao giờ xóa) nên database rất lớn. Ở đây đọc qua REST từng nhánh,
+// liệt kê khóa bằng ?shallow=true, và KHÔNG tải backups/hist (chỉ đếm số bản).
+const SPLIT = ['backups'] // nhánh được tách để đọc từng bản con
+const SKIP = 'backups/hist' // chỉ liệt kê khóa, không tải
 const urlOf = (path, q = '') =>
   FB_CONFIG.databaseURL + '/' + path.split('/').filter(Boolean).map(encodeURIComponent).join('/') + '.json' + q
 
@@ -59,29 +60,33 @@ async function restText(path, q) {
   }
 }
 
-/** Đọc toàn bộ database theo từng nhánh. onProgress({ done, total, bytes }). Trả về [[path, text]]. */
+/** Đọc toàn bộ database theo từng nhánh, trừ backups/hist.
+ *  onProgress({ done, total, bytes }). Trả về { leaves: [[path, text]], histKeys: [khóa của backups/hist] }. */
 export async function readRootParts(onProgress = () => {}) {
-  const leaves = []
+  const paths = []
+  let histKeys = []
+  const shallow = async (path) => JSON.parse(await restText(path, '?shallow=true'))
   const collect = async (path) => {
-    const v = JSON.parse(await restText(path, '?shallow=true'))
-    if (!v || typeof v !== 'object') return path && leaves.push(path) // giá trị đơn giản: đọc nguyên
+    const v = await shallow(path)
+    if (!v || typeof v !== 'object') return path && paths.push(path) // giá trị đơn giản: đọc nguyên
     for (const k of Object.keys(v)) {
       const p = path ? path + '/' + k : k
-      if (SPLIT.includes(p)) await collect(p)
-      else leaves.push(p)
+      if (p === SKIP) histKeys = Object.keys((await shallow(p)) || {})
+      else if (SPLIT.includes(p)) await collect(p)
+      else paths.push(p)
     }
   }
   await collect('')
-  const out = []
+  const leaves = []
   let bytes = 0
-  onProgress({ done: 0, total: leaves.length, bytes })
-  for (const p of leaves) {
+  onProgress({ done: 0, total: paths.length, bytes })
+  for (const p of paths) {
     const text = await restText(p)
     bytes += text.length
-    out.push([p, text])
-    onProgress({ done: out.length, total: leaves.length, bytes })
+    leaves.push([p, text])
+    onProgress({ done: leaves.length, total: paths.length, bytes })
   }
-  return out
+  return { leaves, histKeys }
 }
 
 /** Ghi một mục theo đúng định dạng cũ {_json}. Bị chặn khi WRITE_ENABLED = false. */

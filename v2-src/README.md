@@ -18,7 +18,7 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 112 test
+npm test             # chạy test logic (node --test), hiện 114 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
@@ -47,7 +47,7 @@ v2-src/
     App.jsx                khung app: header, menu, nạp tab theo tên
     changelog.js           ghi chú cập nhật cho pop-up "Bản cập nhật mới"
     data/
-      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRootParts (tải bản gốc từng nhánh) / write
+      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRootParts (tải bản gốc từng nhánh, bỏ backups/hist) / write
       cloudBackup.js       sao lưu lên backups/* trước thao tác lớn (định dạng bản cũ)
       codec.js             định dạng lưu {_json: "..."} giống bản cũ
       collections.js       danh sách mục dữ liệu + cách chuẩn hóa; đọc/ghi file Backup JSON

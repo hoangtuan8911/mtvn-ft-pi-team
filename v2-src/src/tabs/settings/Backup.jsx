@@ -15,7 +15,8 @@ import { useAuth } from '../../lib/AuthContext.jsx'
 import { backupWorth, backupSummary, backupFileName, restorePlan } from '../../lib/settings.js'
 import { FileButton } from './TeamSkills.jsx'
 import { readRootParts } from '../../data/firebase.js'
-import { rawJsonParts } from '../../lib/rawJson.js'
+import { rawJsonParts, histStats } from '../../lib/rawJson.js'
+import { fmtDateTime } from '../../data/ids.js'
 
 const readJson = async (file) => JSON.parse(await file.text())
 
@@ -35,6 +36,23 @@ function CloudStatus() {
         <div className={writeEnabled ? 'text-emerald-700' : 'text-amber-700'}>
           {writeEnabled ? t('Ghi cloud: đang bật — thay đổi được lưu lên cloud.') : t('Ghi cloud: đang tắt — thay đổi chỉ nằm trong trình duyệt, mất khi tải lại trang.')}
         </div>
+      </div>
+    </div>
+  )
+}
+
+// Thanh tiến trình: % theo số phần đã đọc.
+function ProgressBar({ done, total, mb }) {
+  const t = useT()
+  const pct = Math.round((done / total) * 100)
+  return (
+    <div className="w-full max-w-xs">
+      <div className="flex justify-between text-xs text-slate-500 mb-1">
+        <span>{t('Đã đọc {done}/{total} phần', { done, total })} · {mb} MB</span>
+        <span className="font-semibold text-brand-700">{pct}%</span>
+      </div>
+      <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+        <div className="h-full rounded-full bg-linear-to-r from-brand-400 to-brand-600 transition-all duration-300" style={{ width: pct + '%' }} />
       </div>
     </div>
   )
@@ -71,18 +89,18 @@ export default function Backup() {
   // Bản gốc nguyên vẹn của cả database (mỗi mục còn {_json}), kể cả backups/*. Dùng để giữ một bản an toàn trên máy.
   // Hai bước: đọc cloud trước, rồi bấm "Lưu file" để tải. iPhone (Safari) chỉ cho tải file khi lệnh tải nằm ngay
   // trong cú bấm, nên không tải ngay sau khi chờ đọc cloud được.
-  const [raw, setRaw] = useState({ state: 'idle' }) // idle | loading {done,total,bytes} | ready {name, parts, n, mb} | error {msg}
+  const [raw, setRaw] = useState({ state: 'idle' }) // idle | loading {done,total,bytes} | ready {name, parts, n, mb, hist} | error {msg}
   const mbOf = (bytes) => (bytes / 1048576).toFixed(1)
   const readRaw = async () => {
     setRaw({ state: 'loading', done: 0, total: 0, bytes: 0 })
     try {
-      // Đọc từng nhánh (backups/hist/* từng bản) để không bị treo khi database lớn — xem readRootParts.
-      const leaves = await readRootParts((p) => setRaw({ state: 'loading', ...p }))
+      // Đọc từng nhánh, bỏ qua lịch sử sao lưu backups/hist (rất nặng) — xem readRootParts.
+      const { leaves, histKeys } = await readRootParts((p) => setRaw({ state: 'loading', ...p }))
       const parts = rawJsonParts(leaves)
       const bytes = parts.reduce((s, x) => s + x.length, 0)
       if (bytes <= 2) return setRaw({ state: 'error', msg: t('Cloud chưa có dữ liệu') })
       const at = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
-      setRaw({ state: 'ready', name: `mtvn-ft-pi-cloud-raw-${at}.json`, parts, n: leaves.length, mb: mbOf(bytes) })
+      setRaw({ state: 'ready', name: `mtvn-ft-pi-cloud-raw-${at}.json`, parts, n: leaves.length, mb: mbOf(bytes), hist: histStats(histKeys) })
     } catch (e) {
       setRaw({ state: 'error', msg: t('Không đọc được cloud') + ': ' + (e.message || e) })
     }
@@ -149,26 +167,32 @@ export default function Backup() {
               {t('Tải file')}
             </Button>
           </Action>
-          <Action icon={Cloud} title={t('Tải toàn bộ dữ liệu cloud (bản gốc)')} desc={t('Tải nguyên vẹn cả database Firebase, đúng định dạng đang lưu, kể cả các bản backups. Dùng làm bản an toàn. Bấm 1 lần để đọc, rồi bấm Lưu file.')}>
+          <Action icon={Cloud} title={t('Tải toàn bộ dữ liệu cloud (bản gốc)')} desc={t('Tải nguyên vẹn database Firebase, đúng định dạng đang lưu. Không kèm lịch sử sao lưu tự động của bản cũ (rất nặng). Bấm 1 lần để đọc, rồi bấm Lưu file.')}>
             {source === 'demo' ? (
               <p className="text-xs text-slate-400">{t('Không dùng được với dữ liệu mẫu.')}</p>
             ) : raw.state === 'ready' ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <Button variant="primary" onClick={saveRaw} icon={Download}>
-                  {t('Lưu file')} ({raw.mb} MB)
-                </Button>
-                <span className="text-xs text-emerald-700">{t('Đã đọc {n} phần từ cloud', { n: raw.n })}</span>
+              <div className="flex flex-col items-start gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="primary" onClick={saveRaw} icon={Download}>
+                    {t('Lưu file')} ({raw.mb} MB)
+                  </Button>
+                  <span className="text-xs text-emerald-700">{t('Đã đọc {n} phần từ cloud', { n: raw.n })}</span>
+                </div>
+                {raw.hist.count > 0 && (
+                  <span className="text-xs text-amber-700">
+                    {t('Lịch sử sao lưu trên cloud (không tải kèm): {n} bản', { n: raw.hist.count.toLocaleString('vi-VN') })}
+                    {raw.hist.first && ` · ${fmtDateTime(raw.hist.first)} → ${fmtDateTime(raw.hist.last)}`}
+                    {' · '}
+                    {t('24 giờ qua: {n} bản', { n: raw.hist.recent })}
+                  </span>
+                )}
               </div>
             ) : (
-              <div className="flex flex-col items-start gap-1.5">
+              <div className="flex flex-col items-start gap-1.5 w-full">
                 <Button onClick={readRaw} icon={Cloud} disabled={raw.state === 'loading'}>
                   {raw.state === 'loading' ? t('Đang đọc cloud…') : t('Tải bản gốc')}
                 </Button>
-                {raw.state === 'loading' && raw.total > 0 && (
-                  <span className="text-xs text-slate-500">
-                    {t('Đã đọc {done}/{total} phần', { done: raw.done, total: raw.total })} · {mbOf(raw.bytes)} MB
-                  </span>
-                )}
+                {raw.state === 'loading' && raw.total > 0 && <ProgressBar done={raw.done} total={raw.total} mb={mbOf(raw.bytes)} />}
                 {raw.state === 'error' && <span className="text-xs text-red-600">{raw.msg}</span>}
               </div>
             )}

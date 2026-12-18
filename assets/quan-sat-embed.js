@@ -208,6 +208,7 @@ function qsCss() {
   return `.qs-root{--brand:#1a44e6;--bg:#eef2fb;--card:#fff;--text:#1e293b;--muted:#64748b;--line:#dbe2f0;--red:#dc2626;--orange:#ea580c;--yellow:#eab308;--green:#16a34a;--blue:#2563eb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);font-size:15px}
 .qs-root *{box-sizing:border-box}
 .qs-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.qs-head img.qs-logo{width:40px;height:40px;border-radius:10px;background:#fff;object-fit:contain;flex-shrink:0}
 .qs-head h2{margin:0;font-size:16px;color:var(--brand);flex:1}
 .qs-head button{background:#fff;color:var(--brand);border:1px solid #bfdbfe;border-radius:16px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer}
 .qs-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
@@ -289,7 +290,7 @@ function mount(container, opts) {
   }
   container.classList.add('qs-root');
   container.innerHTML = `
-    <div class="qs-head"><h2>Ghi quan sát Team</h2><button type="button" data-act="help">Hướng dẫn</button></div>
+    <div class="qs-head"><img class="qs-logo" src="./assets/takkebong-logo.png" alt="TaKebong" width="40" height="40"><h2>Ghi quan sát Team</h2><button type="button" data-act="help">Hướng dẫn</button></div>
     <div class="ro-banner" style="display:none">Chế độ xem — cần quyền Assess để ghi/sửa.</div>
     <div class="qs-tabs">
       <button type="button" data-tab="ghi" class="on">✎ Ghi</button>

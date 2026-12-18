@@ -38,7 +38,7 @@ const readSheets = async (file) => {
 
 export default function TeamSkills() {
   const t = useT()
-  const { data, save } = useData()
+  const { data, save, backupFirst } = useData()
   const { cfg } = data
   const [name, setName] = useState('')
   const [msg, flash] = useFlash(8000)
@@ -55,6 +55,7 @@ export default function TeamSkills() {
       const r = importSkillStructure(await readSheets(file))
       if (r.error) return flash(t(r.error))
       if (!confirmDo(t('Thay toàn bộ cây kỹ năng bằng cấu trúc trong file?') + '\n' + r.message)) return
+      if (!(await backupFirst('skill-structure-import')).ok) return flash(t('Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.'))
       await save('cfg', { ...cfg, skills: r.skills, skillCat2: r.skillCat2, members: r.members.length ? r.members : cfg.members })
       flash(r.message)
     } catch (e) {

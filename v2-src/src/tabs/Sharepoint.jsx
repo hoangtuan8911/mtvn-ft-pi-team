@@ -22,7 +22,7 @@ const StatusBadge = ({ s }) => (s === 'Completed' ? <Badge color="#047857">Compl
 
 export default function Sharepoint() {
   const t = useT()
-  const { data, save } = useData()
+  const { data, save, backupFirst } = useData()
   const { can, isAdmin, who } = useAuth()
   const { notify } = useNotify()
   const canEdit = can('sharepoint') || can('pending')
@@ -107,6 +107,7 @@ export default function Sharepoint() {
       const res = rowsToJobs(rows, members)
       if (res.error === 'empty') return flash({ ok: false, text: t('File trống') })
       if (res.error) return flash({ ok: false, text: t('Không thấy cột SO Number / Job Description. Tiêu đề:') + ' ' + res.header })
+      if (!(await backupFirst('sharepoint-import')).ok) return flash({ ok: false, text: t('Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.') })
       const m = mergeSharepoint(sp, { jobs: res.jobs, iqyUrl: sp.iqyUrl })
       commit({ jobs: m.jobs, iqyUrl: m.iqyUrl })
       const st = m.stats
@@ -120,9 +121,10 @@ export default function Sharepoint() {
       flash({ ok: false, text: t('Lỗi file') + ': ' + (err.message || err) })
     }
   }
-  function clearData() {
+  async function clearData() {
     if (!sp.jobs.length) return flash({ ok: false, text: t('Không có data để xóa') })
     if (!window.confirm(t('Xóa toàn bộ Sharepoint Job?'))) return
+    if (!(await backupFirst('sharepoint-clear')).ok) return flash({ ok: false, text: t('Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.') })
     commit({ jobs: [], iqyUrl: sp.iqyUrl })
     setSel('')
     flash({ ok: true, text: t('Đã xóa toàn bộ Sharepoint Job data') })

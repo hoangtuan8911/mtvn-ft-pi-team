@@ -3386,5 +3386,12 @@
  "đã kết nối": {
   "vi": "đã kết nối",
   "en": "connected"
- }
+ },
+ "Cloud chưa có dữ liệu": "Cloud has no data yet",
+ "Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.": "Could not back up to the cloud, so the action was stopped for safety. Check the connection and try again.",
+ "Không đọc được cloud": "Could not read the cloud",
+ "Tải bản gốc": "Download raw copy",
+ "Tải nguyên vẹn cả database Firebase, đúng định dạng đang lưu, kể cả các bản backups. Dùng làm bản an toàn.": "Download the whole Firebase database exactly as stored, including backups. Keep it as a safety copy.",
+ "Tải toàn bộ dữ liệu cloud (bản gốc)": "Download all cloud data (raw)",
+ "Đã tải toàn bộ dữ liệu cloud": "Downloaded all cloud data"
 }

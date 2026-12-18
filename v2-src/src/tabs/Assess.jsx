@@ -69,7 +69,7 @@ function Legend({ items }) {
 
 function SessionScoring({ team, canEdit }) {
   const t = useT()
-  const { data, save } = useData()
+  const { data, save, backupFirst } = useData()
   const { isAdmin, who } = useAuth()
   const { notify } = useNotify()
   const [msg, flash] = useFlash()
@@ -162,6 +162,7 @@ function SessionScoring({ team, canEdit }) {
 
   const onImportAll = async (sheets) => {
     if (!window.confirm(t('Nhập điểm từ file? Cấu trúc kỹ năng sẽ được thay bằng cấu trúc trong file.'))) return
+    if (!(await backupFirst('assess-import')).ok) return flash(t('Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.'))
     const res = importAll({ sheets, sessions: data.sessions, scores: data.scores, attItems: team.attItems })
     if (!res.count) return flash(t('Không có sheet điểm nào trong file.'))
     await persist(res)

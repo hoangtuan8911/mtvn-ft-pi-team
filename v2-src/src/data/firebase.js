@@ -38,6 +38,12 @@ export async function readOnce(path) {
   return snap.exists() ? fromFb(snap.val()) : null
 }
 
+/** Đọc toàn bộ database ở dạng gốc (mỗi mục còn {_json}) — dùng cho nút "Tải toàn bộ dữ liệu cloud". */
+export async function readRoot() {
+  const snap = await get(ref(database()))
+  return snap.exists() ? snap.val() : null
+}
+
 /** Ghi một mục theo đúng định dạng cũ {_json}. Bị chặn khi WRITE_ENABLED = false. */
 export async function write(path, value) {
   if (!WRITE_ENABLED) return { ok: false, blocked: true }

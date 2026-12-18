@@ -63,6 +63,7 @@ export function normUsers(raw) {
   return {
     list: userList(raw)
       .map((u) => ({
+        ...u, // giữ các trường khác của bản cũ
         id: u.id || newId('u'),
         login: String(u.login || '').trim().toLowerCase(),
         name: String(u.name || u.login || '').trim(),
@@ -173,6 +174,7 @@ export function normConversations(raw) {
         if (seen[id]) return null
         seen[id] = 1
         return {
+          ...m,
           id,
           by: m.by || '',
           byLogin: m.byLogin ? String(m.byLogin).toLowerCase() : '',
@@ -189,6 +191,7 @@ export function normConversations(raw) {
       if (t.deleteVotes && typeof t.deleteVotes === 'object')
         Object.keys(t.deleteVotes).forEach((k) => t.deleteVotes[k] && (votes[String(k).toLowerCase()] = true))
       return {
+        ...t,
         id: t.id || newId('cv'),
         type: t.type === 'dm' ? 'dm' : 'group',
         title: t.title || 'Chat',
@@ -208,6 +211,7 @@ export function normNotifications(raw) {
   const items = Array.isArray(d.items) ? d.items : Array.isArray(d) ? d : []
   return {
     items: items.map((n) => ({
+      ...n,
       id: n.id || newId('cv'),
       to: String(n.to || ''),
       from: String(n.from || ''),

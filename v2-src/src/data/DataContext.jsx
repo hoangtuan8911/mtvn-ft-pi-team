@@ -2,7 +2,8 @@
 // Khi WRITE_ENABLED = false: mọi thay đổi chỉ nằm trong bộ nhớ trang, tải lại trang là mất.
 import { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react'
 import { listen, write, WRITE_ENABLED } from './firebase.js'
-import { COLLECTIONS, emptyData, dataFromBackup } from './collections.js'
+import { COLLECTIONS, emptyData, dataFromBackup, backupFromData } from './collections.js'
+import { pushCloudBackup } from './cloudBackup.js'
 
 const DataCtx = createContext(null)
 
@@ -15,6 +16,10 @@ export function DataProvider({ children, demo }) {
   const [localEdits, setLocalEdits] = useState({}) // path → số lần sửa chưa lưu cloud
   const editedRef = useRef({})
   const dataRef = useRef(data) // bản mới nhất, để save(path, fn) gọi liên tiếp không đè nhau
+  const sourceRef = useRef(source)
+  sourceRef.current = source
+  const loadedRef = useRef(loaded)
+  loadedRef.current = loaded
   const setPath = useCallback((path, value) => {
     dataRef.current = { ...dataRef.current, [path]: value }
     setData((d) => ({ ...d, [path]: value }))
@@ -46,17 +51,26 @@ export function DataProvider({ children, demo }) {
     }
   }, [source, setPath])
 
-  /** Lưu một mục. value có thể là hàm (giá trị cũ → giá trị mới). Cập nhật giao diện ngay; lên cloud chỉ khi được bật ghi. */
+  /** Lưu một mục. value có thể là hàm (giá trị cũ → giá trị mới). Cập nhật giao diện ngay; lên cloud chỉ khi được bật ghi.
+   *  An toàn: chỉ ghi khi đang dùng dữ liệu cloud (không phải file / mẫu) và mục đó đã tải xong từ cloud,
+   *  để không bao giờ đè dữ liệu thật bằng dữ liệu rỗng hoặc dữ liệu mẫu. */
   const save = useCallback(async (path, valueOrFn) => {
     const value = typeof valueOrFn === 'function' ? valueOrFn(dataRef.current[path]) : valueOrFn
     setPath(path, value)
-    const res = await write(path, value)
+    const canWrite = sourceRef.current === 'cloud' && loadedRef.current.includes(path)
+    const res = canWrite ? await write(path, value) : { ok: false, blocked: true }
     if (!res.ok) {
       editedRef.current[path] = true
       setLocalEdits((e) => ({ ...e, [path]: (e[path] || 0) + 1 }))
     }
     return res
   }, [setPath])
+
+  /** Gọi trước thao tác lớn. Ghi cloud đang bật → sao lưu lên backups/* trước; lỗi thì trả ok:false để dừng thao tác. */
+  const backupFirst = useCallback(async (reason) => {
+    if (!WRITE_ENABLED || sourceRef.current !== 'cloud') return { ok: true, skipped: true }
+    return pushCloudBackup(backupFromData(dataRef.current, reason))
+  }, [])
 
   const loadBackup = useCallback((payload) => {
     const d = dataFromBackup(payload)
@@ -79,6 +93,7 @@ export function DataProvider({ children, demo }) {
     editCount: Object.values(localEdits).reduce((s, n) => s + n, 0),
     writeEnabled: WRITE_ENABLED,
     loadBackup,
+    backupFirst,
   }
   return <DataCtx.Provider value={value}>{children}</DataCtx.Provider>
 }

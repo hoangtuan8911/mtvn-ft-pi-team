@@ -5,6 +5,9 @@ Mã nguồn viết lại của app Field Tech PI Dashboard v2. Bản build nằm
 
 > **Đang ở chế độ CHỈ ĐỌC.** App đọc cùng database Firebase với bản cũ nhưng không ghi gì lên cloud.
 > Mọi chỉnh sửa trên trang chỉ nằm trong bộ nhớ trình duyệt và mất khi tải lại.
+> An toàn khi ghi: `save()` chỉ ghi khi nguồn là cloud (không phải file / dữ liệu mẫu) và mục đó đã tải xong từ cloud.
+> Thao tác lớn (nhập Excel, xóa toàn bộ, khôi phục, nhập cấu trúc kỹ năng) gọi `backupFirst(lý do)` trước; sao lưu lỗi thì dừng.
+> Cài đặt → Sao lưu có nút "Tải toàn bộ dữ liệu cloud (bản gốc)" để giữ bản an toàn trên máy.
 > Muốn bật ghi: đổi `WRITE_ENABLED = true` trong `src/data/firebase.js` (chỉ làm khi anh Nick duyệt).
 
 ## Chạy thử trên máy
@@ -32,7 +35,8 @@ v2-src/
     main.jsx               khởi động; ?demo=1 thì nạp dữ liệu mẫu
     App.jsx                khung app: header, menu, nạp tab theo tên
     data/
-      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / write
+      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRoot / write
+      cloudBackup.js       sao lưu lên backups/* trước thao tác lớn (định dạng bản cũ)
       codec.js             định dạng lưu {_json: "..."} giống bản cũ
       collections.js       danh sách mục dữ liệu + cách chuẩn hóa; đọc/ghi file Backup JSON
       DataContext.jsx      useData(): { data, save(path, value), source, status, ... }
@@ -109,7 +113,7 @@ Database: `teamperformance-a5879` (Realtime Database, asia-southeast1). Mỗi m�
 | `app_users` | `{ list: [{ id, login, name, pw, role, perms: { tab: { show, edit } } }], rev }` |
 | `quan_sat` | `{ obs: [...] }` — dữ liệu app Ghi quan sát nhúng trong tab Chấm điểm |
 | `admin_pin` | PIN admin (chuỗi) — bản cũ chỉ lưu, không dùng để đăng nhập |
-| `backups/*` | bản sao lưu tự động của bản cũ (v2 không dùng) |
+| `backups/*` | bản sao lưu: latest, prev, meta, hist/<thời điểm>. v2 ghi vào đây trước thao tác lớn (khi ghi cloud bật), cùng định dạng bản cũ |
 
 Mật khẩu lưu dạng băm FNV-1a của `login#matkhau` (xem `lib/auth.js`).
 
@@ -126,4 +130,4 @@ database đều đọc/ghi được. Muốn khóa cần thêm Firebase Auth rồ
 - Xuất Excel điểm: ô chưa chấm để trống (bản cũ ghi 0, nhập lại thành điểm 0). Xuất / nhập Excel điểm ở tab Chấm điểm.
 - Lưu `cfg` luôn giữ `attItems` (bản cũ làm mất phần này khi lưu thành viên / skill).
 - Thông báo gửi cho nhiều người được ghi một lần (bản cũ ghi trong vòng lặp nên chỉ người cuối nhận được).
-- Chưa làm: sao lưu tự động lên `backups/*` và khôi phục từ `backups/*`; chặn thao tác lớn khi chưa sao lưu cloud.
+- Chưa làm: khôi phục từ `backups/*` ngay trong v2 (bản cũ có nút Restore Cloud). Hiện khôi phục bằng file JSON.

@@ -9,6 +9,7 @@ const arr = (v) => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.v
 function normCfg(v) {
   const c = v && typeof v === 'object' ? v : {}
   return {
+    ...c, // giữ các trường khác của bản cũ
     members: arr(c.members).length ? arr(c.members).filter((m) => !sessLooksJob({ members: [m] })) : DEFAULT_MEMBERS,
     skills: c.skills && Object.keys(c.skills).length ? c.skills : DEFAULT_SKILLS,
     skillCat2: c.skillCat2 && typeof c.skillCat2 === 'object' ? c.skillCat2 : {},

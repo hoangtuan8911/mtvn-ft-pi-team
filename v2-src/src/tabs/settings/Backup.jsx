@@ -13,6 +13,7 @@ import { downloadText } from '../../lib/excel.js'
 import { useAuth } from '../../lib/AuthContext.jsx'
 import { backupWorth, backupSummary, backupFileName, restorePlan } from '../../lib/settings.js'
 import { FileButton } from './TeamSkills.jsx'
+import { readRoot } from '../../data/firebase.js'
 
 const readJson = async (file) => JSON.parse(await file.text())
 
@@ -53,7 +54,7 @@ function Action({ icon: Icon, title, desc, children, tone = 'slate' }) {
 
 export default function Backup() {
   const t = useT()
-  const { data, save, loadBackup, writeEnabled } = useData()
+  const { data, save, loadBackup, writeEnabled, backupFirst, source } = useData()
   const { users } = useAuth()
   const [msg, flash] = useFlash(8000)
   const sumText = (s) => `${s.at} · ${s.reason}\n${s.scores} ${t('điểm')} · ${s.wo} WO · ${s.users} user`
@@ -63,6 +64,19 @@ export default function Backup() {
     if (!backupWorth(p)) return flash(t('Chưa có dữ liệu để sao lưu'))
     downloadText(backupFileName(p), JSON.stringify(p, null, 2))
     flash(t('Đã tải file sao lưu') + ' · ' + sumText(backupSummary(p)).replace('\n', ' · '))
+  }
+
+  // Bản gốc nguyên vẹn của cả database (mỗi mục còn {_json}), kể cả backups/*. Dùng để giữ một bản an toàn trên máy.
+  const downloadRaw = async () => {
+    try {
+      const raw = await readRoot()
+      if (!raw) return flash(t('Cloud chưa có dữ liệu'))
+      const at = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
+      downloadText(`mtvn-ft-pi-cloud-raw-${at}.json`, JSON.stringify(raw))
+      flash(t('Đã tải toàn bộ dữ liệu cloud') + ` (${Object.keys(raw).length} ${t('mục')})`)
+    } catch (e) {
+      flash(t('Không đọc được cloud') + ': ' + (e.message || e))
+    }
   }
 
   const view = async (file) => {
@@ -97,6 +111,7 @@ export default function Backup() {
         (writeEnabled ? t('Ghi cloud đang BẬT: dữ liệu trên cloud sẽ bị thay.') : t('Ghi cloud đang tắt: chỉ đổi dữ liệu trong trình duyệt.')),
     )
     if (!ok) return
+    if (!(await backupFirst('before-restore')).ok) return flash(t('Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.'))
     let failed = 0
     for (const [k, v] of entries) {
       const res = await save(k, v)
@@ -115,10 +130,15 @@ export default function Backup() {
     <>
       <CloudStatus />
       <Card title={t('Sao lưu / Khôi phục')} icon={FileJson}>
-        <div className="grid sm:grid-cols-3 gap-3">
+        <div className="grid sm:grid-cols-2 gap-3">
           <Action icon={Download} title={t('Tải file sao lưu JSON')} desc={t('Gom toàn bộ dữ liệu đang hiển thị (điểm, job, KPI, tài khoản…) vào một file JSON trên máy.')}>
             <Button onClick={download} icon={Download}>
               {t('Tải file')}
+            </Button>
+          </Action>
+          <Action icon={Cloud} title={t('Tải toàn bộ dữ liệu cloud (bản gốc)')} desc={t('Tải nguyên vẹn cả database Firebase, đúng định dạng đang lưu, kể cả các bản backups. Dùng làm bản an toàn.')}>
+            <Button onClick={downloadRaw} icon={Cloud} disabled={source !== 'cloud'}>
+              {t('Tải bản gốc')}
             </Button>
           </Action>
           <Action icon={Eye} title={t('Mở file sao lưu để xem')} desc={t('Xem dữ liệu trong file ngay trên trang. Chỉ xem trong trình duyệt, không ghi lên cloud.')}>

@@ -51,7 +51,7 @@ const jobLabel = (j) => {
 
 export default function PendingJobs() {
   const t = useT()
-  const { data, save, loaded } = useData()
+  const { data, save, loaded, backupFirst } = useData()
   const { isAdmin, users, can, who } = useAuth()
   const { notify } = useNotify()
   const { focus } = useNav()
@@ -181,6 +181,7 @@ export default function PendingJobs() {
           '\nImport luôn GỘP/CẬP NHẬT — không xóa WO trên web.\nOK = tiếp tục'
         : `Import ${res.jobs.length} WO.\nLuôn GỘP/CẬP NHẬT — không xóa data trên web.\nOK = tiếp tục`
       if (!window.confirm(ask)) return flash(t('Đã hủy import'))
+      if (!(await backupFirst('pending-import')).ok) return flash(t('Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.'))
       const { jobs, stats } = mergeImport(pj, res.jobs)
       const lastImport = {
         at: new Date().toISOString(), file: file.name || '', by: who, wo: res.jobs.length,
@@ -196,9 +197,10 @@ export default function PendingJobs() {
 
   // ---------- Xóa toàn bộ / khôi phục ----------
 
-  function clearAll() {
+  async function clearAll() {
     if (!pj.jobs.length) return flash(t('Không có data để xóa'))
     if (!window.confirm(t('Xóa toàn bộ Pending Job?\nApp sẽ lưu điểm khôi phục trước khi xóa.'))) return
+    if (!(await backupFirst('pending-clear')).ok) return flash(t('Không sao lưu được lên cloud nên đã dừng để an toàn. Kiểm tra mạng rồi thử lại.'))
     commit({ jobs: [] }, { reason: 'before-clear', force: true })
     setSel('')
     notifyJob(null, 'Pending Job · Xóa data', `${who} đã xóa toàn bộ Pending Job`)

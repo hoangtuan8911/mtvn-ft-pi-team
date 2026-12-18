@@ -25,9 +25,10 @@ export function downloadWorkbook(filename, sheets) {
 }
 
 /** Tải xuống một file văn bản / JSON */
+// text: một chuỗi, hoặc mảng các mảnh chuỗi (file lớn, tránh nối thành một chuỗi khổng lồ).
 export function downloadText(filename, text, type = 'application/json') {
   const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([text], { type }))
+  a.href = URL.createObjectURL(new Blob(Array.isArray(text) ? text : [text], { type }))
   a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 2000)

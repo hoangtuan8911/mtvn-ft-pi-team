@@ -5,8 +5,13 @@
 // - id = ngày giờ dạng 'YYYY-MM-DD-HHmm' (vd '2026-12-19-0930'), luôn lớn hơn id cũ (so sánh theo chữ).
 // - KHÔNG sửa, gộp hay đổi id mục đã deploy: máy đã xem sẽ bị hiện lại hoặc bỏ sót.
 // - Viết ngắn, tiếng Việt, theo cách người dùng thấy. Không có mục mới thì pop-up không hiện.
-// (3 mục đầu dùng id '2026-12-18a/b/d' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
+// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
+  {
+    id: '2026-12-18e',
+    date: '18/12/2026',
+    items: ['Cài đặt → Sao lưu → "Tải bản gốc": đọc cloud từng phần và hiện tiến trình, không còn báo lỗi quá 60 giây.'],
+  },
   {
     id: '2026-12-18d',
     date: '18/12/2026',

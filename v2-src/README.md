@@ -18,7 +18,7 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  gary / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 108 test
+npm test             # chạy test logic (node --test), hiện 112 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / gary
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
@@ -47,7 +47,7 @@ v2-src/
     App.jsx                khung app: header, menu, nạp tab theo tên
     changelog.js           ghi chú cập nhật cho pop-up "Bản cập nhật mới"
     data/
-      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRoot / write
+      firebase.js          kết nối Firebase, WRITE_ENABLED, listen / readOnce / readRootParts (tải bản gốc từng nhánh) / write
       cloudBackup.js       sao lưu lên backups/* trước thao tác lớn (định dạng bản cũ)
       codec.js             định dạng lưu {_json: "..."} giống bản cũ
       collections.js       danh sách mục dữ liệu + cách chuẩn hóa; đọc/ghi file Backup JSON
@@ -63,6 +63,7 @@ v2-src/
       team.js              useTeam(): members, skills, flat skill list, sessions, scores, latest
       scores.js            thang màu điểm chung, nhãn điểm
       excel.js             đọc / ghi file Excel (thư viện xlsx)
+      rawJson.js           ghép các nhánh database đọc riêng thành một file JSON (nút "Tải bản gốc")
       <tab>.js             logic thuần của từng tab (không JSX, có test): assess, pendingJobs, issues,
                            sharepoint, conversation, kpi, jobNote, pdca, suggest, progress, settings
     i18n/                  t('chuỗi tiếng Việt') → tiếng Anh khi bấm EN (dict.json)

@@ -37,10 +37,51 @@ export async function readOnce(path) {
   return snap.exists() ? fromFb(snap.val()) : null
 }
 
-/** Đọc toàn bộ database ở dạng gốc (mỗi mục còn {_json}) — dùng cho nút "Tải toàn bộ dữ liệu cloud". */
-export async function readRoot() {
-  const snap = await get(ref(database()))
-  return snap.exists() ? snap.val() : null
+// ---- Tải toàn bộ database ở dạng gốc (nút "Tải bản gốc") ----
+// Không đọc cả gốc một lần: database có backups/hist/* (mỗi bản sao lưu cũ là một bản đầy đủ, vài MB, bản cũ
+// không bao giờ xóa) nên đọc một lần rất nặng và bị treo trên điện thoại. Ở đây đọc qua REST từng nhánh:
+// liệt kê khóa bằng ?shallow=true, nhánh backups và backups/hist thì đọc từng bản con.
+const SPLIT = ['backups', 'backups/hist'] // các nhánh được tách nhỏ để đọc từng phần
+const urlOf = (path, q = '') =>
+  FB_CONFIG.databaseURL + '/' + path.split('/').filter(Boolean).map(encodeURIComponent).join('/') + '.json' + q
+
+async function restText(path, q) {
+  const ctl = new AbortController()
+  const timer = setTimeout(() => ctl.abort(), 90000)
+  try {
+    const res = await fetch(urlOf(path, q), { signal: ctl.signal, cache: 'no-store' })
+    if (!res.ok) throw new Error(`${path || '/'}: HTTP ${res.status}`)
+    return await res.text()
+  } catch (e) {
+    throw ctl.signal.aborted ? new Error(`${path || '/'}: quá 90 giây`) : e
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** Đọc toàn bộ database theo từng nhánh. onProgress({ done, total, bytes }). Trả về [[path, text]]. */
+export async function readRootParts(onProgress = () => {}) {
+  const leaves = []
+  const collect = async (path) => {
+    const v = JSON.parse(await restText(path, '?shallow=true'))
+    if (!v || typeof v !== 'object') return path && leaves.push(path) // giá trị đơn giản: đọc nguyên
+    for (const k of Object.keys(v)) {
+      const p = path ? path + '/' + k : k
+      if (SPLIT.includes(p)) await collect(p)
+      else leaves.push(p)
+    }
+  }
+  await collect('')
+  const out = []
+  let bytes = 0
+  onProgress({ done: 0, total: leaves.length, bytes })
+  for (const p of leaves) {
+    const text = await restText(p)
+    bytes += text.length
+    out.push([p, text])
+    onProgress({ done: out.length, total: leaves.length, bytes })
+  }
+  return out
 }
 
 /** Ghi một mục theo đúng định dạng cũ {_json}. Bị chặn khi WRITE_ENABLED = false. */

@@ -14,7 +14,8 @@ import { downloadText } from '../../lib/excel.js'
 import { useAuth } from '../../lib/AuthContext.jsx'
 import { backupWorth, backupSummary, backupFileName, restorePlan } from '../../lib/settings.js'
 import { FileButton } from './TeamSkills.jsx'
-import { readRoot } from '../../data/firebase.js'
+import { readRootParts } from '../../data/firebase.js'
+import { rawJsonParts } from '../../lib/rawJson.js'
 
 const readJson = async (file) => JSON.parse(await file.text())
 
@@ -70,24 +71,24 @@ export default function Backup() {
   // Bản gốc nguyên vẹn của cả database (mỗi mục còn {_json}), kể cả backups/*. Dùng để giữ một bản an toàn trên máy.
   // Hai bước: đọc cloud trước, rồi bấm "Lưu file" để tải. iPhone (Safari) chỉ cho tải file khi lệnh tải nằm ngay
   // trong cú bấm, nên không tải ngay sau khi chờ đọc cloud được.
-  const [raw, setRaw] = useState({ state: 'idle' }) // idle | loading | ready {name, text, n, kb} | error {msg}
+  const [raw, setRaw] = useState({ state: 'idle' }) // idle | loading {done,total,bytes} | ready {name, parts, n, mb} | error {msg}
+  const mbOf = (bytes) => (bytes / 1048576).toFixed(1)
   const readRaw = async () => {
-    setRaw({ state: 'loading' })
+    setRaw({ state: 'loading', done: 0, total: 0, bytes: 0 })
     try {
-      const data = await Promise.race([
-        readRoot(),
-        new Promise((_, rej) => setTimeout(() => rej(new Error(t('quá 60 giây, kiểm tra mạng'))), 60000)),
-      ])
-      if (!data) return setRaw({ state: 'error', msg: t('Cloud chưa có dữ liệu') })
+      // Đọc từng nhánh (backups/hist/* từng bản) để không bị treo khi database lớn — xem readRootParts.
+      const leaves = await readRootParts((p) => setRaw({ state: 'loading', ...p }))
+      const parts = rawJsonParts(leaves)
+      const bytes = parts.reduce((s, x) => s + x.length, 0)
+      if (bytes <= 2) return setRaw({ state: 'error', msg: t('Cloud chưa có dữ liệu') })
       const at = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
-      const text = JSON.stringify(data)
-      setRaw({ state: 'ready', name: `mtvn-ft-pi-cloud-raw-${at}.json`, text, n: Object.keys(data).length, kb: Math.round(text.length / 1024) })
+      setRaw({ state: 'ready', name: `mtvn-ft-pi-cloud-raw-${at}.json`, parts, n: leaves.length, mb: mbOf(bytes) })
     } catch (e) {
       setRaw({ state: 'error', msg: t('Không đọc được cloud') + ': ' + (e.message || e) })
     }
   }
   const saveRaw = () => {
-    downloadText(raw.name, raw.text)
+    downloadText(raw.name, raw.parts)
     flash(t('Đã tải toàn bộ dữ liệu cloud') + ` (${raw.n} ${t('mục')})`)
   }
 
@@ -154,15 +155,20 @@ export default function Backup() {
             ) : raw.state === 'ready' ? (
               <div className="flex flex-wrap items-center gap-2">
                 <Button variant="primary" onClick={saveRaw} icon={Download}>
-                  {t('Lưu file')} ({raw.kb} KB)
+                  {t('Lưu file')} ({raw.mb} MB)
                 </Button>
-                <span className="text-xs text-emerald-700">{t('Đã đọc {n} mục từ cloud', { n: raw.n })}</span>
+                <span className="text-xs text-emerald-700">{t('Đã đọc {n} phần từ cloud', { n: raw.n })}</span>
               </div>
             ) : (
               <div className="flex flex-col items-start gap-1.5">
                 <Button onClick={readRaw} icon={Cloud} disabled={raw.state === 'loading'}>
                   {raw.state === 'loading' ? t('Đang đọc cloud…') : t('Tải bản gốc')}
                 </Button>
+                {raw.state === 'loading' && raw.total > 0 && (
+                  <span className="text-xs text-slate-500">
+                    {t('Đã đọc {done}/{total} phần', { done: raw.done, total: raw.total })} · {mbOf(raw.bytes)} MB
+                  </span>
+                )}
                 {raw.state === 'error' && <span className="text-xs text-red-600">{raw.msg}</span>}
               </div>
             )}

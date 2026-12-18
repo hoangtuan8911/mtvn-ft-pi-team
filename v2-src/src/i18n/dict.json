@@ -3448,11 +3448,11 @@
   "en": "Add a skill from this level…"
  },
  "Tải nguyên vẹn cả database Firebase, đúng định dạng đang lưu, kể cả các bản backups. Dùng làm bản an toàn. Bấm 1 lần để đọc, rồi bấm Lưu file.": "Download the whole Firebase database exactly as stored, including backups. Keep it as a safety copy. Tap once to read, then tap Save file.",
- "quá 60 giây, kiểm tra mạng": "over 60 seconds, check the network",
  "Không dùng được với dữ liệu mẫu.": "Not available with sample data.",
  "Lưu file": "Save file",
- "Đã đọc {n} mục từ cloud": "Read {n} items from cloud",
  "Đang đọc cloud…": "Reading cloud…",
  "Có thay đổi chưa lưu lên cloud, tải lại sẽ mất. Vẫn tải lại?": "There are changes not saved to the cloud; reloading will lose them. Reload anyway?",
- "Tải lại trang (lấy bản mới nhất)": "Reload page (get the latest version)"
+ "Tải lại trang (lấy bản mới nhất)": "Reload page (get the latest version)",
+ "Đã đọc {n} phần từ cloud": "Read {n} parts from the cloud",
+ "Đã đọc {done}/{total} phần": "Read {done}/{total} parts"
 }

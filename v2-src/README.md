@@ -64,7 +64,7 @@ v2-src/
       <tab>.js             logic thuần của từng tab (không JSX, có test): assess, pendingJobs, issues,
                            sharepoint, conversation, kpi, jobNote, pdca, suggest, progress, settings
     i18n/                  t('chuỗi tiếng Việt') → tiếng Anh khi bấm EN (dict.json)
-    ui/ui.jsx              Card, Button, IconButton, Modal, Field, Input, TextArea, Select,
+    ui/ui.jsx              ChipRow, Card, Button, IconButton, Modal, Field, Input, TextArea, Select,
                            Badge, MultiFilter, Segmented, Empty, Stat, useFlash, EditHistory
     ui/RadarChart.jsx      biểu đồ radar SVG
     layout/                Header, Nav (menu 4 nhóm), NotifBell, Clock, LoginModal, HelpModal
@@ -85,6 +85,10 @@ v2-src/
 Thêm tab: tạo file trong `src/tabs/`, khai báo trong `tabs/registry.js` và `PANELS` của `App.jsx`.
 
 ## Quy ước khi sửa code
+
+- **Hàng nút / mục con** (menu tab con, mục Cài đặt, chọn người, lựa chọn dạng nút): dùng `<ChipRow>` trong `ui/ui.jsx`.
+  Hàng này luôn tự xuống dòng nên trên điện thoại thấy hết, không bắt vuốt ngang; nhóm nào thêm mục cũng tự gọn.
+  Không dùng `overflow-x-auto` cho hàng nút. (Bảng số liệu rộng thì vẫn được cuộn ngang.)
 
 - Đọc dữ liệu: `const { data, save } = useData()`. Ghi: `save('pending_jobs', next)` — luôn ghi **cả mục**
   (giống bản cũ). Khi giá trị mới phụ thuộc giá trị cũ và có thể bị gọi liên tiếp (vd thông báo), dùng dạng hàm:

@@ -61,6 +61,12 @@ export function IconButton({ icon: Icon, title, className, ...p }) {
   )
 }
 
+/** Hàng nút / mục con (menu tab con, mục Cài đặt, chọn người...): luôn tự xuống dòng, không bắt vuốt ngang trên điện thoại.
+ *  Dùng cho mọi hàng nút mới để nhóm nào thêm mục cũng tự gọn. */
+export function ChipRow({ as: Tag = 'div', className, children }) {
+  return <Tag className={cx('flex flex-wrap gap-1.5', className)}>{children}</Tag>
+}
+
 export function Modal({ open, onClose, title, children, footer, width = 'max-w-lg' }) {
   useEffect(() => {
     if (!open) return

@@ -1,7 +1,7 @@
 import { GROUPS, TABS, groupOf } from '../tabs/registry.js'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useT } from '../i18n/i18n.jsx'
-import { cx } from '../ui/ui.jsx'
+import { cx, ChipRow } from '../ui/ui.jsx'
 
 /** Menu 2 tầng: 4 nhóm ở trên, các tab của nhóm đang chọn ở dưới. */
 export default function Nav({ tab, go }) {
@@ -32,7 +32,7 @@ export default function Nav({ tab, go }) {
         })}
       </div>
       {curGroup && curGroup.tabs.length > 1 && (
-        <div className="flex flex-wrap gap-1 px-2 sm:px-4 py-1.5 bg-brand-50">
+        <ChipRow className="px-2 sm:px-4 py-1.5 bg-brand-50">
           {curGroup.tabs.map((id) => {
             const T = TABS[id]
             return (
@@ -50,7 +50,7 @@ export default function Nav({ tab, go }) {
               </button>
             )
           })}
-        </div>
+        </ChipRow>
       )}
     </nav>
   )

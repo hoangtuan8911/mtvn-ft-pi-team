@@ -5,7 +5,7 @@
 // Người / đợt đã khóa thì chỉ xem; đợt đã khóa không hiện ở đây (xem ở Tổng quan / Tiến độ).
 import { useState } from 'react'
 import { ClipboardCheck, Eye, Plus, Trash2, Save, Lock, HeartHandshake, CircleDot } from 'lucide-react'
-import { Card, Button, Segmented, Empty, Select, ViewOnlyNote, useFlash, FlashText, cx } from '../ui/ui.jsx'
+import { Card, Button, Segmented, Empty, Select, ViewOnlyNote, useFlash, FlashText, cx, ChipRow } from '../ui/ui.jsx'
 import { useData } from '../data/DataContext.jsx'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useNotify } from '../lib/notify.js'
@@ -239,8 +239,8 @@ function SessionScoring({ team, canEdit }) {
 
       {cur && (
         <>
-          {/* Chọn người: cuộn ngang trên điện thoại */}
-          <div className="flex gap-1.5 overflow-x-auto pb-1">
+          {/* Chọn người: tự xuống dòng */}
+          <ChipRow>
             {members.map((m) => (
               <button
                 key={m}
@@ -259,7 +259,7 @@ function SessionScoring({ team, canEdit }) {
                 </span>
               </button>
             ))}
-          </div>
+          </ChipRow>
 
           <div className="flex flex-wrap items-center gap-2 justify-between">
             <TeamFilters team={team} value={f} onChange={setF} show={['sbu', 'lvl', 'cat', 'cat2']} />

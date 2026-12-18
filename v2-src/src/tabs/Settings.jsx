@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { KeyRound, Users, HeartHandshake, ShieldCheck, Lock, DatabaseBackup } from 'lucide-react'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useT } from '../i18n/i18n.jsx'
-import { cx } from '../ui/ui.jsx'
+import { cx, ChipRow } from '../ui/ui.jsx'
 import MyAccount from './settings/MyAccount.jsx'
 import TeamSkills from './settings/TeamSkills.jsx'
 import AttItems from './settings/AttItems.jsx'
@@ -35,7 +35,7 @@ export default function Settings() {
   return (
     <div className="flex flex-col md:flex-row gap-3 md:gap-4">
       {/* Menu mục: cột trái trên máy tính, tự xuống dòng trên điện thoại (không phải vuốt ngang) */}
-      <nav className="md:w-56 shrink-0 flex flex-wrap md:flex-nowrap md:flex-col gap-1.5 md:gap-1">
+      <ChipRow as="nav" className="md:w-56 shrink-0 md:flex-nowrap md:flex-col md:gap-1">
         {list.map((s) => (
           <button
             key={s.id}
@@ -53,7 +53,7 @@ export default function Settings() {
           </button>
         ))}
         {!isAdmin && <p className="hidden md:block text-[11px] text-slate-400 px-3 pt-2">{t('Các mục cấu hình khác chỉ admin thấy.')}</p>}
-      </nav>
+      </ChipRow>
       <div className="flex-1 min-w-0 space-y-4">
         <Panel />
       </div>

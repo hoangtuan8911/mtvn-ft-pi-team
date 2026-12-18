@@ -2,7 +2,7 @@
 // thấy điểm hiện tại, chọn điểm mới, ghi chú ngắn (không bắt buộc). Lưu = một đợt chấm nhỏ đã khóa, giống điểm Check của PDCA:
 // chép điểm của đợt mới nhất cho cả đội, chỉ đổi skill đó của người đó → Tổng quan cập nhật ngay, Tiến độ giữ lịch sử.
 // Chỉ hiện cho người có quyền Sửa ở Chấm điểm (khóa `assess`) — kiểm tra ở chỗ mở.
-// Ô tìm: gõ từ khóa (bỏ hoa/thường, dấu) → lọc toàn bộ skill mọi SBU, mỗi dòng kèm SBU · Level · Category (searchSkills).
+// Ô tìm: gõ từ khóa (bỏ hoa/thường, dấu) → lọc skill (đã chọn SBU thì chỉ trong SBU đó), mỗi dòng kèm SBU · Level · Category (searchSkills).
 // Admin có thêm "+ Thêm skill mới" (trong Category đã chọn): gõ tên skill (hiện gợi ý skill có từ khóa giống),
 // không được trùng skill cùng SBU (findSameSkill), xác nhận rồi mới lưu vào cfg.skills (cây kỹ năng chung) và chấm luôn.
 // Người khác để trống.
@@ -64,10 +64,11 @@ export default function QuickScoreModal({ member, onClose }) {
   const levels = sbu ? Object.keys(team.skills[sbu] || {}) : []
   const cats = lvl ? Object.keys(team.skills[sbu]?.[lvl] || {}) : []
   const items = team.flat.filter((s) => s.sbu === sbu && s.lvl === lvl && s.cat === cat)
-  const found = searchSkills(team.flat, q, { sbu, lvl, cat }, 8)
+  const pool = sbu ? team.flat.filter((s) => s.sbu === sbu) : team.flat // đã chọn SBU thì chỉ gợi ý skill của SBU đó
+  const found = searchSkills(pool, q, { sbu, lvl, cat }, 8)
   const isNew = key === NEW
   const same = isNew ? findSameSkill(team.skills, sbu, newName) : null
-  const hints = isNew ? searchSkills(team.flat, newName, { sbu, lvl, cat }) : []
+  const hints = isNew ? searchSkills(pool, newName, { sbu, lvl, cat }) : []
   const canNew = isNew && !!newName.trim() && !same
   const skill = isNew ? (canNew && step === 'ok' ? { item: newName.trim(), cat } : null) : items.find((s) => s.key === key)
   const cur = skill && !isNew ? scoreOf(sc, member, key) : null

@@ -155,20 +155,23 @@ export function findSameSkill(skills, sbu, name) {
 /**
  * Gợi ý skill có từ khóa giống `q` (ô "Tên skill mới" của Chấm nhanh). flat: danh sách từ flattenSkills.
  * Điểm = số từ (≥ 2 ký tự, đã bỏ dấu) của q có trong tên skill; hòa thì từ đúng cả dấu trước ("băng" hơn "bằng"),
- * rồi cùng nhóm → cùng Level → cùng SBU.
+ * rồi cùng nhóm → cùng Level → cùng SBU. Có skill chứa đủ mọi từ thì chỉ hiện những skill đó
+ * (gõ "độ nhạy" không kéo theo các skill chỉ có "động").
  */
 export function searchSkills(flat, q, at = {}, limit = 6) {
   const raw = String(q || '').toLowerCase().split(/\s+/).filter((w) => w.length >= 2)
   const words = [...new Set(raw.map(normSkillName))]
   if (!words.length) return []
   const near = (s) => (s.sbu === at.sbu) + (s.sbu === at.sbu && s.lvl === at.lvl) + (s.sbu === at.sbu && s.lvl === at.lvl && s.cat === at.cat)
-  return flat
+  const hits = flat
     .map((s) => ({
       s,
       hit: words.filter((w) => normSkillName(s.item).includes(w)).length,
       exact: raw.filter((w) => s.item.toLowerCase().includes(w)).length,
     }))
     .filter((x) => x.hit > 0)
+  const all = hits.filter((x) => x.hit === words.length)
+  return (all.length ? all : hits)
     .sort((a, b) => b.hit - a.hit || b.exact - a.exact || near(b.s) - near(a.s))
     .slice(0, limit)
     .map((x) => x.s)

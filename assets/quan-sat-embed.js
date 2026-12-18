@@ -505,7 +505,7 @@ function mount(container, opts) {
       state.opts = Object.assign({}, state.opts, nextOpts || {});
       applyOptsData(); refreshAll();
     },
-    destroy() { state.destroyed = true; container.innerHTML = ''; }
+    destroy() { state.destroyed = true; try { container.innerHTML = ''; container.classList.remove('qs-root'); } catch (_) {} }
   };
 }
 

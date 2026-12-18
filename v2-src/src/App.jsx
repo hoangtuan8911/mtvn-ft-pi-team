@@ -73,7 +73,7 @@ function Shell() {
             </Suspense>
           )}
         </main>
-        <footer className="text-center text-[11px] text-slate-400 py-3">Copyright by Nick Lai (Lại Hoàng Tuấn)</footer>
+        <footer className="text-center text-[11px] text-slate-400 py-3">Copyright by Nick Lai (Lại Hoàng Tuấn) · Last update: {__BUILD_TIME__}</footer>
       </div>
       <HelpModal open={help} onClose={() => setHelp(false)} tab={tab} />
     </NavCtx.Provider>

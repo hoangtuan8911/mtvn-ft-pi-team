@@ -137,6 +137,48 @@ export function deleteSkill(skills, c2, sbu, lvl, cat, item) {
   delete o[skillKey(sbu, lvl, cat, item)]
   return { skills: s, skillCat2: o }
 }
+/** So tên skill: bỏ hoa/thường, dấu tiếng Việt, khoảng trắng thừa ("Đấu  điện" = "dau dien"). */
+export const normSkillName = (s) =>
+  String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase().replace(/\s+/g, ' ').trim()
+/**
+ * Skill đã có trong cùng SBU (mọi Level, mọi nhóm) trùng tên với `name` → { sbu, lvl, cat, item } hoặc null.
+ * Chỉ so trong một SBU vì dữ liệu thật có cùng tên skill ở nhiều SBU (vd "Đào tạo vận hành cho khách hàng").
+ */
+export function findSameSkill(skills, sbu, name) {
+  const n = normSkillName(name)
+  if (!n) return null
+  for (const [lvl, cats] of Object.entries(skills?.[sbu] || {}))
+    for (const [cat, items] of Object.entries(cats || {}))
+      for (const item of Array.isArray(items) ? items : []) if (normSkillName(item) === n) return { sbu, lvl, cat, item }
+  return null
+}
+/**
+ * Gợi ý skill có từ khóa giống `q` (ô "Tên skill mới" của Chấm nhanh). flat: danh sách từ flattenSkills.
+ * Điểm = số từ (≥ 2 ký tự, đã bỏ dấu) của q có trong tên skill; hòa thì từ đúng cả dấu trước ("băng" hơn "bằng"),
+ * rồi cùng nhóm → cùng Level → cùng SBU.
+ */
+export function searchSkills(flat, q, at = {}, limit = 6) {
+  const raw = String(q || '').toLowerCase().split(/\s+/).filter((w) => w.length >= 2)
+  const words = [...new Set(raw.map(normSkillName))]
+  if (!words.length) return []
+  const near = (s) => (s.sbu === at.sbu) + (s.sbu === at.sbu && s.lvl === at.lvl) + (s.sbu === at.sbu && s.lvl === at.lvl && s.cat === at.cat)
+  return flat
+    .map((s) => ({
+      s,
+      hit: words.filter((w) => normSkillName(s.item).includes(w)).length,
+      exact: raw.filter((w) => s.item.toLowerCase().includes(w)).length,
+    }))
+    .filter((x) => x.hit > 0)
+    .sort((a, b) => b.hit - a.hit || b.exact - a.exact || near(b.s) - near(a.s))
+    .slice(0, limit)
+    .map((x) => x.s)
+}
+/** Thêm skill mới vào nhóm (tạo nhóm nếu chưa có) — dùng ở Chấm nhanh. Trùng skill cùng SBU thì không thêm. */
+export function addNewSkill(skills, c2, sbu, lvl, cat, name) {
+  if (findSameSkill(skills, sbu, name)) return { skills, skillCat2: c2 }
+  const r = addCategory(skills, c2, sbu, lvl, cat)
+  return addSkill(r.skills, r.skillCat2, sbu, lvl, String(cat).trim(), name)
+}
 export const countSkills = (node) =>
   Array.isArray(node) ? node.length : Object.values(node || {}).reduce((s, v) => s + countSkills(v), 0)
 

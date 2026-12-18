@@ -3512,5 +3512,61 @@
  "Đã xóa {n} bản, còn {left} bản.": {
   "vi": "Đã xóa {n} bản, còn {left} bản.",
   "en": "Deleted {n} copies, {left} left."
+ },
+ "+ Thêm skill mới": {
+  "vi": "+ Thêm skill mới",
+  "en": "+ Add new skill"
+ },
+ "Nhóm (Category)": {
+  "vi": "Nhóm (Category)",
+  "en": "Group (Category)"
+ },
+ "Tên skill mới": {
+  "vi": "Tên skill mới",
+  "en": "New skill name"
+ },
+ "Trùng skill đã có: {s}": {
+  "vi": "Trùng skill đã có: {s}",
+  "en": "Same as existing skill: {s}"
+ },
+ "Skill mới thêm vào cây kỹ năng chung của {sbu}, áp dụng cho cả đội; người chưa chấm để trống.": {
+  "vi": "Skill mới thêm vào cây kỹ năng chung của {sbu}, áp dụng cho cả đội; người chưa chấm để trống.",
+  "en": "The new skill is added to the shared {sbu} skill tree for the whole team; people not yet scored stay blank."
+ },
+ "Chưa có": {
+  "vi": "Chưa có",
+  "en": "None yet"
+ },
+ "Level này chưa có nhóm, thêm ở Cài đặt → Thành viên & kỹ năng": {
+  "vi": "Level này chưa có nhóm, thêm ở Cài đặt → Thành viên & kỹ năng",
+  "en": "This level has no group yet, add one in Settings → Members & skills"
+ },
+ "Gõ tới đâu hiện skill có từ khóa giống tới đó; có sẵn thì chọn, chưa có mới thêm.": {
+  "vi": "Gõ tới đâu hiện skill có từ khóa giống tới đó; có sẵn thì chọn, chưa có mới thêm.",
+  "en": "Matching skills show as you type; pick one if it exists, otherwise add the new one."
+ },
+ "Skill có từ khóa giống:": {
+  "vi": "Skill có từ khóa giống:",
+  "en": "Skills with similar words:"
+ },
+ "Đây là skill mới": {
+  "vi": "Đây là skill mới",
+  "en": "This is a new skill"
+ },
+ "Thêm skill mới này?": {
+  "vi": "Thêm skill mới này?",
+  "en": "Add this new skill?"
+ },
+ "Xác nhận thêm skill mới": {
+  "vi": "Xác nhận thêm skill mới",
+  "en": "Confirm new skill"
+ },
+ "Skill mới: {s}. Chấm điểm bên dưới rồi bấm Lưu điểm.": {
+  "vi": "Skill mới: {s}. Chấm điểm bên dưới rồi bấm Lưu điểm.",
+  "en": "New skill: {s}. Score it below, then press Save score."
+ },
+ "Đổi": {
+  "vi": "Đổi",
+  "en": "Change"
  }
 }

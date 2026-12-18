@@ -5,8 +5,13 @@
 // - id = ngày giờ dạng 'YYYY-MM-DD-HHmm' (vd '2026-12-19-0930'), luôn lớn hơn id cũ (so sánh theo chữ).
 // - KHÔNG sửa, gộp hay đổi id mục đã deploy: máy đã xem sẽ bị hiện lại hoặc bỏ sót.
 // - Viết ngắn, tiếng Việt, theo cách người dùng thấy. Không có mục mới thì pop-up không hiện.
-// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
+// (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
+  {
+    id: '2026-12-18i',
+    date: '18/12/2026',
+    items: ['Chấm nhanh: admin chọn "+ Thêm skill mới", chọn nhóm (Installation, Performance…), gõ tên skill: hiện các skill có từ khóa giống để chọn, chưa có thì bấm "Đây là skill mới", xác nhận (hoặc Hủy để chọn skill có sẵn) rồi chấm luôn. Skill không được trùng skill đã có trong cùng SBU; skill mới áp dụng cho cả đội, người chưa chấm để trống.'],
+  },
   {
     id: '2026-12-18h',
     date: '18/12/2026',

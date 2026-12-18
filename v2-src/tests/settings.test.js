@@ -127,3 +127,32 @@ test('Excel: đọc 2nd Category và cấu trúc skill', () => {
   assert.deepEqual(st.members, ['Ace', 'Ben'])
   assert.equal(S.importSkillStructure([{ name: 'Sessions', rows }]).error, 'Không tìm thấy sheet dữ liệu trong file Excel.')
 })
+
+test('Chấm nhanh: thêm skill mới, không trùng skill cùng SBU (bỏ hoa/thường, dấu, khoảng trắng)', () => {
+  const skills = { 'X-ray': { Basic: { Installation: ['Đấu điện nguồn'] }, Advance: {} }, TNL: { Basic: {} } }
+  assert.deepEqual(S.findSameSkill(skills, 'X-ray', '  dau   DIEN nguồn '), { sbu: 'X-ray', lvl: 'Basic', cat: 'Installation', item: 'Đấu điện nguồn' })
+  assert.equal(S.findSameSkill(skills, 'TNL', 'Đấu điện nguồn'), null) // SBU khác: được thêm
+  assert.equal(S.findSameSkill(skills, 'X-ray', ''), null)
+  const same = S.addNewSkill(skills, {}, 'X-ray', 'Advance', 'Mới', 'đấu điện nguồn')
+  assert.equal(same.skills, skills) // trùng → không đổi
+  const r = S.addNewSkill(skills, {}, 'X-ray', 'Advance', ' Hiệu chuẩn ', ' Hiệu chuẩn detector ')
+  assert.deepEqual(r.skills['X-ray'].Advance, { 'Hiệu chuẩn': ['Hiệu chuẩn detector'] })
+  assert.deepEqual(skills['X-ray'].Advance, {}) // không sửa cây cũ
+  const r2 = S.addNewSkill(r.skills, {}, 'X-ray', 'Basic', 'Installation', 'Cân chỉnh băng tải')
+  assert.deepEqual(r2.skills['X-ray'].Basic.Installation, ['Đấu điện nguồn', 'Cân chỉnh băng tải'])
+})
+
+test('Chấm nhanh: gợi ý skill theo từ khóa, ưu tiên cùng nhóm', () => {
+  const { flattenSkills } = { flattenSkills: (sk) => Object.entries(sk).flatMap(([sbu, L]) => Object.entries(L).flatMap(([lvl, C]) => Object.entries(C).flatMap(([cat, it]) => it.map((item) => ({ sbu, lvl, cat, item, key: [sbu, lvl, cat, item].join('||') }))))) }
+  const flat = flattenSkills({
+    'X-ray': { Basic: { Installation: ['Đấu điện nguồn', 'Cân chỉnh băng tải'], 'Preventive Maintenance': ['Thay băng tải'] } },
+    TNL: { Basic: { Installation: ['Thay băng tải TNL'] } },
+  })
+  const r = S.searchSkills(flat, 'bang tai', { sbu: 'X-ray', lvl: 'Basic', cat: 'Preventive Maintenance' })
+  assert.deepEqual(r.map((s) => s.item), ['Thay băng tải', 'Cân chỉnh băng tải', 'Thay băng tải TNL'])
+  assert.deepEqual(S.searchSkills(flat, 'a'), []) // từ quá ngắn
+  // hòa điểm: đúng cả dấu đứng trước
+  const f2 = flattenSkills({ X: { B: { C: ['Test bằng card', 'Thay băng tải'] } } })
+  assert.deepEqual(S.searchSkills(f2, 'băng').map((s) => s.item), ['Thay băng tải', 'Test bằng card'])
+  assert.deepEqual(S.searchSkills(flat, 'dien').map((s) => s.item), ['Đấu điện nguồn'])
+})

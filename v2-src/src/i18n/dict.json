@@ -3682,5 +3682,9 @@
  "Tự tính: 0.6×Expert + 0.4×Basic/Advance của skill Giao tiếp": {
   "vi": "Tự tính: 0.6×Expert + 0.4×Basic/Advance của skill Giao tiếp",
   "en": "Auto: 0.6×Expert + 0.4×Basic/Advance of Communication skills"
+ },
+ "Giờ": {
+  "vi": "Giờ",
+  "en": "Time"
  }
 }

@@ -4,7 +4,7 @@ import { useData } from '../data/DataContext.jsx'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useLang } from '../i18n/i18n.jsx'
 import { Badge } from '../ui/ui.jsx'
-import Clock from './Clock.jsx'
+import Clock, { PhoneClock } from './Clock.jsx'
 import NotifBell from './NotifBell.jsx'
 import LoginModal from './LoginModal.jsx'
 
@@ -84,8 +84,9 @@ export default function Header({ onHelp }) {
           )}
         </div>
       </div>
-      <div className="md:hidden px-3 pb-2">
+      <div className="md:hidden px-3 pb-2 flex items-center justify-between gap-2">
         <SourceBadge />
+        <PhoneClock />
       </div>
       <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />
     </header>

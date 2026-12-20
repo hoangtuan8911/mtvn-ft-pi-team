@@ -6,9 +6,10 @@
 // Admin có thêm "+ Thêm skill mới" (trong Category đã chọn): gõ tên skill (hiện gợi ý skill có từ khóa giống),
 // không được trùng skill cùng SBU (findSameSkill), xác nhận rồi mới lưu vào cfg.skills (cây kỹ năng chung) và chấm luôn.
 // Người khác để trống.
+// Nút chuyển "Kỷ luật": chấm nhanh 3 mục thái độ nhóm Kỷ luật (khóa attitude||<id>), cùng cách lưu một đợt chấm nhỏ.
 import { useState } from 'react'
 import { Zap, Plus, Check, Search } from 'lucide-react'
-import { Modal, Button, Field, Select, TextArea, Input } from '../../ui/ui.jsx'
+import { Modal, Button, Field, Select, TextArea, Input, Segmented } from '../../ui/ui.jsx'
 import { useData } from '../../data/DataContext.jsx'
 import { newId, today } from '../../data/ids.js'
 import { pdcaScoreSession } from '../../lib/assess.js'
@@ -59,8 +60,17 @@ export default function QuickScoreModal({ member, onClose }) {
   const [busy, setBusy] = useState(false)
   const [newName, setNewName] = useState('')
   const [step, setStep] = useState('type') // skill mới: type (đang gõ) → ask (hộp xác nhận) → ok (đã xác nhận, cho chấm)
+  const [mode, setMode] = useState('skill') // skill | kl (Kỷ luật)
 
   const sc = (team.latest && team.scores[team.latest.id]) || {}
+  // Kỷ luật: điểm hiện tại và điểm mới của từng mục
+  const klItems = team.attItems.filter((a) => a.group === 'kl')
+  const klCur = (a) => {
+    const v = scoreOf(sc, member, 'attitude||' + a.id)
+    return v == null ? null : Number(v)
+  }
+  const [klNew, setKlNew] = useState(() => Object.fromEntries(klItems.map((a) => [a.id, klCur(a)])))
+  const klChanges = Object.fromEntries(klItems.filter((a) => klNew[a.id] != null && klNew[a.id] !== klCur(a)).map((a) => ['attitude||' + a.id, klNew[a.id]]))
   const levels = sbu ? Object.keys(team.skills[sbu] || {}) : []
   const cats = lvl ? Object.keys(team.skills[sbu]?.[lvl] || {}) : []
   const items = team.flat.filter((s) => s.sbu === sbu && s.lvl === lvl && s.cat === cat)
@@ -81,11 +91,34 @@ export default function QuickScoreModal({ member, onClose }) {
     setScore(v == null ? null : Number(v)) // bắt đầu từ điểm hiện tại
   }
   const pickHit = (h) => (setQ(''), setSbu(h.sbu), setLvl(h.lvl), setCat(h.cat), pickSkill(h.key))
-  const canSave = !!skill && score != null && score !== curNum && !busy
+  const canSave = mode === 'kl' ? Object.keys(klChanges).length > 0 && !busy : !!skill && score != null && score !== curNum && !busy
+
+  async function submitKl() {
+    const id = newId('sess')
+    const res = pdcaScoreSession({
+      sessions: data.sessions,
+      scores: data.scores,
+      member,
+      changes: klChanges,
+      label: `Chấm nhanh: ${member} – Kỷ luật`,
+      date: today(),
+      id,
+      note: note.trim(),
+    })
+    await save('sessions', res.sessions)
+    await save('scores', res.scores)
+    const what = klItems
+      .filter((a) => klChanges['attitude||' + a.id] != null)
+      .map((a) => `${a.label} ${klCur(a) ?? '—'} → ${klNew[a.id]}`)
+      .join(', ')
+    notify('assess', 'assess', 'Assess cập nhật', `${who} đã chấm nhanh Kỷ luật ${member}: ${what}`)
+    onClose(true)
+  }
 
   async function submit() {
     if (!canSave) return
     setBusy(true)
+    if (mode === 'kl') return submitKl()
     let k = key
     if (isNew) {
       // thêm vào cây kỹ năng chung trước, rồi chấm skill vừa thêm
@@ -115,7 +148,7 @@ export default function QuickScoreModal({ member, onClose }) {
     <Modal
       open
       onClose={() => onClose(false)}
-      title={t('Chấm nhanh 1 skill') + ' · ' + member}
+      title={(mode === 'kl' ? t('Chấm nhanh Kỷ luật') : t('Chấm nhanh 1 skill')) + ' · ' + member}
       footer={
         <>
           <Button onClick={() => onClose(false)}>{t('Hủy')}</Button>
@@ -126,100 +159,132 @@ export default function QuickScoreModal({ member, onClose }) {
       }
     >
       <div className="space-y-3">
-        <Field label={t('Tìm skill')}>
-          <div className="relative">
-            <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
-            <Input className="pl-8" value={q} placeholder={t('Gõ từ khóa, vd: băng tải')} onChange={(e) => setQ(e.target.value)} />
-          </div>
-        </Field>
-        {q.trim() &&
-          (found.length ? <SkillHits hits={found} onPick={pickHit} /> : <p className="text-xs text-slate-500">{t('Không thấy skill nào có từ khóa này.')}</p>)}
-
-        <div className="grid grid-cols-2 gap-2">
-          <Field label="SBU">
-            <Select value={sbu} onChange={(e) => (setSbu(e.target.value), setLvl(''), setCat(''), setKey(''))} options={[{ value: '', label: '—' }, ...team.sbus]} />
-          </Field>
-          <Field label="Level">
-            <Select value={lvl} disabled={!sbu} onChange={(e) => (setLvl(e.target.value), setCat(''), setKey(''))} options={[{ value: '', label: '—' }, ...levels]} />
-          </Field>
-        </div>
-        <Field label="Category">
-          <Select
-            value={cat}
-            disabled={!lvl}
-            onChange={(e) => (setCat(e.target.value), setKey(''))}
-            options={[{ value: '', label: lvl && !cats.length ? t('Level này chưa có nhóm, thêm ở Cài đặt → Thành viên & kỹ năng') : '—' }, ...cats]}
-          />
-        </Field>
-        <Field label="Skill">
-          <Select
-            value={key}
-            disabled={!cat}
-            onChange={(e) => pickSkill(e.target.value)}
-            options={[
-              { value: '', label: cat && !items.length ? t('Level này chưa có skill.') : '—' },
-              ...items.map((s) => ({ value: s.key, label: s.item })),
-              ...(isAdmin && cat ? [{ value: NEW, label: t('+ Thêm skill mới') }] : []),
-            ]}
-          />
-        </Field>
-        {isNew && (
-          <div className="rounded-lg border border-brand-200 bg-brand-50/50 p-3 space-y-2">
-            <Field label={t('Tên skill mới')} hint={t('Gõ tới đâu hiện skill có từ khóa giống tới đó; có sẵn thì chọn, chưa có mới thêm.')}>
-              <Input value={newName} disabled={step !== 'type'} onChange={(e) => setNewName(e.target.value)} />
-            </Field>
-            {same && <p className="text-xs text-red-600">{t('Trùng skill đã có: {s}', { s: `${same.lvl} · ${same.cat} · ${same.item}` })}</p>}
-            {hints.length > 0 && step === 'type' && (
-              <>
-                <p className="text-[11px] text-slate-500">{t('Skill có từ khóa giống:')}</p>
-                <SkillHits hits={hints} onPick={pickHit} />
-              </>
-            )}
-            {canNew && step === 'type' && (
-              <Button icon={Plus} onClick={() => setStep('ask')}>
-                {t('Đây là skill mới')}
-              </Button>
-            )}
-            {canNew && step === 'ask' && (
-              <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 space-y-2">
-                <p className="text-sm font-semibold text-slate-800">{t('Thêm skill mới này?')}</p>
-                <p className="text-sm text-slate-800">{newName.trim()}</p>
-                <p className="text-xs text-slate-500">
-                  {sbu} · {lvl} · {cat}
-                </p>
-                <p className="text-[11px] text-slate-500">{t('Skill mới thêm vào cây kỹ năng chung của {sbu}, áp dụng cho cả đội; người chưa chấm để trống.', { sbu })}</p>
-                <div className="flex flex-wrap gap-2">
-                  <Button variant="primary" icon={Check} onClick={() => setStep('ok')}>
-                    {t('Xác nhận thêm skill mới')}
-                  </Button>
-                  <Button onClick={() => setStep('type')}>{t('Hủy')}</Button>
+        <Segmented
+          value={mode}
+          onChange={setMode}
+          options={[
+            { value: 'skill', label: 'Skill' },
+            { value: 'kl', label: t('Kỷ luật') },
+          ]}
+        />
+        {mode === 'kl' ? (
+          <>
+            {klItems.map((a) => (
+              <div key={a.id} className="rounded-lg border border-slate-200 p-2.5">
+                <div className="text-sm font-medium text-slate-800">{a.label}</div>
+                {a.desc && <div className="text-xs text-slate-400 mb-1.5">{a.desc}</div>}
+                <div className="grid grid-cols-2 gap-2">
+                  <Field label={t('Điểm hiện tại')}>
+                    <ScoreInput att value={klCur(a)} readOnly />
+                  </Field>
+                  <Field label={t('Điểm mới')}>
+                    <ScoreInput att value={klNew[a.id]} onChange={(v) => setKlNew({ ...klNew, [a.id]: v })} />
+                  </Field>
                 </div>
               </div>
-            )}
-            {canNew && step === 'ok' && (
-              <p className="text-xs text-emerald-700">
-                {t('Skill mới: {s}. Chấm điểm bên dưới rồi bấm Lưu điểm.', { s: newName.trim() })}{' '}
-                <button type="button" className="underline" onClick={() => setStep('type')}>
-                  {t('Đổi')}
-                </button>
-              </p>
-            )}
-          </div>
-        )}
-        {skill && (
+            ))}
+            <Field label={t('Ghi chú (không bắt buộc)')}>
+              <TextArea value={note} placeholder={t('vd: đến trễ 2 lần trong tuần')} onChange={(e) => setNote(e.target.value)} />
+            </Field>
+            <p className="text-[11px] text-slate-400">{t('Lưu thành một đợt chấm mới; chỉ đổi mục Kỷ luật đã chỉnh, điểm khác giữ nguyên.')}</p>
+          </>
+        ) : (
           <>
+            <Field label={t('Tìm skill')}>
+              <div className="relative">
+                <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Input className="pl-8" value={q} placeholder={t('Gõ từ khóa, vd: băng tải')} onChange={(e) => setQ(e.target.value)} />
+              </div>
+            </Field>
+            {q.trim() && (found.length ? <SkillHits hits={found} onPick={pickHit} /> : <p className="text-xs text-slate-500">{t('Không thấy skill nào có từ khóa này.')}</p>)}
+
             <div className="grid grid-cols-2 gap-2">
-              <Field label={t('Điểm hiện tại')}>
-                {isNew ? <p className="h-9 flex items-center text-sm text-slate-400">{t('Chưa có')}</p> : <ScoreInput value={cur} readOnly />}
+              <Field label="SBU">
+                <Select value={sbu} onChange={(e) => (setSbu(e.target.value), setLvl(''), setCat(''), setKey(''))} options={[{ value: '', label: '—' }, ...team.sbus]} />
               </Field>
-              <Field label={t('Điểm mới')}>
-                <ScoreInput value={score} onChange={setScore} />
+              <Field label="Level">
+                <Select value={lvl} disabled={!sbu} onChange={(e) => (setLvl(e.target.value), setCat(''), setKey(''))} options={[{ value: '', label: '—' }, ...levels]} />
               </Field>
             </div>
-            <Field label={t('Ghi chú (không bắt buộc)')}>
-              <TextArea value={note} placeholder={t('vd: xử lý tốt lỗi X-ray tại khách hàng A')} onChange={(e) => setNote(e.target.value)} />
+            <Field label="Category">
+              <Select
+                value={cat}
+                disabled={!lvl}
+                onChange={(e) => (setCat(e.target.value), setKey(''))}
+                options={[{ value: '', label: lvl && !cats.length ? t('Level này chưa có nhóm, thêm ở Cài đặt → Thành viên & kỹ năng') : '—' }, ...cats]}
+              />
             </Field>
-            <p className="text-[11px] text-slate-400">{t('Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.')}</p>
+            <Field label="Skill">
+              <Select
+                value={key}
+                disabled={!cat}
+                onChange={(e) => pickSkill(e.target.value)}
+                options={[
+                  { value: '', label: cat && !items.length ? t('Level này chưa có skill.') : '—' },
+                  ...items.map((s) => ({ value: s.key, label: s.item })),
+                  ...(isAdmin && cat ? [{ value: NEW, label: t('+ Thêm skill mới') }] : []),
+                ]}
+              />
+            </Field>
+            {isNew && (
+              <div className="rounded-lg border border-brand-200 bg-brand-50/50 p-3 space-y-2">
+                <Field label={t('Tên skill mới')} hint={t('Gõ tới đâu hiện skill có từ khóa giống tới đó; có sẵn thì chọn, chưa có mới thêm.')}>
+                  <Input value={newName} disabled={step !== 'type'} onChange={(e) => setNewName(e.target.value)} />
+                </Field>
+                {same && <p className="text-xs text-red-600">{t('Trùng skill đã có: {s}', { s: `${same.lvl} · ${same.cat} · ${same.item}` })}</p>}
+                {hints.length > 0 && step === 'type' && (
+                  <>
+                    <p className="text-[11px] text-slate-500">{t('Skill có từ khóa giống:')}</p>
+                    <SkillHits hits={hints} onPick={pickHit} />
+                  </>
+                )}
+                {canNew && step === 'type' && (
+                  <Button icon={Plus} onClick={() => setStep('ask')}>
+                    {t('Đây là skill mới')}
+                  </Button>
+                )}
+                {canNew && step === 'ask' && (
+                  <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 space-y-2">
+                    <p className="text-sm font-semibold text-slate-800">{t('Thêm skill mới này?')}</p>
+                    <p className="text-sm text-slate-800">{newName.trim()}</p>
+                    <p className="text-xs text-slate-500">
+                      {sbu} · {lvl} · {cat}
+                    </p>
+                    <p className="text-[11px] text-slate-500">{t('Skill mới thêm vào cây kỹ năng chung của {sbu}, áp dụng cho cả đội; người chưa chấm để trống.', { sbu })}</p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="primary" icon={Check} onClick={() => setStep('ok')}>
+                        {t('Xác nhận thêm skill mới')}
+                      </Button>
+                      <Button onClick={() => setStep('type')}>{t('Hủy')}</Button>
+                    </div>
+                  </div>
+                )}
+                {canNew && step === 'ok' && (
+                  <p className="text-xs text-emerald-700">
+                    {t('Skill mới: {s}. Chấm điểm bên dưới rồi bấm Lưu điểm.', { s: newName.trim() })}{' '}
+                    <button type="button" className="underline" onClick={() => setStep('type')}>
+                      {t('Đổi')}
+                    </button>
+                  </p>
+                )}
+              </div>
+            )}
+            {skill && (
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  <Field label={t('Điểm hiện tại')}>
+                    {isNew ? <p className="h-9 flex items-center text-sm text-slate-400">{t('Chưa có')}</p> : <ScoreInput value={cur} readOnly />}
+                  </Field>
+                  <Field label={t('Điểm mới')}>
+                    <ScoreInput value={score} onChange={setScore} />
+                  </Field>
+                </div>
+                <Field label={t('Ghi chú (không bắt buộc)')}>
+                  <TextArea value={note} placeholder={t('vd: xử lý tốt lỗi X-ray tại khách hàng A')} onChange={(e) => setNote(e.target.value)} />
+                </Field>
+                <p className="text-[11px] text-slate-400">{t('Lưu thành một đợt chấm mới; điểm các skill khác và của người khác giữ nguyên.')}</p>
+              </>
+            )}
           </>
         )}
       </div>

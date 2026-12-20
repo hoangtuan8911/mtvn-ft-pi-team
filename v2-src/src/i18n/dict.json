@@ -3686,5 +3686,17 @@
  "Giờ": {
   "vi": "Giờ",
   "en": "Time"
+ },
+ "Chấm nhanh Kỷ luật": {
+  "vi": "Chấm nhanh Kỷ luật",
+  "en": "Quick score: Discipline"
+ },
+ "vd: đến trễ 2 lần trong tuần": {
+  "vi": "vd: đến trễ 2 lần trong tuần",
+  "en": "e.g. late twice this week"
+ },
+ "Lưu thành một đợt chấm mới; chỉ đổi mục Kỷ luật đã chỉnh, điểm khác giữ nguyên.": {
+  "vi": "Lưu thành một đợt chấm mới; chỉ đổi mục Kỷ luật đã chỉnh, điểm khác giữ nguyên.",
+  "en": "Saved as a new session; only the changed Discipline items change, other scores stay the same."
  }
 }

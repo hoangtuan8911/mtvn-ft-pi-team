@@ -8,6 +8,11 @@
 // (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l/m/n' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
   {
+    id: '2026-12-20-0900',
+    date: '20/12/2026',
+    items: ['Chấm nhanh: có nút "Kỷ luật" ở đầu hộp để chấm luôn 3 mục SOP & Safety, Punctuality & Commitment, Proactiveness. Chỉ mục nào đổi điểm mới được lưu.'],
+  },
+  {
     id: '2026-12-19-0940',
     date: '19/12/2026',
     items: ['Điện thoại: đầu trang có ngày giờ (Ngày: dd/mm/yyyy · Giờ: HH:mm:ss) bên phải nhãn Cloud.'],

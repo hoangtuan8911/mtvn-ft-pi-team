@@ -1,11 +1,71 @@
-// Logic thuần cho tab Cài đặt (không JSX): tài khoản & quyền, PIN admin, thành viên/kỹ năng,
+// Logic thuần cho tab Cài đặt (không JSX): profile & tài khoản, PIN admin, thành viên/kỹ năng,
 // mục thái độ, cấu hình cột Job Note, sao lưu/khôi phục, nhập/xuất Excel chấm điểm.
 // Mọi hàm trả về giá trị MỚI (không sửa dữ liệu đầu vào). Định dạng giữ đúng bản cũ.
-import { normUsers, flattenSkills, skillKey, sessLooksJob } from '../data/normalize.js'
+import { normUsers, normProfiles, normPerms, flattenSkills, skillKey, sessLooksJob } from '../data/normalize.js'
+import { newId } from '../data/ids.js'
 import { hashPw, pwOk } from './auth.js'
 import { dataFromBackup } from '../data/collections.js'
 
-/* ================= Tài khoản & quyền (app_users) ================= */
+/* ================= Profile (profiles) ================= */
+
+/** Gói danh sách profile chuẩn, rev = thời điểm sửa. */
+export const packProfiles = (list) => ({ ...normProfiles({ list }), rev: Date.now() })
+
+/** Tạo profile mới. → { error } hoặc { profiles } */
+export function addProfile(profiles, { name, isAdmin, perms } = {}) {
+  const n = String(name || '').trim()
+  if (!n) return { error: 'Nhập tên profile' }
+  if (profiles.list.some((p) => p.name.toLowerCase() === n.toLowerCase())) return { error: 'Tên profile đã có' }
+  const row = { id: newId('pf'), name: n, isAdmin: !!isAdmin, perms: normPerms(perms) }
+  return { profiles: packProfiles([...profiles.list, row]) }
+}
+
+/** Đổi tên / cờ admin của profile. */
+export function updateProfile(profiles, id, patch) {
+  if (!profiles.list.some((p) => p.id === id)) return { error: 'Profile không còn' }
+  const name = patch && patch.name != null ? String(patch.name).trim() : null
+  if (name !== null && !name) return { error: 'Nhập tên profile' }
+  if (name && profiles.list.some((p) => p.id !== id && p.name.toLowerCase() === name.toLowerCase()))
+    return { error: 'Tên profile đã có' }
+  return {
+    profiles: packProfiles(
+      profiles.list.map((p) => {
+        if (p.id !== id) return p
+        return {
+          ...p,
+          name: name != null ? name : p.name,
+          isAdmin: patch && 'isAdmin' in patch ? !!patch.isAdmin : p.isAdmin,
+        }
+      }),
+    ),
+  }
+}
+
+/** Bật/tắt quyền trên profile. field 'show': tắt Hiện → tắt Sửa; field 'edit': bật Sửa → bắt buộc Hiện. */
+export function toggleProfilePerm(profiles, id, key, field) {
+  if (!profiles.list.some((p) => p.id === id)) return { error: 'Profile không còn' }
+  return {
+    profiles: packProfiles(
+      profiles.list.map((p) => {
+        if (p.id !== id) return p
+        const cur = p.perms[key] || { show: true, edit: false }
+        const next =
+          field === 'show' ? { show: !cur.show, edit: !cur.show ? cur.edit : false } : { show: true, edit: !cur.edit }
+        return { ...p, perms: { ...p.perms, [key]: next } }
+      }),
+    ),
+  }
+}
+
+/** Xóa profile — chỉ khi không còn user nào gán. */
+export function deleteProfile(profiles, users, id) {
+  if (!profiles.list.some((p) => p.id === id)) return { error: 'Profile không còn' }
+  const n = (users.list || []).filter((u) => u.profileId === id).length
+  if (n) return { error: 'Còn {n} tài khoản đang dùng profile này'.replace('{n}', String(n)) }
+  return { profiles: packProfiles(profiles.list.filter((p) => p.id !== id)) }
+}
+
+/* ================= Tài khoản (app_users) ================= */
 
 /** Gói danh sách user thành app_users chuẩn, rev = thời điểm sửa (giống persistAppUsers cũ). */
 export const packUsers = (list) => ({ ...normUsers({ list }), rev: Date.now() })
@@ -31,17 +91,45 @@ export function adminResetPassword(users, id, npw, npw2) {
   return { users: packUsers(users.list.map((x) => (x.id === id ? { ...x, pw: hashPw(x.login, npw) } : x))) }
 }
 
-/** Bật/tắt quyền. field 'show': tắt Hiện thì tắt luôn Sửa; field 'edit': bật Sửa thì bắt buộc Hiện. */
-export function togglePerm(users, id, key, field) {
-  return packUsers(
-    users.list.map((x) => {
-      if (x.id !== id) return x
-      const cur = x.perms[key] || { show: true, edit: false }
-      const next =
-        field === 'show' ? { show: !cur.show, edit: !cur.show ? cur.edit : false } : { show: true, edit: !cur.edit }
-      return { ...x, perms: { ...x.perms, [key]: next } }
-    }),
-  )
+/** Tạo tài khoản mới (bắt buộc có profile). → { error } hoặc { users } */
+export function addUser(users, profiles, { login, name, pw, profileId } = {}) {
+  const lg = String(login || '').trim().toLowerCase()
+  if (!lg) return { error: 'Nhập tên đăng nhập' }
+  if (users.list.some((x) => x.login === lg)) return { error: 'Tên đăng nhập đã có' }
+  const err = checkNewPw(pw, pw)
+  if (err) return { error: err }
+  if (!profileId || !profiles.list.some((p) => p.id === profileId)) return { error: 'Chọn profile' }
+  const pf = profiles.list.find((p) => p.id === profileId)
+  const row = {
+    id: newId('u'),
+    login: lg,
+    name: String(name || lg).trim(),
+    pw: hashPw(lg, pw),
+    profileId,
+    role: pf && pf.isAdmin ? 'admin' : 'user',
+    perms: {},
+  }
+  return { users: packUsers([...users.list, row]) }
+}
+
+/** Gán lại profile cho user. Đồng bộ role legacy theo isAdmin của profile. */
+export function setUserProfile(users, profiles, id, profileId) {
+  if (!users.list.some((x) => x.id === id)) return { error: 'Tài khoản không còn' }
+  if (!profileId || !profiles.list.some((p) => p.id === profileId)) return { error: 'Chọn profile' }
+  const pf = profiles.list.find((p) => p.id === profileId)
+  return {
+    users: packUsers(
+      users.list.map((x) =>
+        x.id === id ? { ...x, profileId, role: pf && pf.isAdmin ? 'admin' : 'user' } : x,
+      ),
+    ),
+  }
+}
+
+/** Xóa tài khoản theo id. */
+export function deleteUser(users, id) {
+  if (!users.list.some((x) => x.id === id)) return { error: 'Tài khoản không còn' }
+  return { users: packUsers(users.list.filter((x) => x.id !== id)) }
 }
 
 /* ================= PIN admin ================= */
@@ -237,7 +325,7 @@ export function backupSummary(p) {
 export const backupFileName = (p) => 'mtvn-ft-pi-backup-' + String(p.at || new Date().toISOString()).slice(0, 19).replace(/[:T]/g, '-') + '.json'
 
 const RESTORE_KEYS = ['sessions', 'scores', 'actions', 'jobnotes', 'projects', 'kpis', 'issues', 'pending_jobs',
-  'sharepoint_jobs', 'app_users', 'quan_sat']
+  'sharepoint_jobs', 'app_users', 'profiles', 'quan_sat']
 
 /**
  * Kế hoạch khôi phục: danh sách [mục, giá trị đã chuẩn hóa] để save() từng mục.

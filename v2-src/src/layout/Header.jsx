@@ -70,7 +70,7 @@ export default function Header({ onHelp }) {
             <div className="flex items-center gap-1">
               <span className="hidden sm:inline text-xs px-2 py-1 rounded-full bg-emerald-50 text-emerald-800 font-semibold max-w-[150px] truncate" title={sess.login}>
                 {sess.name || sess.login}
-                {sess.role === 'admin' ? ' · admin' : ''}
+                {sess.profileName ? ` · ${sess.profileName}` : sess.role === 'admin' ? ' · admin' : ''}
               </span>
               <button type="button" onClick={logout} title={t('Đăng xuất')} className="p-1.5 sm:p-2 rounded-lg text-slate-500 hover:bg-slate-100">
                 <LogOut size={17} />

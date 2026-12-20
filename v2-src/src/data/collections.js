@@ -1,6 +1,6 @@
 // Danh sách các mục dữ liệu trên Firebase và cách chuẩn hóa từng mục khi đọc vào.
 import {
-  DEFAULT_MEMBERS, DEFAULT_SKILLS, DEFAULT_ISSUES, normAttItems, normUsers, normConversations,
+  DEFAULT_MEMBERS, DEFAULT_SKILLS, DEFAULT_ISSUES, normAttItems, normUsers, normProfiles, normConversations,
   normNotifications, cleanSessions, cleanScores, sessLooksJob,
 } from './normalize.js'
 
@@ -35,6 +35,7 @@ export const COLLECTIONS = {
   conversations: { norm: normConversations },
   notifications: { norm: normNotifications },
   app_users: { norm: (v) => normUsers(v || { list: [] }) },
+  profiles: { norm: (v) => normProfiles(v || { list: [] }) },
   quan_sat: { norm: (v) => ({ obs: v && Array.isArray(v.obs) ? v.obs : [] }) },
   // Điểm khôi phục Pending Job (bản cũ lưu kèm). Giữ nguyên dạng thô.
   pending_jobs_rp: { norm: (v) => v || null },
@@ -55,7 +56,7 @@ export function dataFromBackup(p) {
   if (!cfg.attItems && Array.isArray(p.att_items)) cfg.attItems = p.att_items
   d.cfg = COLLECTIONS.cfg.norm(cfg)
   ;['sessions', 'scores', 'actions', 'jobnotes', 'projects', 'kpis', 'issues', 'pending_jobs', 'sharepoint_jobs',
-    'app_users', 'quan_sat', 'conversations', 'notifications'].forEach((k) => {
+    'app_users', 'profiles', 'quan_sat', 'conversations', 'notifications'].forEach((k) => {
     if (p[k] != null) d[k] = COLLECTIONS[k].norm(p[k])
   })
   return d
@@ -79,6 +80,7 @@ export function backupFromData(d, reason = 'manual') {
     sharepoint_jobs: d.sharepoint_jobs,
     att_items: d.cfg.attItems,
     app_users: d.app_users,
+    profiles: d.profiles,
     quan_sat: d.quan_sat,
   }
 }

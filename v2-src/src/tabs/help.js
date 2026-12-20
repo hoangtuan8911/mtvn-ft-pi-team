@@ -2,7 +2,7 @@
 export const HELP_GENERAL = [
   'Menu trên cùng có 4 nhóm: Đội ngũ, Công việc, Quản lý, Cài đặt. Bấm nhóm để hiện các tab bên trong.',
   'Chưa đăng nhập chỉ xem được Tổng quan và Gợi ý. Đăng nhập ở góc phải trên.',
-  'Mỗi tài khoản được admin cấp quyền xem / sửa theo từng tab (Cài đặt → Tài khoản & phân quyền).',
+  'Mỗi tài khoản được gán một Profile; Profile quyết định được xem / sửa những mục nào (Cài đặt → Profile / Tài khoản).',
   'Chuông góc phải hiện thông báo; bấm vào một thông báo để mở đúng job hoặc cuộc trò chuyện.',
   'Nút VI / EN đổi ngôn ngữ giao diện.',
   'Số liệu xấu (điểm thấp, job quá hạn…) được tô đỏ / cam để dễ thấy.',
@@ -84,7 +84,8 @@ export const HELP = {
   settings: [
     '"Tài khoản của tôi": đổi mật khẩu (ít nhất 4 ký tự).',
     'Admin: "Thành viên & kỹ năng" để thêm / xóa người và sửa khung kỹ năng; bấm tên để đổi, X hoặc thùng rác để xóa; mọi thay đổi tự lưu.',
-    '"Tài khoản & phân quyền": chọn một người, đặt lại mật khẩu, tick Hiện / Sửa cho từng tab. Admin cũng bỏ chọn "Hiện" ở tài khoản của mình để ẩn bớt tab cho gọn.',
+    '"Profile": tạo / sửa profile (Field Tech, S&D, Admin sẵn có). Tick Hiện / Sửa theo tab; đánh dấu Profile Admin để vào mục Cài đặt admin. Không xóa được profile còn tài khoản đang dùng.',
+    '"Tài khoản": tạo user, gán Profile, đặt lại mật khẩu, xóa user. Không chỉnh quyền riêng trên từng user.',
     '"Sao lưu / Khôi phục": tải file JSON về máy; "Mở file để xem" chỉ hiện trong trình duyệt; "Khôi phục" ghi đè dữ liệu và luôn hỏi lại trước khi ghi.',
     'Nên tải file sao lưu trước khi khôi phục hoặc nhập Excel.',
   ],

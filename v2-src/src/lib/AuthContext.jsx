@@ -1,8 +1,8 @@
-// Phiên đăng nhập. Tài khoản lấy từ app_users (cùng dữ liệu với bản cũ).
-import { createContext, useContext, useEffect, useState, useCallback } from 'react'
+// Phiên đăng nhập. Tài khoản lấy từ app_users; quyền xem/sửa lấy từ profiles.
+import { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react'
 import { useData } from '../data/DataContext.jsx'
-import { normUsers } from '../data/normalize.js'
-import { hashPw, pwOk, packSession, canEdit, canShow } from './auth.js'
+import { normUsers, normProfiles, defaultProfileId } from '../data/normalize.js'
+import { hashPw, pwOk, packSession, resolveFromProfile, canEdit, canShow } from './auth.js'
 
 const AuthCtx = createContext(null)
 const KEY = 'v2_sess'
@@ -21,12 +21,39 @@ function storeSess(s) {
 }
 
 export function AuthProvider({ children }) {
-  const { data, save } = useData()
+  const { data, save, source, loaded } = useData()
   const users = data.app_users
+  const profiles = data.profiles
   const [sess, setSess] = useState(loadSess)
   const isAdmin = !!(sess && sess.role === 'admin')
+  const migrated = useRef(false)
+  const cloudReady = source !== 'cloud' || (loaded.includes('profiles') && loaded.includes('app_users'))
 
-  // Đồng bộ quyền khi danh sách user thay đổi; user bị xóa → đăng xuất.
+  // Seed profile mặc định + gán profileId cho user cũ (một lần khi đã tải xong từ cloud / demo).
+  useEffect(() => {
+    if (migrated.current || !cloudReady) return
+    if (source !== 'cloud' && source !== 'demo') return
+    migrated.current = true
+    let nextProfiles = profiles
+    let profilesChanged = false
+    let usersChanged = false
+    // Cloud chưa có profiles → norm đã seed trong bộ nhớ; ghi lên cloud để lần sau còn.
+    if (source === 'cloud' && !profiles.rev) {
+      nextProfiles = normProfiles({ list: profiles.list, rev: Date.now() })
+      profilesChanged = true
+    }
+    const mapped = users.list.map((u) => {
+      const pid = u.profileId || defaultProfileId(u)
+      if (pid === u.profileId) return u
+      usersChanged = true
+      const pf = nextProfiles.list.find((p) => p.id === pid)
+      return { ...u, profileId: pid, role: pf && pf.isAdmin ? 'admin' : u.role === 'admin' ? 'admin' : 'user' }
+    })
+    if (profilesChanged) save('profiles', nextProfiles)
+    if (usersChanged) save('app_users', normUsers({ list: mapped, rev: Date.now() }))
+  }, [source, cloudReady, profiles, users, save])
+
+  // Đồng bộ quyền khi user / profile đổi; user bị xóa → đăng xuất.
   useEffect(() => {
     if (!sess || !users.list.length) return
     const u = users.list.find((x) => x.login === sess.login)
@@ -35,12 +62,12 @@ export function AuthProvider({ children }) {
       setSess(null)
       return
     }
-    const next = packSession(u)
+    const next = resolveFromProfile(u, profiles)
     if (JSON.stringify(next) !== JSON.stringify(packSession(sess))) {
       storeSess(next)
       setSess(next)
     }
-  }, [users, sess])
+  }, [users, profiles, sess])
 
   const login = useCallback(
     async (loginName, pw) => {
@@ -57,19 +84,20 @@ export function AuthProvider({ children }) {
           rev: Date.now(),
         }))
       }
-      const s = packSession(u)
+      const s = resolveFromProfile(u, profiles)
       storeSess(s)
       setSess(s)
       return ''
     },
-    [users, save],
+    [users, profiles, save],
   )
 
   /** Admin đặt lại mật khẩu cho một tài khoản (cần tài khoản + mật khẩu admin). */
   const resetPassword = useCallback(
     async ({ adminLogin, adminPw, target, newPw }) => {
       const a = users.list.find((x) => x.login === String(adminLogin || '').trim().toLowerCase())
-      if (!a || a.role !== 'admin' || !pwOk(a, adminPw)) return 'Tài khoản admin hoặc mật khẩu không đúng'
+      const aSess = a && resolveFromProfile(a, profiles)
+      if (!a || !aSess || aSess.role !== 'admin' || !pwOk(a, adminPw)) return 'Tài khoản admin hoặc mật khẩu không đúng'
       const t = users.list.find((x) => x.login === String(target || '').trim().toLowerCase())
       if (!t) return 'Không có tài khoản này'
       if (!newPw || newPw.length < 4) return 'Mật khẩu mới tối thiểu 4 ký tự'
@@ -79,7 +107,7 @@ export function AuthProvider({ children }) {
       }))
       return ''
     },
-    [users, save],
+    [users, profiles, save],
   )
 
   const logout = useCallback(() => {
@@ -91,6 +119,7 @@ export function AuthProvider({ children }) {
     sess,
     isAdmin,
     users,
+    profiles,
     login,
     logout,
     resetPassword,

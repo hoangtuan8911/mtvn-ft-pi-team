@@ -52,7 +52,7 @@ const jobLabel = (j) => {
 export default function PendingJobs() {
   const t = useT()
   const { data, save, loaded, backupFirst } = useData()
-  const { isAdmin, users, can, who } = useAuth()
+  const { isAdmin, users, profiles, can, who } = useAuth()
   const { notify } = useNotify()
   const { focus } = useNav()
   const canEdit = can('pending')
@@ -250,7 +250,7 @@ export default function PendingJobs() {
   useEffect(() => {
     if (!ready('pending_jobs', 'notifications', 'app_users') || Date.now() - lastScanAt < 20000) return
     lastScanAt = Date.now()
-    const scan = (cur) => scanOverdue(pj.jobs, normNotifications(cur).items, users.list, (u) => userCanAccess(u, 'pending'))
+    const scan = (cur) => scanOverdue(pj.jobs, normNotifications(cur).items, users.list, (u) => userCanAccess(u, 'pending', profiles))
     if (scan(data.notifications)) save('notifications', (prev) => {
       const items = scan(prev)
       return items ? { items } : prev

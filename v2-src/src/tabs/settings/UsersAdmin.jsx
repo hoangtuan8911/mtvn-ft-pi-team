@@ -1,20 +1,18 @@
-// Mục "Tài khoản & phân quyền" (chỉ admin) — AppUsersAdmin cũ: chọn user → đặt lại mật khẩu, bật/tắt Hiện · Sửa từng tab.
-// Lưu app_users đúng định dạng cũ: { list: [{ id, login, name, pw (hashPw), role, perms: { khóa: { show, edit } } }], rev }.
-// Bản cũ không có thêm / xóa / đổi vai trò user trên giao diện — v2 giữ nguyên như vậy.
+// Mục "Tài khoản" (chỉ admin) — tạo / xóa user, gán Profile, đặt lại mật khẩu. Không chỉnh Hiện/Sửa riêng.
 import { useState } from 'react'
-import { ShieldCheck, ChevronLeft, KeyRound } from 'lucide-react'
+import { UserCog, ChevronLeft, KeyRound, Plus, Trash2 } from 'lucide-react'
 import { useData } from '../../data/DataContext.jsx'
 import { useAuth } from '../../lib/AuthContext.jsx'
 import { useT } from '../../i18n/i18n.jsx'
-import { Card, Field, Input, Button, Badge, Empty, useFlash, FlashText, cx } from '../../ui/ui.jsx'
-import { PERM_KEYS } from '../../data/normalize.js'
-import { adminResetPassword, togglePerm } from '../../lib/settings.js'
+import { Card, Field, Input, Select, Button, Badge, Empty, useFlash, FlashText, cx } from '../../ui/ui.jsx'
+import { adminResetPassword, addUser, setUserProfile, deleteUser } from '../../lib/settings.js'
 
-function UserDetail({ u, users, onBack }) {
+function UserDetail({ u, users, profiles, onBack }) {
   const t = useT()
   const { save } = useData()
   const [pw, setPw] = useState({ a: '', b: '' })
   const [msg, flash] = useFlash()
+  const pf = profiles.list.find((p) => p.id === u.profileId)
 
   const reset = async () => {
     const r = adminResetPassword(users, u.id, pw.a, pw.b)
@@ -22,6 +20,21 @@ function UserDetail({ u, users, onBack }) {
     await save('app_users', r.users)
     setPw({ a: '', b: '' })
     flash(t('Đã đặt lại mật khẩu cho {u}', { u: u.login }))
+  }
+
+  const changeProfile = async (profileId) => {
+    const r = setUserProfile(users, profiles, u.id, profileId)
+    if (r.error) return flash(t(r.error))
+    await save('app_users', r.users)
+    flash(t('Đã gán profile'))
+  }
+
+  const del = async () => {
+    if (!confirm(t('Xóa tài khoản "{u}"?', { u: u.login }))) return
+    const r = deleteUser(users, u.id)
+    if (r.error) return flash(t(r.error))
+    await save('app_users', r.users)
+    onBack()
   }
 
   return (
@@ -32,7 +45,18 @@ function UserDetail({ u, users, onBack }) {
         </Button>
         <b className="text-slate-800">{u.name || u.login}</b>
         <span className="font-mono text-xs text-slate-500">{u.login}</span>
-        <Badge color={u.role === 'admin' ? '#7c3aed' : '#64748b'}>{u.role}</Badge>
+        {pf && <Badge color={pf.isAdmin ? '#7c3aed' : '#64748b'}>{pf.name}</Badge>}
+      </div>
+
+      <div className="rounded-lg border border-slate-200 p-3">
+        <Field label={t('Profile')}>
+          <Select
+            value={u.profileId || ''}
+            onChange={(e) => changeProfile(e.target.value)}
+            options={profiles.list.map((p) => ({ value: p.id, label: p.name + (p.isAdmin ? ' (Admin)' : '') }))}
+          />
+        </Field>
+        <FlashText msg={msg} />
       </div>
 
       <div className="rounded-lg border border-slate-200 p-3">
@@ -50,81 +74,112 @@ function UserDetail({ u, users, onBack }) {
         <Button variant="primary" className="mt-2" onClick={reset}>
           {t('Đặt lại mật khẩu')}
         </Button>
-        <FlashText msg={msg} />
       </div>
 
-      <div className="rounded-lg border border-slate-200 p-3">
-        <div className="text-sm font-semibold text-slate-700 mb-2">{t('Quyền theo tab')}</div>
-        {u.role === 'admin' && (
-          <p className="text-xs text-violet-700 mb-2">{t('Admin sửa được tất cả. Bỏ chọn "Hiện" để ẩn bớt tab cho gọn; Cài đặt luôn hiện để mở lại.')}</p>
-        )}
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-[11px] text-slate-500 text-left">
-              <th className="font-semibold py-1">{t('Tab')}</th>
-              <th className="font-semibold w-16 text-center">{t('Hiện')}</th>
-              {u.role !== 'admin' && <th className="font-semibold w-16 text-center">{t('Sửa')}</th>}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {PERM_KEYS.map((k) => {
-              const p = u.perms[k.id]
-              return (
-                <tr key={k.id} className={cx(!p.show && 'text-slate-400')}>
-                  <td className="py-1.5">{t(k.label)}</td>
-                  <td className="text-center">
-                    <input type="checkbox" className="w-4 h-4 accent-brand-600" checked={p.show} onChange={() => save('app_users', togglePerm(users, u.id, k.id, 'show'))} />
-                  </td>
-                  {u.role !== 'admin' && (
-                    <td className="text-center">
-                      <input
-                        type="checkbox"
-                        className="w-4 h-4 accent-emerald-600"
-                        checked={p.edit}
-                        disabled={!p.show}
-                        onChange={() => save('app_users', togglePerm(users, u.id, k.id, 'edit'))}
-                      />
-                    </td>
-                  )}
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
+      <Button variant="danger" icon={Trash2} onClick={del}>
+        {t('Xóa tài khoản')}
+      </Button>
+    </div>
+  )
+}
+
+function NewUser({ users, profiles, onDone }) {
+  const t = useT()
+  const { save } = useData()
+  const [f, setF] = useState({ login: '', name: '', pw: '', profileId: profiles.list[0]?.id || '' })
+  const [msg, flash] = useFlash()
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
+  const submit = async () => {
+    const r = addUser(users, profiles, f)
+    if (r.error) return flash(t(r.error))
+    await save('app_users', r.users)
+    const created = r.users.list.find((x) => x.login === String(f.login).trim().toLowerCase())
+    onDone(created?.id || '')
+  }
+  return (
+    <div className="rounded-lg border border-dashed border-slate-300 p-3 space-y-2">
+      <div className="text-sm font-semibold text-slate-700">{t('Tạo tài khoản mới')}</div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <Field label={t('Tên đăng nhập')}>
+          <Input value={f.login} onChange={set('login')} autoComplete="off" />
+        </Field>
+        <Field label={t('Tên hiển thị')}>
+          <Input value={f.name} onChange={set('name')} />
+        </Field>
+        <Field label={t('Mật khẩu (≥ 4 ký tự)')}>
+          <Input type="password" autoComplete="new-password" value={f.pw} onChange={set('pw')} />
+        </Field>
+        <Field label={t('Profile')}>
+          <Select
+            value={f.profileId}
+            onChange={set('profileId')}
+            options={profiles.list.map((p) => ({ value: p.id, label: p.name + (p.isAdmin ? ' (Admin)' : '') }))}
+          />
+        </Field>
       </div>
+      <Button variant="primary" icon={Plus} onClick={submit}>
+        {t('Tạo')}
+      </Button>
+      <FlashText msg={msg} />
     </div>
   )
 }
 
 export default function UsersAdmin() {
   const t = useT()
-  const { users } = useAuth()
+  const { users, profiles } = useAuth()
   const [sel, setSel] = useState('')
+  const [creating, setCreating] = useState(false)
   const cur = users.list.find((u) => u.id === sel)
+  const pfName = (id) => profiles.list.find((p) => p.id === id)?.name || '—'
 
   return (
-    <Card title={t('Tài khoản & phân quyền')} icon={ShieldCheck}>
+    <Card title={t('Tài khoản')} icon={UserCog}>
+      <p className="text-xs text-slate-500 mb-3">{t('Mỗi tài khoản gán một Profile. Quyền xem / sửa lấy từ Profile, không chỉnh riêng trên user.')}</p>
       <div className="grid grid-cols-1 md:grid-cols-[16rem_1fr] gap-4">
-        {/* Trên điện thoại: đang chọn user thì ẩn danh sách */}
-        <div className={cx('border border-slate-200 rounded-lg divide-y divide-slate-100 max-h-[28rem] overflow-auto self-start', cur && 'hidden md:block')}>
-          {users.list.map((u) => (
-            <button
-              key={u.id}
-              type="button"
-              onClick={() => setSel(u.id)}
-              className={cx('w-full flex items-center gap-2 px-3 py-2 text-left text-sm', sel === u.id ? 'bg-brand-50' : 'hover:bg-slate-50')}
-            >
-              <span className="flex-1 min-w-0">
-                <span className="block truncate font-medium text-slate-800">{u.name || u.login}</span>
-                <span className="block truncate font-mono text-[11px] text-slate-500">{u.login}</span>
-              </span>
-              <Badge color={u.role === 'admin' ? '#7c3aed' : '#64748b'}>{u.role}</Badge>
-            </button>
-          ))}
-          {!users.list.length && <div className="text-xs text-slate-400 p-3">{t('Chưa có tài khoản nào.')}</div>}
+        <div className={cx('space-y-2 self-start', cur && !creating && 'hidden md:block')}>
+          <div className="border border-slate-200 rounded-lg divide-y divide-slate-100 max-h-[28rem] overflow-auto">
+            {users.list.map((u) => {
+              const pf = profiles.list.find((p) => p.id === u.profileId)
+              return (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => {
+                    setCreating(false)
+                    setSel(u.id)
+                  }}
+                  className={cx('w-full flex items-center gap-2 px-3 py-2 text-left text-sm', sel === u.id && !creating ? 'bg-brand-50' : 'hover:bg-slate-50')}
+                >
+                  <span className="flex-1 min-w-0">
+                    <span className="block truncate font-medium text-slate-800">{u.name || u.login}</span>
+                    <span className="block truncate font-mono text-[11px] text-slate-500">{u.login}</span>
+                  </span>
+                  <Badge color={pf?.isAdmin ? '#7c3aed' : '#64748b'}>{pfName(u.profileId)}</Badge>
+                </button>
+              )
+            })}
+            {!users.list.length && <div className="text-xs text-slate-400 p-3">{t('Chưa có tài khoản nào.')}</div>}
+          </div>
+          <Button size="sm" icon={Plus} className="w-full" disabled={!profiles.list.length} onClick={() => { setCreating(true); setSel('') }}>
+            {t('Tạo tài khoản')}
+          </Button>
         </div>
-        <div className={cx(!cur && 'hidden md:block')}>
-          {cur ? <UserDetail key={cur.id} u={cur} users={users} onBack={() => setSel('')} /> : <Empty icon={ShieldCheck}>{t('Chọn một tài khoản để đặt lại mật khẩu và phân quyền.')}</Empty>}
+        <div className={cx(!cur && !creating && 'hidden md:block')}>
+          {creating ? (
+            <NewUser
+              users={users}
+              profiles={profiles}
+              onDone={(id) => {
+                setCreating(false)
+                setSel(id)
+              }}
+            />
+          ) : cur ? (
+            <UserDetail key={cur.id} u={cur} users={users} profiles={profiles} onBack={() => setSel('')} />
+          ) : (
+            <Empty icon={UserCog}>{t('Chọn một tài khoản để gán profile / đặt lại mật khẩu, hoặc tạo mới.')}</Empty>
+          )}
         </div>
       </div>
     </Card>

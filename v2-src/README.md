@@ -17,8 +17,8 @@ cd v2-src
 npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
-#   tài khoản mẫu: admin / demo  (admin),  nick / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 124 test
+#   tài khoản mẫu: admin / demo  (profile Admin),  nick / demo  (profile Field Tech)
+npm test             # chạy test logic (node --test), hiện 132 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / nick
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
@@ -57,7 +57,7 @@ v2-src/
       demo.js, demo/*.js   dữ liệu mẫu (mỗi tab một file demo/<tên>.js nếu cần)
     lib/
       auth.js              băm mật khẩu, canEdit / canShow (giống bản cũ)
-      AuthContext.jsx      useAuth(): { sess, isAdmin, users, login, logout, can(key), canSee(tab), who }
+      AuthContext.jsx      useAuth(): { sess, isAdmin, users, profiles, login, logout, can(key), canSee(tab), who }
       notify.js            useNotify(): notify(permKey, tab, title, body, extra), notifyLogins(...)
       NavContext.jsx       useNav(): { tab, go(tabId, focus), focus }
       team.js              useTeam(): members, skills, flat skill list, sessions, scores, latest
@@ -72,7 +72,7 @@ v2-src/
     ui/RadarChart.jsx      biểu đồ radar SVG
     layout/                Header, Nav (menu 4 nhóm), NotifBell, Clock, LoginModal, HelpModal
     tabs/                  mỗi tab một file; registry.js = danh sách tab + nhóm; help.js = nội dung Hướng dẫn
-    tabs/<tab>/            phần giao diện con của tab lớn (assess, pendingJobs, issues, pdca, settings)
+    tabs/<tab>/            phần giao diện con của tab lớn (assess, pendingJobs, issues, pdca, settings — gồm ProfilesAdmin, UsersAdmin)
   tests/                   <tab>.test.js: test logic (node --test); smoke-render.mjs: thử hiển thị mọi tab
 ```
 
@@ -97,8 +97,8 @@ Thêm tab: tạo file trong `src/tabs/`, khai báo trong `tabs/registry.js` và 
   (giống bản cũ). Khi giá trị mới phụ thuộc giá trị cũ và có thể bị gọi liên tiếp (vd thông báo), dùng dạng hàm:
   `save('notifications', (cũ) => mới)`. Không gọi Firebase trực tiếp trong tab.
 - Tính toán, chuẩn hóa, nhập Excel… đặt ở `src/lib/<tab>.js` (không JSX) để viết test được; file tab chỉ lo giao diện.
-- Quyền: `const { can, sess, who } = useAuth()`; `can('pending')` = được sửa Pending Job. Khóa quyền xem
-  `PERM_KEYS` trong `data/normalize.js`.
+- Quyền: `const { can, sess, who } = useAuth()`; `can('pending')` = được sửa Pending Job theo **Profile**
+  đang gán. Ma trận Hiện/Sửa nằm trên profile (`PERM_KEYS` trong `data/normalize.js`), không chỉnh riêng trên user.
 - Chữ trên giao diện viết tiếng Việt qua `t('...')`; thêm bản tiếng Anh vào `i18n/dict.json` nếu cần.
 - Màu điểm: dùng `scoreColor / scoreBg` trong `lib/scores.js`. Số liệu xấu tô đỏ/cam.
 - Icon: `lucide-react`. Không dùng emoji trong giao diện.
@@ -127,7 +127,8 @@ Database: `teamperformance-a5879` (Realtime Database, asia-southeast1). Mỗi m�
 | `sharepoint_jobs` | `{ jobs: [...], iqyUrl }` |
 | `conversations` | `{ threads: [...], messages: { threadId: [...] } }` |
 | `notifications` | `{ items: [{ id, to, from, title, body, tab, threadId, jobId, odKey, at, read }] }` (giữ 200) |
-| `app_users` | `{ list: [{ id, login, name, pw, role, perms: { tab: { show, edit } } }], rev }` |
+| `profiles` | `{ list: [{ id, name, isAdmin, perms: { tab: { show, edit } } }], rev }` — quyết định xem/sửa từng tab. Mặc định: Field Tech (`pf_field_tech`), S&D (`pf_sd`), Admin (`pf_admin`). Admin tạo thêm được. |
+| `app_users` | `{ list: [{ id, login, name, pw, profileId, role?, perms? }], rev }` — user gán một profile. `role`/`perms` chỉ còn để tương thích dữ liệu cũ; quyền thật lấy từ profile. Migrate: `role===admin` → `pf_admin`, còn lại → `pf_field_tech`. |
 | `quan_sat` | `{ obs: [...] }` — dữ liệu app Ghi quan sát nhúng trong tab Chấm điểm |
 | `admin_pin` | PIN admin (chuỗi) — bản cũ chỉ lưu, không dùng để đăng nhập |
 | `backups/*` | bản sao lưu: latest, prev, meta, hist/<thời điểm>. v2 ghi vào đây trước thao tác lớn và mỗi ngày 1 bản (khi ghi cloud bật), cùng định dạng bản cũ. hist chỉ giữ 10 bản mới nhất (tự xóa bản cũ hơn; admin dọn hết bằng Cài đặt → Sao lưu → Dọn lịch sử sao lưu). App cũ /old/ đã tắt sao lưu tự động 15 phút/lần (18/12/2026), chỉ còn sao lưu trước thao tác lớn |
@@ -142,7 +143,8 @@ database đều đọc/ghi được. Muốn khóa cần thêm Firebase Auth rồ
 ## Khác với bản cũ (cố ý)
 
 - Menu gom 13 tab vào 4 nhóm; icon thay emoji; một thang màu điểm chung.
-- Không có quyền sửa thì tab ở chế độ xem thật sự (bản cũ chỉ hiện dòng nhắc mà vẫn cho sửa).
+- Không có quyền sửa (theo Profile) thì tab ở chế độ xem thật sự (bản cũ chỉ hiện dòng nhắc mà vẫn cho sửa).
+- Phân quyền theo Profile (Field Tech / S&D / Admin + profile tự tạo), không còn tick Hiện/Sửa trên từng user.
 - Form sửa nằm trong hộp thoại và lưu khi bấm Lưu (bản cũ ghi cloud sau mỗi phím gõ ở vài chỗ).
 - Xuất Excel điểm: ô chưa chấm để trống (bản cũ ghi 0, nhập lại thành điểm 0). Xuất / nhập Excel điểm ở tab Chấm điểm.
 - Lưu `cfg` luôn giữ `attItems` (bản cũ làm mất phần này khi lưu thành viên / skill).

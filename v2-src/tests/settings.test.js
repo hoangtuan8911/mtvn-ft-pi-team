@@ -11,12 +11,13 @@ register(
     ),
 )
 const S = await import('../src/lib/settings.js')
-const { hashPw, pwOk } = await import('../src/lib/auth.js')
-const { normUsers, PERM_KEYS, DEFAULT_ATT_ITEMS } = await import('../src/data/normalize.js')
+const { hashPw, pwOk, resolveFromProfile, canEdit, canShow } = await import('../src/lib/auth.js')
+const { normUsers, normProfiles, PERM_KEYS, DEFAULT_ATT_ITEMS, PROFILE_IDS, defaultProfileId } = await import('../src/data/normalize.js')
 const { backupFromData, dataFromBackup } = await import('../src/data/collections.js')
 const { makeTeamDemo } = await import('../src/data/demo/team.js')
 
 const users = () => normUsers(makeTeamDemo().app_users)
+const profiles = () => normProfiles(makeTeamDemo().profiles)
 
 test('đổi mật khẩu của tôi: kiểm tra mật khẩu cũ, lưu dạng băm hashPw', () => {
   const u = users()
@@ -37,20 +38,61 @@ test('admin reset mật khẩu theo id', () => {
   assert.equal(S.adminResetPassword(users(), 'u9', 'pass1', 'pass1').error, 'Chọn user cần reset')
 })
 
-test('sửa quyền giữ đúng định dạng cũ {show, edit} cho mọi khóa', () => {
+test('profiles rỗng → seed 3 mặc định đúng id + ma trận', () => {
+  const p = normProfiles({ list: [] })
+  assert.deepEqual(p.list.map((x) => x.id).sort(), [PROFILE_IDS.admin, PROFILE_IDS.fieldTech, PROFILE_IDS.sd].sort())
+  const ft = p.list.find((x) => x.id === PROFILE_IDS.fieldTech)
+  assert.deepEqual(ft.perms.pending, { show: true, edit: true })
+  assert.deepEqual(ft.perms.assess, { show: false, edit: false })
+  assert.equal(p.list.find((x) => x.id === PROFILE_IDS.admin).isAdmin, true)
+})
+
+test('migrate: user không có profileId — admin→pf_admin, còn lại→pf_field_tech', () => {
+  const raw = { list: [{ id: 'a', login: 'a', role: 'admin', pw: 'x' }, { id: 'b', login: 'b', role: 'user', pw: 'y' }] }
+  const u = normUsers(raw)
+  assert.equal(u.list[0].profileId, '')
+  assert.equal(defaultProfileId(u.list[0]), PROFILE_IDS.admin)
+  assert.equal(defaultProfileId(u.list[1]), PROFILE_IDS.fieldTech)
+})
+
+test('sửa quyền trên profile: bật Sửa → Hiện; tắt Hiện → tắt Sửa', () => {
+  let p = profiles()
+  let r = S.toggleProfilePerm(p, PROFILE_IDS.fieldTech, 'kpi', 'edit')
+  p = r.profiles
+  assert.deepEqual(p.list.find((x) => x.id === PROFILE_IDS.fieldTech).perms.kpi, { show: true, edit: true })
+  r = S.toggleProfilePerm(p, PROFILE_IDS.fieldTech, 'kpi', 'show')
+  assert.deepEqual(r.profiles.list.find((x) => x.id === PROFILE_IDS.fieldTech).perms.kpi, { show: false, edit: false })
+  const perms = r.profiles.list.find((x) => x.id === PROFILE_IDS.fieldTech).perms
+  assert.deepEqual(Object.keys(perms).sort(), PERM_KEYS.map((k) => k.id).sort())
+})
+
+test('tạo / xóa profile; không xóa khi còn user', () => {
+  let p = profiles()
+  let r = S.addProfile(p, { name: 'Custom' })
+  assert.ok(r.profiles.list.some((x) => x.name === 'Custom'))
+  p = r.profiles
+  const id = p.list.find((x) => x.name === 'Custom').id
+  assert.match(S.deleteProfile(p, users(), PROFILE_IDS.fieldTech).error, /Còn \d+ tài khoản/)
+  r = S.deleteProfile(p, users(), id)
+  assert.ok(!r.profiles.list.some((x) => x.id === id))
+})
+
+test('tạo user + gán profile; login trùng lỗi; Field Tech quyền đúng', () => {
+  const p = profiles()
   let u = users()
-  u = S.togglePerm(u, 'u2', 'kpi', 'edit') // bật sửa → bắt buộc hiện
-  let p = u.list.find((x) => x.id === 'u2').perms
-  assert.deepEqual(p.kpi, { show: true, edit: true })
-  u = S.togglePerm(u, 'u2', 'kpi', 'show') // tắt hiện → tắt luôn sửa
-  p = u.list.find((x) => x.id === 'u2').perms
-  assert.deepEqual(p.kpi, { show: false, edit: false })
-  assert.deepEqual(Object.keys(p).sort(), PERM_KEYS.map((k) => k.id).sort())
-  Object.values(p).forEach((e) => assert.deepEqual(Object.keys(e).sort(), ['edit', 'show']))
-  const g = u.list.find((x) => x.id === 'u2')
-  assert.deepEqual(Object.keys(g).sort(), ['id', 'login', 'name', 'perms', 'pw', 'role'])
-  // đọc lại bằng normUsers không đổi gì (bản cũ đọc được)
-  assert.deepEqual(normUsers(JSON.parse(JSON.stringify(u))).list, u.list)
+  assert.equal(S.addUser(u, p, { login: 'nick', name: 'X', pw: 'abcd', profileId: PROFILE_IDS.sd }).error, 'Tên đăng nhập đã có')
+  assert.equal(S.addUser(u, p, { login: 'bob', name: 'Bob', pw: 'abc', profileId: PROFILE_IDS.sd }).error, 'Mật khẩu mới tối thiểu 4 ký tự')
+  let r = S.addUser(u, p, { login: 'bob', name: 'Bob', pw: 'abcd', profileId: PROFILE_IDS.sd })
+  u = r.users
+  const bob = u.list.find((x) => x.login === 'bob')
+  assert.equal(bob.profileId, PROFILE_IDS.sd)
+  assert.equal(bob.pw, hashPw('bob', 'abcd'))
+  r = S.setUserProfile(u, p, bob.id, PROFILE_IDS.fieldTech)
+  const sess = resolveFromProfile(r.users.list.find((x) => x.id === bob.id), p)
+  assert.equal(canEdit(sess, false, 'pending'), true)
+  assert.equal(canShow(sess, false, 'kpi'), false)
+  r = S.deleteUser(r.users, bob.id)
+  assert.ok(!r.users.list.some((x) => x.login === 'bob'))
 })
 
 test('đổi PIN admin', () => {

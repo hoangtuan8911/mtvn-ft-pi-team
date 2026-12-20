@@ -80,7 +80,7 @@ v2-src/
 
 | Nhóm | Tab (file trong `src/tabs/`) |
 |---|---|
-| Đội ngũ | Tổng quan `Dashboard`, Chấm điểm `Assess`, Gợi ý `Suggest`, Heatmap `Heatmap`, Tiến độ `Progress` |
+| Đội ngũ | Tổng quan `Dashboard`, Chấm điểm `Assess`, Gợi ý `Suggest` (Đi job là bảng màu kiểu Heatmap), Tiến độ `Progress` |
 | Công việc | Pending Job `PendingJobs`, Job Note `JobNote`, Issues `Issues`, Sharepoint Job `Sharepoint`, Trao đổi `Conversation` |
 | Quản lý | PDCA `Pdca`, KPI `Kpi` |
 | Cài đặt | `Settings` |

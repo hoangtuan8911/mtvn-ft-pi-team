@@ -16,7 +16,6 @@ const PANELS = {
   dashboard: lazy(() => import('./tabs/Dashboard.jsx')),
   assess: lazy(() => import('./tabs/Assess.jsx')),
   suggest: lazy(() => import('./tabs/Suggest.jsx')),
-  heatmap: lazy(() => import('./tabs/Heatmap.jsx')),
   progress: lazy(() => import('./tabs/Progress.jsx')),
   actions: lazy(() => import('./tabs/Pdca.jsx')),
   kpi: lazy(() => import('./tabs/Kpi.jsx')),

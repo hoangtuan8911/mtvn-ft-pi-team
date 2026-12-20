@@ -14,7 +14,7 @@ test('admin: tab ẩn khi bỏ "Hiện", vẫn sửa được, Cài đặt luôn
 
 test('admin: dữ liệu cũ (mọi tab show:true) vẫn thấy đủ 13 tab', () => {
   const s = admin({})
-  for (const t of ['dashboard', 'assess', 'suggest', 'heatmap', 'progress', 'actions', 'kpi', 'jobnote', 'issues', 'pendingjobs', 'sharepoint', 'conversation', 'settings'])
+  for (const t of ['dashboard', 'assess', 'suggest', 'progress', 'actions', 'kpi', 'jobnote', 'issues', 'pendingjobs', 'sharepoint', 'conversation', 'settings'])
     assert.equal(canShow(s, false, t), true, t)
 })
 

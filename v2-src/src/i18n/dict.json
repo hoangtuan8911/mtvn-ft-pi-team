@@ -3734,5 +3734,9 @@
  "Tiêu chí mới: {s}. Chấm điểm rồi bấm Lưu điểm.": {
   "vi": "Tiêu chí mới: {s}. Chấm điểm rồi bấm Lưu điểm.",
   "en": "New criterion: {s}. Score it, then press Save score."
+ },
+ "Chọn skill → cột người xếp theo tổng điểm, cao bên trái, thấp bên phải.": {
+  "vi": "Chọn skill → cột người xếp theo tổng điểm, cao bên trái, thấp bên phải.",
+  "en": "Pick skills → people columns sorted by total score, high on the left, low on the right."
  }
 }

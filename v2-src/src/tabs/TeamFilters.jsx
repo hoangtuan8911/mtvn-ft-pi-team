@@ -1,4 +1,4 @@
-// Thanh lọc SBU / Level / Category / 2nd Category / Người — dùng ở Tổng quan, Tiến độ, Heatmap.
+// Thanh lọc SBU / Level / Category / 2nd Category / Người — dùng ở Tổng quan, Tiến độ, Chấm điểm, Gợi ý.
 import { X } from 'lucide-react'
 import { MultiFilter, Button } from '../ui/ui.jsx'
 import { sbuColor, LEVELS } from '../data/normalize.js'

@@ -1,17 +1,18 @@
 // Gợi ý: dùng điểm của đợt chấm mới nhất có điểm để
-//  - Đi job: chọn skill → xếp người điểm cao → thấp (ai phù hợp đi job);
+//  - Đi job: chọn skill → bảng màu kiểu Heatmap, cột người xếp theo tổng điểm (cao trái → thấp phải), có dòng Tổng;
 //  - Training: mỗi người một thẻ các skill dưới 7, kèm tóm tắt người / skill cần ưu tiên.
 // Chỉ đọc dữ liệu (cfg, sessions, scores); khách chưa đăng nhập cũng xem được.
 // Khóa quyền: suggest (tab không có gì để sửa nên không cần chặn nút).
 import { useEffect, useRef, useState } from 'react'
 import { Wrench, Target, ChevronDown, ListChecks, ClipboardList, Users, Flame, PartyPopper } from 'lucide-react'
-import { Card, Segmented, Select, Button, Empty, cx } from '../ui/ui.jsx'
-import { useTeam } from '../lib/team.js'
+import { Card, Segmented, Select, Button, Empty } from '../ui/ui.jsx'
+import { useTeam, scoreOf } from '../lib/team.js'
 import { scoreColor, scoreBg } from '../lib/scores.js'
 import { sbuColor } from '../data/normalize.js'
-import { skillTitle, rankBySkill, rankByTotal, trainingPlan, trainingTip, fmtScore, WEAK_BELOW } from '../lib/suggest.js'
+import { skillTitle, rankByTotal, trainingPlan, trainingTip, fmtScore, WEAK_BELOW } from '../lib/suggest.js'
 import { useT } from '../i18n/i18n.jsx'
 import TeamFilters, { EMPTY_FILTER } from './TeamFilters.jsx'
+import { ScaleLegend } from './Dashboard.jsx'
 
 export default function Suggest() {
   const t = useT()
@@ -102,8 +103,8 @@ export default function Suggest() {
             )}
             <SkillPicker pool={pool} keys={keys} onChange={setPicked} label={label} />
           </div>
-          <p className="text-xs text-brand-700">{t('Chọn skill → xếp người điểm cao → thấp (ai phù hợp đi job).')}</p>
-          <JobRanking sc={sc} people={people} keys={keys} label={label} skillOf={(k) => team.flat.find((s) => s.key === k)} />
+          <p className="text-xs text-brand-700">{t('Chọn skill → cột người xếp theo tổng điểm, cao bên trái, thấp bên phải.')}</p>
+          <JobRanking sc={sc} people={people} keys={keys} skillOf={(k) => team.flat.find((s) => s.key === k)} />
         </>
       ) : (
         <TrainingView plan={trainingPlan(sc, people, flat, team.levels)} />
@@ -112,7 +113,8 @@ export default function Suggest() {
   )
 }
 
-/* ---------- Đi job: xếp người theo từng skill (và theo tổng nếu chọn nhiều skill) ---------- */
+/* ---------- Đi job: bảng màu kiểu Heatmap. Dòng = skill đã chọn, cột = người xếp theo tổng điểm (cao trái → thấp phải) ---------- */
+const groupOf = (s) => [s.sbu, s.lvl, s.cat, s.cat2].join('|')
 function JobRanking({ sc, people, keys, label, skillOf }) {
   const t = useT()
   if (!keys.length)
@@ -121,57 +123,74 @@ function JobRanking({ sc, people, keys, label, skillOf }) {
         <Empty icon={ListChecks}>{t('Chưa chọn skill nào — chọn SBU / Level / Category hoặc mở danh sách skill.')}</Empty>
       </Card>
     )
+  const total = rankByTotal(sc, people, keys) // đã xếp cao → thấp, chỉ người có điểm
+  const totalOf = Object.fromEntries(total.map((r) => [r.name, r]))
+  const cols = [...total.map((r) => r.name), ...people.filter((p) => !totalOf[p])] // người chưa có điểm đứng cuối
+  const rows = keys.map(skillOf).filter(Boolean)
   return (
-    <Card bodyClass="p-0">
-      <div className="divide-y divide-slate-100">
-        {keys.length > 1 && (
-          <RankRow
-            className="bg-brand-50"
-            title={<b className="text-brand-800">{t('Tổng ({n} skill)', { n: keys.length })}</b>}
-            rows={rankByTotal(sc, people, keys)}
-            plain
-          />
-        )}
-        {keys.map((key, i) => (
-          <RankRow
-            key={key}
-            className={i % 2 ? 'bg-slate-50/60' : ''}
-            rows={rankBySkill(sc, people, key)}
-            title={
-              <span className="font-semibold text-slate-800">
-                <span className="inline-block w-1.5 h-1.5 rounded-full mr-1.5 align-middle" style={{ background: sbuColor(skillOf(key)?.sbu) }} />
-                {label(key)}
-              </span>
-            }
-          />
-        ))}
-      </div>
-    </Card>
-  )
-}
-
-/** Một dòng: tên skill bên trái, người (điểm cao → thấp) bên phải. Điện thoại: xếp dọc. plain = không tô màu (điểm tổng). */
-function RankRow({ title, rows, className, plain }) {
-  const t = useT()
-  return (
-    <div className={cx('flex flex-col sm:flex-row sm:items-start gap-1.5 sm:gap-3 px-3 py-2', className)}>
-      <div className="sm:w-64 shrink-0 text-xs leading-snug pt-0.5">{title}</div>
-      <div className="flex-1 flex flex-wrap gap-1.5">
-        {rows.length ? (
-          rows.map((r) => (
-            <span
-              key={r.name}
-              className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded border border-slate-200 bg-white whitespace-nowrap"
-              style={plain ? undefined : { color: scoreColor(r.score), background: scoreBg(r.score) }}
-            >
-              {r.name} <b className="tabular-nums">({fmtScore(r.score)})</b>
-            </span>
-          ))
-        ) : (
-          <span className="text-xs text-slate-400">{t('Chưa có điểm')}</span>
-        )}
-      </div>
-    </div>
+    <>
+      <ScaleLegend />
+      <Card bodyClass="p-0">
+        <div className="overflow-auto max-h-[75vh]">
+          <table className="text-xs border-collapse w-full">
+            <thead className="sticky top-0 z-20 bg-white">
+              <tr>
+                <th className="sticky left-0 z-30 bg-white p-2 text-left border-b border-slate-200 min-w-40 sm:min-w-64 text-slate-600">Skill</th>
+                {cols.map((m) => (
+                  <th key={m} title={m} className="p-2 border-b border-slate-200 text-center min-w-16 font-semibold text-slate-700 whitespace-nowrap">
+                    {m.split(' ')[0]}
+                  </th>
+                ))}
+              </tr>
+              {/* Tổng điểm các skill đang chọn của từng người */}
+              <tr className="bg-brand-50">
+                <th className="sticky left-0 z-30 bg-brand-50 p-2 text-left border-b border-brand-200 font-bold text-brand-800">
+                  {t('Tổng ({n} skill)', { n: keys.length })}
+                </th>
+                {cols.map((m) => (
+                  <th key={m} className="p-2 border-b border-brand-200 text-center font-black text-brand-800 tabular-nums">
+                    {totalOf[m] ? fmtScore(totalOf[m].score) : '—'}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((s, i) => {
+                const newGroup = i === 0 || groupOf(rows[i - 1]) !== groupOf(s)
+                const newSbu = i === 0 || rows[i - 1].sbu !== s.sbu
+                const c = sbuColor(s.sbu)
+                return [
+                  newGroup && (
+                    <tr key={'g-' + s.key}>
+                      <td colSpan={cols.length + 1} className="px-2 py-1 font-bold" style={{ background: c + '18', color: c, borderTop: `2px solid ${c}` }}>
+                        <span className="sticky left-2">
+                          {newSbu && `[${s.sbu}] `}
+                          {s.lvl} · {s.cat}
+                          {s.cat2 && ` · ${s.cat2}`}
+                        </span>
+                      </td>
+                    </tr>
+                  ),
+                  <tr key={s.key} className="hover:bg-slate-50">
+                    <td className="sticky left-0 z-10 bg-white p-2 border-b border-slate-100 text-slate-600">{s.item}</td>
+                    {cols.map((m) => {
+                      const v = scoreOf(sc, m, s.key)
+                      return (
+                        <td key={m} className="p-1 border-b border-slate-100 text-center">
+                          <div className="rounded font-bold py-0.5 tabular-nums" style={{ background: scoreBg(v), color: scoreColor(v) }}>
+                            {v ?? '—'}
+                          </div>
+                        </td>
+                      )
+                    })}
+                  </tr>,
+                ]
+              })}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+    </>
   )
 }
 

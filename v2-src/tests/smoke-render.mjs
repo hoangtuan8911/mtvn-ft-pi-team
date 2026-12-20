@@ -37,7 +37,7 @@ try {
   const users = demo.app_users.list || demo.app_users
 
   const roles = [['khách', null], ...users.map((u) => [u.login, { login: u.login, name: u.name, role: u.role, perms: u.perms }])]
-  const names = { dashboard: 'Dashboard', assess: 'Assess', suggest: 'Suggest', heatmap: 'Heatmap', progress: 'Progress',
+  const names = { dashboard: 'Dashboard', assess: 'Assess', suggest: 'Suggest', progress: 'Progress',
     pendingjobs: 'PendingJobs', jobnote: 'JobNote', issues: 'Issues', sharepoint: 'Sharepoint', conversation: 'Conversation',
     actions: 'Pdca', kpi: 'Kpi', settings: 'Settings' }
 

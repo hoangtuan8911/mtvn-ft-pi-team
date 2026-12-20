@@ -27,14 +27,10 @@ export const HELP = {
     '"Xuất Excel" / "Nhập Excel" (admin) để tải hoặc nạp điểm của nhiều đợt.',
   ],
   suggest: [
-    'Chọn "Đi job", lọc SBU / Level / Category rồi tick skill cần cho job: mỗi skill hiện danh sách người xếp từ điểm cao đến thấp; chọn nhiều skill thì có thêm dòng Tổng.',
+    'Chọn "Đi job", lọc SBU / Level / Category rồi tick skill cần cho job: bảng màu điểm từng skill × từng người, cột người xếp theo tổng điểm (cao bên trái, thấp bên phải), dòng Tổng ở trên cùng.',
     'Chọn "Training" để xem mỗi người còn skill nào dưới 7, kèm gợi ý hướng đào tạo.',
     'Phần Tóm tắt cho biết ai cần ưu tiên và skill nào nhiều người cùng yếu.',
     'Mọi số liệu lấy từ đợt chấm mới nhất có điểm.',
-  ],
-  heatmap: [
-    'Bảng màu điểm của từng skill theo từng người, đợt chấm mới nhất. Đỏ / cam là điểm thấp, xanh là điểm cao, "—" là chưa chấm.',
-    'Lọc SBU / Level / Category để thu gọn bảng. Trên điện thoại kéo ngang để xem thêm người.',
   ],
   progress: [
     'Xem điểm trung bình kỹ năng thay đổi qua các đợt: theo người, toàn đội, theo SBU và theo Level.',

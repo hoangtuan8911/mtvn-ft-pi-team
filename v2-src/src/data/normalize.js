@@ -19,7 +19,6 @@ export const PERM_KEYS = [
   { id: 'dashboard', label: 'Tổng quan / Dashboard' },
   { id: 'assess', label: 'Assess / Chấm điểm' },
   { id: 'suggest', label: 'Suggest / Gợi ý' },
-  { id: 'heatmap', label: 'Heatmap' },
   { id: 'progress', label: 'Tiến độ (xóa session)' },
   { id: 'pdca', label: 'PDCA' },
   { id: 'kpi', label: 'KPI' },
@@ -31,7 +30,7 @@ export const PERM_KEYS = [
 ]
 // id tab trong app → khóa quyền
 export const TAB_PERM = {
-  dashboard: 'dashboard', assess: 'assess', suggest: 'suggest', heatmap: 'heatmap', progress: 'progress',
+  dashboard: 'dashboard', assess: 'assess', suggest: 'suggest', progress: 'progress',
   actions: 'pdca', kpi: 'kpi', jobnote: 'jobnote', issues: 'issues', pendingjobs: 'pending',
   sharepoint: 'sharepoint', conversation: 'conversation',
 }

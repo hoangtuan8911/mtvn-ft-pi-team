@@ -85,7 +85,16 @@ export default function Header({ onHelp }) {
         </div>
       </div>
       <div className="md:hidden px-3 pb-2 flex items-center justify-between gap-2">
-        <SourceBadge />
+        <div className="flex flex-col items-start gap-1 min-w-0">
+          <SourceBadge />
+          {/* Điện thoại: tên hiển thị (hàng trên không đủ chỗ) */}
+          {sess && (
+            <span className="sm:hidden text-xs px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-semibold max-w-full truncate" title={sess.login}>
+              {sess.name || sess.login}
+              {sess.profileName ? ` · ${sess.profileName}` : sess.role === 'admin' ? ' · admin' : ''}
+            </span>
+          )}
+        </div>
         <PhoneClock />
       </div>
       <LoginModal open={loginOpen} onClose={() => setLoginOpen(false)} />

@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react'
 import { Modal } from '../ui/ui.jsx'
 import { TABS, GROUPS } from '../tabs/registry.js'
 import { HELP, HELP_GENERAL } from '../tabs/help.js'
@@ -10,6 +11,15 @@ export default function HelpModal({ open, onClose, tab }) {
   return (
     <Modal open={open} onClose={onClose} title={t('Hướng dẫn sử dụng')} width="max-w-2xl">
       <div className="space-y-5 text-sm text-slate-700">
+        {/* File PDF riêng cho đội Scheduler (public/huong-dan-scheduler.pdf), mở ở tab mới */}
+        <a
+          href="./huong-dan-scheduler.pdf"
+          target="_blank"
+          rel="noopener"
+          className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border font-semibold bg-indigo-50 text-indigo-700 border-indigo-300 hover:bg-indigo-100"
+        >
+          <BookOpen size={15} /> {t('Hướng dẫn cho Scheduler (PDF)')}
+        </a>
         {HELP[tab] && (
           <section>
             <h3 className="font-semibold text-brand-700 flex items-center gap-1.5 mb-1.5">

@@ -8,6 +8,11 @@
 // (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l/m/n' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
   {
+    id: '2026-12-20-1315',
+    date: '20/12/2026',
+    items: ['Nút Hướng dẫn có thêm nút "Hướng dẫn cho Scheduler (PDF)": cách xem Tổng quan, Gợi ý → Đi job, Pending Job và Job Note trước khi assign job.'],
+  },
+  {
     id: '2026-12-20-1245',
     date: '20/12/2026',
     items: [

@@ -41,7 +41,7 @@ Logic chọn mục: `src/lib/updateNotice.js`; test kiểm tra id không trùng 
 ```
 v2-src/
   index.html               trang gốc
-  public/                  logo TaKebong
+  public/                  logo TaKebong, huong-dan-scheduler.pdf (hướng dẫn cho đội Scheduler, mở từ khung Hướng dẫn)
   src/
     main.jsx               khởi động; ?demo=1 thì nạp dữ liệu mẫu
     App.jsx                khung app: header, menu, nạp tab theo tên
@@ -186,6 +186,7 @@ Mới nhất ở trên. Mỗi lần sửa thêm một dòng: `ngày giờ (giờ
 
 | Khi nào | Ai | Việc | Ghi chú / còn dở |
 |---|---|---|---|
+| 20/12/2026 13:15 | Claude | Khung Hướng dẫn có nút mở file PDF hướng dẫn cho đội Scheduler (Tổng quan, Gợi ý → Đi job, Pending Job, Job Note) | `layout/HelpModal.jsx`, `public/huong-dan-scheduler.pdf`, `i18n/dict.json`. Anh: "Phần hướng dẫn cũ. Bấm vào xem có 1 nút mở file hướng dẫn cho Scheduler." PDF tạo bằng script ngoài repo (reportlab, hình chụp từ ?demo=1); muốn sửa nội dung thì nhờ Claude, thay file PDF giữ nguyên tên. |
 | 20/12/2026 12:55 | Claude | Thêm mục "Bàn giao giữa Claude và Cursor", phong cách viết code và nhật ký này vào README | Anh Nick: "Làm gì phải bàn giao lại công việc trong readme để cả 2 (Claude và Cursor) cùng biết. Phong cách/lối viết code phải tương tự nhau." |
 | 20/12/2026 12:48 | Cursor | Phân quyền theo Profile (#40): mục Profile và Tài khoản trong Cài đặt, profile mặc định Field Tech / S&D / Admin, migrate user cũ | Yêu cầu anh đã duyệt: thêm/sửa user (tên hiển thị, tên đăng nhập, mật khẩu, profile), tạo/đổi tên/xóa profile, mỗi tab "Thấy" và "Sửa". Anh: "Profile anh sẽ chỉnh sửa bằng tay các mục xem/edit sau cũng được" → giữ quyền mặc định. Claude đã dừng phần này, không đụng code profile. |
 | 20/12/2026 09:35 | Claude | Gợi ý → Đi job thành bảng màu kiểu Heatmap, cột người xếp theo **tổng** điểm (anh chốt giữ tổng); bỏ tab Heatmap | `tabs/Suggest.jsx`, `tabs/registry.js` |

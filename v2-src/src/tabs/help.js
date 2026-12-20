@@ -24,7 +24,7 @@ export const HELP = {
     'Lọc SBU / Level / Category để chỉ hiện nhóm kỹ năng cần chấm. Phần Thái độ luôn ở cuối trang.',
     'Chọn điểm 0–10 trong ô (bấm đúp để gõ số, hoặc dùng nút − / +). Đỏ / cam là điểm thấp.',
     'Bấm "Lưu & khóa [tên]" cho từng người, hoặc "Lưu & khóa cả đợt" khi xong. Đã khóa thì không sửa được, muốn chấm lại phải tạo đợt mới.',
-    '"Xuất Excel" / "Nhập Excel" (admin) để tải hoặc nạp điểm của nhiều đợt. Tab con "Quan sát Team" để ghi nhanh quan sát hằng ngày.',
+    '"Xuất Excel" / "Nhập Excel" (admin) để tải hoặc nạp điểm của nhiều đợt.',
   ],
   suggest: [
     'Chọn "Đi job", lọc SBU / Level / Category rồi tick skill cần cho job: mỗi skill hiện danh sách người xếp từ điểm cao đến thấp; chọn nhiều skill thì có thêm dòng Tổng.',

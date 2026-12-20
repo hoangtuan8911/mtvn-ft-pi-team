@@ -1,11 +1,11 @@
-// Tab Chấm điểm (Assess): chấm điểm kỹ năng + thái độ cho từng người theo đợt, và tab con Quan sát Team.
+// Tab Chấm điểm (Assess): chấm điểm kỹ năng + thái độ cho từng người theo đợt. (Tab con Quan sát Team đã bỏ 20/12; dữ liệu quan_sat vẫn giữ trên cloud.)
 // Dữ liệu: sessions, scores, cfg (members, skills, skillCat2, attItems), quan_sat, actions (chỉ để xuất Excel).
 // Quyền: 'assess' = tạo đợt, chấm, lưu & khóa, xóa đợt chưa khóa. Xuất / nhập Excel toàn bộ: chỉ admin (như bản cũ).
 // Cách chấm (giữ như bản cũ): điểm nằm ở bản nháp đến khi bấm "Lưu & khóa" từng người hoặc cả đợt.
 // Người / đợt đã khóa thì chỉ xem; đợt đã khóa không hiện ở đây (xem ở Tổng quan / Tiến độ).
 import { useState } from 'react'
-import { ClipboardCheck, Eye, Plus, Trash2, Save, Lock, HeartHandshake, CircleDot, Search } from 'lucide-react'
-import { Card, Button, Segmented, Empty, Select, Input, ViewOnlyNote, useFlash, FlashText, cx, ChipRow } from '../ui/ui.jsx'
+import { ClipboardCheck, Plus, Trash2, Save, Lock, HeartHandshake, CircleDot, Search } from 'lucide-react'
+import { Card, Button, Empty, Select, Input, ViewOnlyNote, useFlash, FlashText, cx, ChipRow } from '../ui/ui.jsx'
 import { filterBySearch } from '../lib/settings.js'
 import { useData } from '../data/DataContext.jsx'
 import { useAuth } from '../lib/AuthContext.jsx'
@@ -23,7 +23,6 @@ import { useT } from '../i18n/i18n.jsx'
 import TeamFilters, { EMPTY_FILTER } from './TeamFilters.jsx'
 import ScoreInput from './assess/ScoreInput.jsx'
 import NewSessionModal from './assess/NewSessionModal.jsx'
-import QuanSat from './assess/QuanSat.jsx'
 import { ExportButton, ImportButton, readSheets } from './assess/ExcelTools.jsx'
 
 const LEVEL_BG = { Basic: '#dbeafe', Advance: '#ede9fe', Expert: '#fef3c7' }
@@ -37,21 +36,10 @@ export default function Assess() {
   const { can } = useAuth()
   const team = useTeam()
   const canEdit = can('assess')
-  const [sub, setSub] = useState('session')
   return (
     <div className="space-y-3">
       <ViewOnlyNote show={!canEdit}>{t('Chế độ xem — cần quyền Sửa Assess để tạo đợt và nhập điểm')}</ViewOnlyNote>
-      <div>
-        <Segmented
-          value={sub}
-          onChange={setSub}
-          options={[
-            { value: 'session', label: t('Chấm điểm kỹ năng'), icon: ClipboardCheck },
-            { value: 'quanSat', label: t('Quan sát Team'), icon: Eye },
-          ]}
-        />
-      </div>
-      {sub === 'quanSat' ? <QuanSat members={team.members} canEdit={canEdit} /> : <SessionScoring team={team} canEdit={canEdit} />}
+      <SessionScoring team={team} canEdit={canEdit} />
     </div>
   )
 }

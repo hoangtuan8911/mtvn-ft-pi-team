@@ -6,14 +6,15 @@
 // Admin có thêm "+ Thêm skill mới" (trong Category đã chọn): gõ tên skill (hiện gợi ý skill có từ khóa giống),
 // không được trùng skill cùng SBU (findSameSkill), xác nhận rồi mới lưu vào cfg.skills (cây kỹ năng chung) và chấm luôn.
 // Người khác để trống.
-// Nút chuyển "Kỷ luật": chấm nhanh 3 mục thái độ nhóm Kỷ luật (khóa attitude||<id>), cùng cách lưu một đợt chấm nhỏ.
+// Nút chuyển "Kỷ luật": chấm nhanh các mục thái độ nhóm Kỷ luật (khóa attitude||<id>), cùng cách lưu một đợt chấm nhỏ.
+// Admin thêm được tiêu chí Kỷ luật mới (giống thêm skill: không trùng tên, xác nhận rồi mới lưu vào cfg.attItems, chấm luôn).
 import { useState } from 'react'
 import { Zap, Plus, Check, Search } from 'lucide-react'
 import { Modal, Button, Field, Select, TextArea, Input, Segmented } from '../../ui/ui.jsx'
 import { useData } from '../../data/DataContext.jsx'
 import { newId, today } from '../../data/ids.js'
 import { pdcaScoreSession } from '../../lib/assess.js'
-import { findSameSkill, addNewSkill, searchSkills } from '../../lib/settings.js'
+import { findSameSkill, addNewSkill, searchSkills, findSameAtt, addAttItem } from '../../lib/settings.js'
 import { skillKey } from '../../data/normalize.js'
 import { useAuth } from '../../lib/AuthContext.jsx'
 import { useNotify } from '../../lib/notify.js'
@@ -70,6 +71,13 @@ export default function QuickScoreModal({ member, onClose }) {
     return v == null ? null : Number(v)
   }
   const [klNew, setKlNew] = useState(() => Object.fromEntries(klItems.map((a) => [a.id, klCur(a)])))
+  const [attAdd, setAttAdd] = useState(false) // đang thêm tiêu chí Kỷ luật mới
+  const [attName, setAttName] = useState('')
+  const [attStep, setAttStep] = useState('type') // type → ask → ok, giống skill mới
+  const [attScore, setAttScore] = useState(null)
+  const sameAtt = attAdd ? findSameAtt(team.attItems, 'kl', attName) : null
+  const canAtt = attAdd && !!attName.trim() && !sameAtt
+  const attReady = canAtt && attStep === 'ok' && attScore != null
   const klChanges = Object.fromEntries(klItems.filter((a) => klNew[a.id] != null && klNew[a.id] !== klCur(a)).map((a) => ['attitude||' + a.id, klNew[a.id]]))
   const levels = sbu ? Object.keys(team.skills[sbu] || {}) : []
   const cats = lvl ? Object.keys(team.skills[sbu]?.[lvl] || {}) : []
@@ -91,15 +99,27 @@ export default function QuickScoreModal({ member, onClose }) {
     setScore(v == null ? null : Number(v)) // bắt đầu từ điểm hiện tại
   }
   const pickHit = (h) => (setQ(''), setSbu(h.sbu), setLvl(h.lvl), setCat(h.cat), pickSkill(h.key))
-  const canSave = mode === 'kl' ? Object.keys(klChanges).length > 0 && !busy : !!skill && score != null && score !== curNum && !busy
+  const canSave =
+    mode === 'kl'
+      ? (Object.keys(klChanges).length > 0 || attReady) && !(attAdd && attStep === 'ok' && attScore == null) && !busy
+      : !!skill && score != null && score !== curNum && !busy
 
   async function submitKl() {
+    const changes = { ...klChanges }
+    let added = ''
+    if (attReady) {
+      // thêm tiêu chí vào bộ mục thái độ chung trước, rồi chấm luôn
+      const aid = newId('kl')
+      await save('cfg', { ...data.cfg, attItems: addAttItem(data.cfg.attItems, 'kl', attName, aid) })
+      changes['attitude||' + aid] = attScore
+      added = `${attName.trim()} (mới) → ${attScore}`
+    }
     const id = newId('sess')
     const res = pdcaScoreSession({
       sessions: data.sessions,
       scores: data.scores,
       member,
-      changes: klChanges,
+      changes,
       label: `Chấm nhanh: ${member} – Kỷ luật`,
       date: today(),
       id,
@@ -110,6 +130,7 @@ export default function QuickScoreModal({ member, onClose }) {
     const what = klItems
       .filter((a) => klChanges['attitude||' + a.id] != null)
       .map((a) => `${a.label} ${klCur(a) ?? '—'} → ${klNew[a.id]}`)
+      .concat(added ? [added] : [])
       .join(', ')
     notify('assess', 'assess', 'Assess cập nhật', `${who} đã chấm nhanh Kỷ luật ${member}: ${what}`)
     onClose(true)
@@ -183,6 +204,55 @@ export default function QuickScoreModal({ member, onClose }) {
                 </div>
               </div>
             ))}
+            {isAdmin && !attAdd && (
+              <Button icon={Plus} onClick={() => setAttAdd(true)}>
+                {t('Thêm tiêu chí Kỷ luật mới')}
+              </Button>
+            )}
+            {attAdd && (
+              <div className="rounded-lg border border-brand-200 bg-brand-50/50 p-3 space-y-2">
+                <Field label={t('Tên tiêu chí mới')}>
+                  <Input value={attName} disabled={attStep !== 'type'} placeholder={t('vd: Giữ gìn dụng cụ')} onChange={(e) => setAttName(e.target.value)} />
+                </Field>
+                {sameAtt && <p className="text-xs text-red-600">{t('Trùng tiêu chí đã có: {s}', { s: sameAtt.label })}</p>}
+                {attStep === 'type' && (
+                  <div className="flex flex-wrap gap-2">
+                    {canAtt && (
+                      <Button icon={Plus} onClick={() => setAttStep('ask')}>
+                        {t('Đây là tiêu chí mới')}
+                      </Button>
+                    )}
+                    <Button onClick={() => (setAttAdd(false), setAttName(''))}>{t('Hủy')}</Button>
+                  </div>
+                )}
+                {canAtt && attStep === 'ask' && (
+                  <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 space-y-2">
+                    <p className="text-sm font-semibold text-slate-800">{t('Thêm tiêu chí Kỷ luật này?')}</p>
+                    <p className="text-sm text-slate-800">{attName.trim()}</p>
+                    <p className="text-[11px] text-slate-500">{t('Tiêu chí mới thêm vào nhóm Kỷ luật chung, áp dụng cho cả đội; người chưa chấm để trống.')}</p>
+                    <div className="flex flex-wrap gap-2">
+                      <Button variant="primary" icon={Check} onClick={() => setAttStep('ok')}>
+                        {t('Xác nhận thêm tiêu chí mới')}
+                      </Button>
+                      <Button onClick={() => setAttStep('type')}>{t('Hủy')}</Button>
+                    </div>
+                  </div>
+                )}
+                {canAtt && attStep === 'ok' && (
+                  <>
+                    <p className="text-xs text-emerald-700">
+                      {t('Tiêu chí mới: {s}. Chấm điểm rồi bấm Lưu điểm.', { s: attName.trim() })}{' '}
+                      <button type="button" className="underline" onClick={() => setAttStep('type')}>
+                        {t('Đổi')}
+                      </button>
+                    </p>
+                    <Field label={t('Điểm mới')}>
+                      <ScoreInput att value={attScore} onChange={setAttScore} />
+                    </Field>
+                  </>
+                )}
+              </div>
+            )}
             <Field label={t('Ghi chú (không bắt buộc)')}>
               <TextArea value={note} placeholder={t('vd: đến trễ 2 lần trong tuần')} onChange={(e) => setNote(e.target.value)} />
             </Field>

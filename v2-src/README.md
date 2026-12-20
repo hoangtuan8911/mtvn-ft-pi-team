@@ -1,6 +1,6 @@
 # Field Tech PI Dashboard v2 (mã nguồn)
 
-Mã nguồn viết lại của app Field Tech PI Dashboard v2. Bản build nằm ở gốc repo (`../index.html`, `../app/`, logo, `quan-sat-embed.js`) và chạy tại link chính
+Mã nguồn viết lại của app Field Tech PI Dashboard v2. Bản build nằm ở gốc repo (`../index.html`, `../app/`, logo) và chạy tại link chính
 `https://hoangtuan8911.github.io/mtvn-ft-pi-team/`. Link cũ `/v2/` tự chuyển về link chính.
 App cũ (bản build trước khi viết lại) giữ ở `../old/` và nhánh `backup-2026-12-18`.
 
@@ -18,12 +18,12 @@ npm install
 npm run dev          # mở http://localhost:5173
 # Dữ liệu mẫu, không cần cloud:  http://localhost:5173/?demo=1
 #   tài khoản mẫu: admin / demo  (admin),  nick / demo  (user thường)
-npm test             # chạy test logic (node --test), hiện 122 test
+npm test             # chạy test logic (node --test), hiện 124 test
 npm run smoke        # thử hiển thị mọi tab với dữ liệu mẫu, 3 vai: khách / admin / nick
 npm run build        # build ra gốc repo: ../index.html + ../app/ (xóa ../app cũ trước khi build)
 ```
 
-Sau khi build, commit `v2-src/`, `index.html`, `app/` (và logo / `quan-sat-embed.js` nếu đổi) rồi push lên `main`; GitHub Pages tự cập nhật.
+Sau khi build, commit `v2-src/`, `index.html`, `app/` (và logo nếu đổi) rồi push lên `main`; GitHub Pages tự cập nhật.
 
 ## Pop-up "Bản cập nhật mới"
 
@@ -41,7 +41,7 @@ Logic chọn mục: `src/lib/updateNotice.js`; test kiểm tra id không trùng 
 ```
 v2-src/
   index.html               trang gốc
-  public/                  logo TaKebong, quan-sat-embed.js (copy nguyên vào v2/)
+  public/                  logo TaKebong
   src/
     main.jsx               khởi động; ?demo=1 thì nạp dữ liệu mẫu
     App.jsx                khung app: header, menu, nạp tab theo tên

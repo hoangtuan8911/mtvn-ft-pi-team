@@ -3698,5 +3698,41 @@
  "Lưu thành một đợt chấm mới; chỉ đổi mục Kỷ luật đã chỉnh, điểm khác giữ nguyên.": {
   "vi": "Lưu thành một đợt chấm mới; chỉ đổi mục Kỷ luật đã chỉnh, điểm khác giữ nguyên.",
   "en": "Saved as a new session; only the changed Discipline items change, other scores stay the same."
+ },
+ "Thêm tiêu chí Kỷ luật mới": {
+  "vi": "Thêm tiêu chí Kỷ luật mới",
+  "en": "Add new Discipline criterion"
+ },
+ "Tên tiêu chí mới": {
+  "vi": "Tên tiêu chí mới",
+  "en": "New criterion name"
+ },
+ "vd: Giữ gìn dụng cụ": {
+  "vi": "vd: Giữ gìn dụng cụ",
+  "en": "e.g. Tool care"
+ },
+ "Trùng tiêu chí đã có: {s}": {
+  "vi": "Trùng tiêu chí đã có: {s}",
+  "en": "Same as existing criterion: {s}"
+ },
+ "Đây là tiêu chí mới": {
+  "vi": "Đây là tiêu chí mới",
+  "en": "This is a new criterion"
+ },
+ "Thêm tiêu chí Kỷ luật này?": {
+  "vi": "Thêm tiêu chí Kỷ luật này?",
+  "en": "Add this Discipline criterion?"
+ },
+ "Tiêu chí mới thêm vào nhóm Kỷ luật chung, áp dụng cho cả đội; người chưa chấm để trống.": {
+  "vi": "Tiêu chí mới thêm vào nhóm Kỷ luật chung, áp dụng cho cả đội; người chưa chấm để trống.",
+  "en": "The new criterion is added to the shared Discipline group for the whole team; people not scored stay blank."
+ },
+ "Xác nhận thêm tiêu chí mới": {
+  "vi": "Xác nhận thêm tiêu chí mới",
+  "en": "Confirm new criterion"
+ },
+ "Tiêu chí mới: {s}. Chấm điểm rồi bấm Lưu điểm.": {
+  "vi": "Tiêu chí mới: {s}. Chấm điểm rồi bấm Lưu điểm.",
+  "en": "New criterion: {s}. Score it, then press Save score."
  }
 }

@@ -196,6 +196,16 @@ export const countSkills = (node) =>
 /** Bộ mục cố định theo id (bản cũ), chỉ đổi được nhóm / tên / mô tả. Chuẩn hóa (normAttItems) khi lưu. */
 export const setAttField = (list, id, field, value) => list.map((a) => (a.id === id ? { ...a, [field]: value } : a))
 
+/** Mục thái độ trùng tên (bỏ hoa/thường, dấu) trong cùng nhóm, hoặc null. */
+export const findSameAtt = (list, group, label) => list.find((a) => a.group === group && normSkillName(a.label) === normSkillName(label)) || null
+
+/** Thêm mục thái độ mới (vd tiêu chí Kỷ luật); trùng tên trong nhóm thì giữ nguyên. */
+export function addAttItem(list, group, label, id) {
+  const n = String(label || '').trim()
+  if (!n || findSameAtt(list, group, n)) return list
+  return [...list, { id, group, label: n, desc: '' }]
+}
+
 /* ================= Sao lưu / khôi phục (file JSON định dạng bkCollect cũ) ================= */
 
 const jobsOf = (x) => {

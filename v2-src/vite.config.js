@@ -10,7 +10,7 @@ const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
 const BUILD_TIME = `${p.day}-${p.month}-${p.year} ${p.hour}:${p.minute} (UTC+7)`
 
 // Build ra gốc repo (link chính https://hoangtuan8911.github.io/mtvn-ft-pi-team/):
-// index.html + logo + quan-sat-embed.js ở gốc, JS/CSS trong thư mục app/.
+// index.html + logo ở gốc, JS/CSS trong thư mục app/.
 // Không xóa cả thư mục gốc (emptyOutDir: false); thư mục app/ cũ được xóa ở bước prebuild trong package.json.
 export default defineConfig({
   base: './',

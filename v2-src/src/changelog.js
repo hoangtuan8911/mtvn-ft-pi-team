@@ -8,6 +8,15 @@
 // (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l/m/n' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
   {
+    id: '2026-12-20-0915',
+    date: '20/12/2026',
+    items: [
+      'Chấm nhanh → Kỷ luật: admin thêm được tiêu chí Kỷ luật mới (không trùng tên, xác nhận rồi chấm luôn); tiêu chí mới áp dụng cho cả đội.',
+      'Tổng quan: biểu đồ Radar thái độ chỉ còn 3 trục Chuyên môn · Giao tiếp · Kỷ luật (điểm chung từng nhóm).',
+      'Chấm điểm: bỏ tab con Quan sát Team (dữ liệu cũ vẫn giữ trên cloud).',
+    ],
+  },
+  {
     id: '2026-12-20-0900',
     date: '20/12/2026',
     items: ['Chấm nhanh: có nút "Kỷ luật" ở đầu hộp để chấm luôn 3 mục SOP & Safety, Punctuality & Commitment, Proactiveness. Chỉ mục nào đổi điểm mới được lưu.'],

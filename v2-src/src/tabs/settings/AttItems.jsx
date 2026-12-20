@@ -1,5 +1,5 @@
 // Mục "Mục thái độ" (chỉ admin): đổi nhóm / tên / mô tả của các mục chấm thái độ.
-// Bộ mục cố định theo id (bản cũ không cho thêm / xóa mục); lưu vào cfg.attItems.
+// Mục cố định theo id (bản cũ không cho thêm / xóa); từ 20/12 admin thêm được tiêu chí Kỷ luật mới trong Chấm nhanh. Lưu vào cfg.attItems.
 // Ghi chú: bản cũ có hàm lưu (saveAtt) nhưng không có giao diện — v2 thêm giao diện cho hàm đó.
 import { useEffect, useState } from 'react'
 import { HeartHandshake, Save } from 'lucide-react'

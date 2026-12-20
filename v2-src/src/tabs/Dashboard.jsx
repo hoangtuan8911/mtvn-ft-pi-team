@@ -90,9 +90,11 @@ export default function Dashboard() {
     att.forEach((a) => (row[a.id] = round(attOf[p][a.id])))
     return row
   })
-  const attRadar = att.map((a) => {
-    const row = { item: a.label }
-    people.forEach((p) => (row[p] = Number(attOf[p][a.id] || 0)))
+  // Radar chỉ 3 trục: điểm chung từng nhóm Chuyên môn / Giao tiếp / Kỷ luật (giống điểm nhóm trên thẻ từng người)
+  const attRadar = ATT_GROUPS.map((g) => {
+    const row = { item: t(g.label) }
+    const items = att.filter((a) => a.group === g.id)
+    people.forEach((p) => (row[p] = round(avg(items.map((a) => attOf[p][a.id]))) || 0))
     return row
   })
 

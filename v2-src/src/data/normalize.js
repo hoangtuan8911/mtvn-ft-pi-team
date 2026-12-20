@@ -80,10 +80,16 @@ export function normUsers(raw) {
 export function normAttItems(list) {
   const by = {}
   ;(Array.isArray(list) ? list : []).forEach((e) => e && e.id && (by[e.id] = e))
-  return DEFAULT_ATT_ITEMS.map((d) => {
+  const base = DEFAULT_ATT_ITEMS.map((d) => {
     const c = by[d.id] || {}
     return { id: d.id, group: c.group || d.group, label: c.label || d.label, desc: c.desc != null ? c.desc : d.desc }
   })
+  // Mục thêm mới (vd tiêu chí Kỷ luật thêm trong Chấm nhanh): giữ lại sau bộ mặc định
+  const own = new Set(DEFAULT_ATT_ITEMS.map((d) => d.id))
+  const extra = Object.values(by)
+    .filter((c) => !own.has(c.id))
+    .map((c) => ({ id: c.id, group: c.group || 'kl', label: c.label || c.id, desc: c.desc || '' }))
+  return [...base, ...extra]
 }
 
 /* ---------- Skill tree ---------- */

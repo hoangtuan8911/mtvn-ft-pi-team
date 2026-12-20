@@ -5,12 +5,10 @@ Link chính: https://hoangtuan8911.github.io/mtvn-ft-pi-team/
 | Thư mục | Nội dung |
 |---|---|
 | `v2-src/` | Mã nguồn app (React + Vite). Hướng dẫn sửa code: [`v2-src/README.md`](./v2-src/README.md) |
-| `index.html`, `app/`, logo, `quan-sat-embed.js` | Bản build của v2 (tạo bằng `npm run build` trong `v2-src/`, đừng sửa tay) |
+| `index.html`, `app/`, logo | Bản build của v2 (tạo bằng `npm run build` trong `v2-src/`, đừng sửa tay) |
 | `old/` | App cũ (MT Skills Tracker v10, bản build), mở tại `/old/` để dùng tạm khi cần |
 | `v2/` | Chỉ chuyển hướng link cũ `/v2/` về link chính |
-| `ghi-quan-sat-team/` | App Ghi quan sát Team (trang riêng) |
 | `app-src/` | Bản viết lại thử trước đây (không dùng) |
-| `assets/` | Logo dùng chung cho `ghi-quan-sat-team/` |
 | `tools/` | Script tự động backup trên Mac |
 
 Dữ liệu: Firebase Realtime Database `teamperformance-a5879`, mỗi mục lưu dạng `{_json: "..."}`. v2 và app cũ dùng chung dữ liệu.

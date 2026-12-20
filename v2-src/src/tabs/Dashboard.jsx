@@ -88,6 +88,8 @@ export default function Dashboard() {
   const personAtt = people.map((p) => {
     const row = { name: p, avg: round(avg(att.map((a) => attOf[p][a.id]))) }
     att.forEach((a) => (row[a.id] = round(attOf[p][a.id])))
+    // Cột chồng (thang 10): mỗi đoạn = điểm nhóm / 3, đỉnh cột = trung bình 3 nhóm
+    ATT_GROUPS.forEach((g) => (row['g_' + g.id] = (avg(att.filter((a) => a.group === g.id).map((a) => attOf[p][a.id])) || 0) / 3))
     return row
   })
   // Radar chỉ 3 trục: điểm chung từng nhóm Chuyên môn / Giao tiếp / Kỷ luật (giống điểm nhóm trên thẻ từng người)
@@ -290,8 +292,11 @@ export default function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="name" interval={0} angle={-12} textAnchor="end" height={40} tick={{ fontSize: 11 }} />
                 <YAxis domain={[0, 10]} tickCount={6} tick={{ fontSize: 11 }} width={28} />
-                <Tooltip formatter={(v) => (v != null ? Number(v).toFixed(1) + ' /10' : '—')} />
-                <Bar dataKey="avg" name={t('Thái độ')} fill="#10b981" radius={[4, 4, 0, 0]} maxBarSize={44} />
+                <Tooltip formatter={(v) => (Number(v) * 3).toFixed(1) + ' /10'} />
+                <Legend wrapperStyle={{ fontSize: 12 }} />
+                {ATT_GROUPS.map((g, i) => (
+                  <Bar key={g.id} dataKey={'g_' + g.id} stackId="att" name={t(g.label)} fill={GROUP_COLOR[g.id]} radius={i === 2 ? [4, 4, 0, 0] : 0} maxBarSize={44} />
+                ))}
               </BarChart>
             </ResponsiveContainer>
           )}

@@ -8,6 +8,11 @@
 // (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l/m/n' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
   {
+    id: '2026-12-20-0925',
+    date: '20/12/2026',
+    items: ['Tổng quan → Thái độ & Hành vi → Điểm: cột chồng 3 màu Chuyên môn · Giao tiếp · Kỷ luật. Mỗi đoạn = điểm nhóm ÷ 3 nên đỉnh cột là trung bình 3 nhóm (thang 10); chạm vào cột để xem điểm từng nhóm.'],
+  },
+  {
     id: '2026-12-20-0915',
     date: '20/12/2026',
     items: [

@@ -28,7 +28,7 @@ export default function MyAccount() {
       <div className="text-sm text-slate-600 mb-3 flex items-center gap-2 flex-wrap">
         {t('Tài khoản')}: <b className="text-slate-800">{sess.name || sess.login}</b>
         <span className="font-mono text-xs text-slate-500">{sess.login}</span>
-        <Badge color={sess.role === 'admin' ? '#7c3aed' : '#64748b'}>{sess.role}</Badge>
+        <Badge color={sess.role === 'admin' ? '#7c3aed' : '#64748b'}>{sess.profileName || sess.role}</Badge>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
         <Field label={t('Mật khẩu hiện tại')}>

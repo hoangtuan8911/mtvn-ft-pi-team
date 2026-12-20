@@ -35,6 +35,9 @@ export const TAB_PERM = {
   sharepoint: 'sharepoint', conversation: 'conversation',
 }
 
+/** Id cố định 3 profile mặc định (seed khi cloud chưa có / thiếu). */
+export const PROFILE_IDS = { admin: 'pf_admin', fieldTech: 'pf_field_tech', sd: 'pf_sd' }
+
 function permEntry(v) {
   if (v && typeof v === 'object' && ('show' in v || 'edit' in v)) return { show: v.show !== false, edit: !!v.edit }
   if (v === true) return { show: true, edit: true }
@@ -44,6 +47,72 @@ export function normPerms(p) {
   const o = {}
   PERM_KEYS.forEach((k) => (o[k.id] = permEntry(p && p[k.id])))
   return o
+}
+
+/** Ma trận Hiện/Sửa từ bảng { key: [show, edit] }; thiếu key → ẩn. */
+function permsFrom(map) {
+  const o = {}
+  PERM_KEYS.forEach((k) => {
+    const e = map[k.id]
+    o[k.id] = e ? { show: !!e[0], edit: !!e[1] } : { show: false, edit: false }
+  })
+  return o
+}
+
+/** 3 profile mặc định: Field Tech, S&D, Admin (ma trận đã chốt trong spec). */
+export const DEFAULT_PROFILES = [
+  {
+    id: PROFILE_IDS.fieldTech,
+    name: 'Field Tech',
+    isAdmin: false,
+    perms: permsFrom({
+      dashboard: [1, 0], suggest: [1, 0], jobnote: [1, 1], issues: [1, 0],
+      pending: [1, 1], sharepoint: [1, 0], conversation: [1, 1],
+    }),
+  },
+  {
+    id: PROFILE_IDS.sd,
+    name: 'S&D',
+    isAdmin: false,
+    perms: permsFrom({
+      dashboard: [1, 0], assess: [1, 1], suggest: [1, 0], progress: [1, 1], pdca: [1, 1], kpi: [1, 1],
+      jobnote: [1, 0], issues: [1, 0], pending: [1, 0], sharepoint: [1, 0], conversation: [1, 0],
+    }),
+  },
+  {
+    id: PROFILE_IDS.admin,
+    name: 'Admin',
+    isAdmin: true,
+    perms: permsFrom(Object.fromEntries(PERM_KEYS.map((k) => [k.id, [1, 1]]))),
+  },
+]
+
+function profileList(raw) {
+  if (Array.isArray(raw)) return raw
+  if (raw && Array.isArray(raw.list)) return raw.list
+  if (raw && raw.list && typeof raw.list === 'object') return Object.values(raw.list)
+  return []
+}
+
+/** profiles: {list:[{id,name,isAdmin,perms}], rev}. Rỗng / thiếu → seed 3 mặc định; thiếu id mặc định thì bổ sung. */
+export function normProfiles(raw) {
+  const d = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
+  let list = profileList(raw)
+    .filter((p) => p && (p.id || p.name))
+    .map((p) => ({
+      id: p.id || newId('pf'),
+      name: String(p.name || p.id || '').trim() || 'Profile',
+      isAdmin: !!p.isAdmin,
+      perms: normPerms(p.perms),
+    }))
+  if (!list.length) list = DEFAULT_PROFILES.map((p) => ({ ...p, perms: { ...p.perms } }))
+  else {
+    const have = new Set(list.map((p) => p.id))
+    DEFAULT_PROFILES.forEach((p) => {
+      if (!have.has(p.id)) list.push({ ...p, perms: { ...p.perms } })
+    })
+  }
+  return { list, rev: Number(d.rev) || 0 }
 }
 
 function userList(raw) {
@@ -56,7 +125,15 @@ function userList(raw) {
   }
   return []
 }
-/** app_users: {list:[{id,login,name,pw,role,perms}], rev} */
+
+/** Gán profileId mặc định khi thiếu: admin → pf_admin, còn lại → pf_field_tech. */
+export function defaultProfileId(u) {
+  if (u && u.profileId) return u.profileId
+  return u && u.role === 'admin' ? PROFILE_IDS.admin : PROFILE_IDS.fieldTech
+}
+
+/** app_users: {list:[{id,login,name,pw,profileId,role?,perms?}], rev}. role/perms giữ để tương thích bản cũ; quyền thật lấy từ profile.
+ *  profileId trống nếu chưa gán — AuthContext / addUser sẽ gán (migrate admin→pf_admin, còn lại→pf_field_tech). */
 export function normUsers(raw) {
   const d = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
   return {
@@ -67,8 +144,9 @@ export function normUsers(raw) {
         login: String(u.login || '').trim().toLowerCase(),
         name: String(u.name || u.login || '').trim(),
         pw: u.pw || '',
-        role: u.role === 'admin' ? 'admin' : 'user',
-        perms: normPerms(u.perms),
+        profileId: u.profileId ? String(u.profileId) : '',
+        role: u.role === 'admin' ? 'admin' : 'user', // legacy
+        perms: normPerms(u.perms), // legacy — không dùng để phân quyền
       }))
       .filter((u) => u.login),
     rev: Number(d.rev) || 0,

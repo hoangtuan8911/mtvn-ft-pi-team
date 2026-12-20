@@ -8,7 +8,7 @@ import { newId, nowIso } from '../data/ids.js'
 
 export function useNotify() {
   const { save } = useData()
-  const { sess, users } = useAuth()
+  const { sess, users, profiles } = useAuth()
 
   /** Báo cho mọi tài khoản xem được mục permKey (trừ chính mình). from='system' khi gọi kiểu access. */
   const notify = useCallback(
@@ -19,7 +19,7 @@ export function useNotify() {
       const add = []
       users.list.forEach((u) => {
         const to = String(u.login || '').toLowerCase()
-        if (!to || (!extra.system && to === from) || !userCanAccess(u, permKey)) return
+        if (!to || (!extra.system && to === from) || !userCanAccess(u, permKey, profiles)) return
         add.push({
           id: newId('cv'),
           to,
@@ -41,7 +41,7 @@ export function useNotify() {
         return fresh.length ? { items: [...fresh.reverse(), ...items].slice(0, 200) } : prev
       })
     },
-    [users, sess, save],
+    [users, profiles, sess, save],
   )
 
   /** Gửi cho một danh sách login cụ thể (chat). */

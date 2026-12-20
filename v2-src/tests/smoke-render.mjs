@@ -29,14 +29,17 @@ try {
   const { LangProvider } = await load('/src/i18n/i18n.jsx')
   const { DataProvider } = await load('/src/data/DataContext.jsx')
   const { AuthProvider } = await load('/src/lib/AuthContext.jsx')
+  const { resolveFromProfile } = await load('/src/lib/auth.js')
   const { NavCtx } = await load('/src/lib/NavContext.jsx')
   const { TABS } = await load('/src/tabs/registry.js')
   const App = (await load('/src/App.jsx')).default
   const h = React.createElement
   const demo = process.env.DATA_FILE ? JSON.parse(readFileSync(process.env.DATA_FILE, 'utf8')) : makeDemo()
   const users = demo.app_users.list || demo.app_users
+  const profiles = demo.profiles || { list: [] }
 
-  const roles = [['khách', null], ...users.map((u) => [u.login, { login: u.login, name: u.name, role: u.role, perms: u.perms }])]
+  // SSR không chạy useEffect → session phải đã resolve quyền từ profile
+  const roles = [['khách', null], ...users.map((u) => [u.login, resolveFromProfile(u, profiles)])]
   const names = { dashboard: 'Dashboard', assess: 'Assess', suggest: 'Suggest', progress: 'Progress',
     pendingjobs: 'PendingJobs', jobnote: 'JobNote', issues: 'Issues', sharepoint: 'Sharepoint', conversation: 'Conversation',
     actions: 'Pdca', kpi: 'Kpi', settings: 'Settings' }

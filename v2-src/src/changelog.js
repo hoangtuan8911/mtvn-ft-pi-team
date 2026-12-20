@@ -8,6 +8,14 @@
 // (Các mục ngày 18/12 dùng id '2026-12-18a/b/d/e/f/g/h/i/j/k/l/m/n' từ trước, vẫn nhỏ hơn mọi id dạng ngày giờ từ 19/12 trở đi.)
 export const CHANGELOG = [
   {
+    id: '2026-12-20-1245',
+    date: '20/12/2026',
+    items: [
+      'Cài đặt: tách mục Profile và Tài khoản. Profile (Field Tech, S&D, Admin — tạo thêm được) quyết định xem/sửa từng tab; tài khoản chỉ gán Profile, không tick quyền riêng.',
+      'Chỉ admin tạo/sửa/xóa Profile và Tài khoản. Đổi Profile khi đang đăng nhập → quyền đổi ngay.',
+    ],
+  },
+  {
     id: '2026-12-20-0935',
     date: '20/12/2026',
     items: [

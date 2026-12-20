@@ -1,5 +1,5 @@
 // Dữ liệu mẫu cho nhóm Đội ngũ + tài khoản. Tên người lấy theo danh sách mặc định của bản cũ.
-import { DEFAULT_MEMBERS, DEFAULT_SKILLS, DEFAULT_ATT_ITEMS, flattenSkills } from '../normalize.js'
+import { DEFAULT_MEMBERS, DEFAULT_SKILLS, DEFAULT_ATT_ITEMS, DEFAULT_PROFILES, PROFILE_IDS, flattenSkills } from '../normalize.js'
 import { hashPw } from '../../lib/auth.js'
 
 // Số giả ngẫu nhiên cố định để mỗi lần mở đều giống nhau
@@ -30,7 +30,6 @@ export function makeTeamDemo() {
       scores[s.id][m] = o
     })
   })
-  const perm = (show, edit) => ({ show, edit })
   return {
     cfg: {
       members: DEFAULT_MEMBERS,
@@ -42,14 +41,15 @@ export function makeTeamDemo() {
     },
     sessions,
     scores,
+    profiles: {
+      rev: 1,
+      list: DEFAULT_PROFILES.map((p) => ({ ...p, perms: { ...p.perms } })),
+    },
     app_users: {
       rev: 1,
       list: [
-        { id: 'u1', login: 'admin', name: 'Admin Demo', role: 'admin', pw: hashPw('admin', 'demo'), perms: {} },
-        {
-          id: 'u2', login: 'nick', name: 'Nick Lai', role: 'user', pw: hashPw('nick', 'demo'),
-          perms: { dashboard: perm(true, false), assess: perm(true, false), pending: perm(true, true), jobnote: perm(true, true), conversation: perm(true, true), kpi: perm(false, false) },
-        },
+        { id: 'u1', login: 'admin', name: 'Admin Demo', role: 'admin', profileId: PROFILE_IDS.admin, pw: hashPw('admin', 'demo'), perms: {} },
+        { id: 'u2', login: 'nick', name: 'Nick Lai', role: 'user', profileId: PROFILE_IDS.fieldTech, pw: hashPw('nick', 'demo'), perms: {} },
       ],
     },
     quan_sat: { obs: [] },

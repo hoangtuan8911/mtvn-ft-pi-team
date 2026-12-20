@@ -3738,5 +3738,48 @@
  "Chọn skill → cột người xếp theo tổng điểm, cao bên trái, thấp bên phải.": {
   "vi": "Chọn skill → cột người xếp theo tổng điểm, cao bên trái, thấp bên phải.",
   "en": "Pick skills → people columns sorted by total score, high on the left, low on the right."
- }
+ },
+ "Profile": { "vi": "Profile", "en": "Profile" },
+ "Tài khoản": { "vi": "Tài khoản", "en": "Accounts" },
+ "Profile quyết định user được xem / sửa những mục nào. Gán profile cho từng tài khoản ở mục Tài khoản.": {
+  "vi": "Profile quyết định user được xem / sửa những mục nào. Gán profile cho từng tài khoản ở mục Tài khoản.",
+  "en": "A profile decides which tabs a user can view or edit. Assign a profile to each account under Accounts."
+ },
+ "Mỗi tài khoản gán một Profile. Quyền xem / sửa lấy từ Profile, không chỉnh riêng trên user.": {
+  "vi": "Mỗi tài khoản gán một Profile. Quyền xem / sửa lấy từ Profile, không chỉnh riêng trên user.",
+  "en": "Each account is assigned one profile. View/edit rights come from the profile, not per-user toggles."
+ },
+ "Tạo profile mới": { "vi": "Tạo profile mới", "en": "New profile" },
+ "Tạo profile": { "vi": "Tạo profile", "en": "New profile" },
+ "Tên profile": { "vi": "Tên profile", "en": "Profile name" },
+ "Lưu tên": { "vi": "Lưu tên", "en": "Save name" },
+ "Đã lưu tên profile": { "vi": "Đã lưu tên profile", "en": "Profile name saved" },
+ "Profile Admin (sửa mọi tab + mục Cài đặt admin)": {
+  "vi": "Profile Admin (sửa mọi tab + mục Cài đặt admin)",
+  "en": "Admin profile (edit all tabs + admin Settings sections)"
+ },
+ "Xóa profile": { "vi": "Xóa profile", "en": "Delete profile" },
+ "Xóa profile \"{n}\"?": { "vi": "Xóa profile \"{n}\"?", "en": "Delete profile \"{n}\"?" },
+ "Còn tài khoản đang dùng profile này": {
+  "vi": "Còn tài khoản đang dùng profile này",
+  "en": "Accounts still use this profile"
+ },
+ "Chọn một profile để sửa quyền, hoặc tạo profile mới.": {
+  "vi": "Chọn một profile để sửa quyền, hoặc tạo profile mới.",
+  "en": "Pick a profile to edit rights, or create a new one."
+ },
+ "Chưa có profile nào.": { "vi": "Chưa có profile nào.", "en": "No profiles yet." },
+ "Tạo tài khoản mới": { "vi": "Tạo tài khoản mới", "en": "New account" },
+ "Tạo tài khoản": { "vi": "Tạo tài khoản", "en": "New account" },
+ "Tên đăng nhập": { "vi": "Tên đăng nhập", "en": "Login" },
+ "Tên hiển thị": { "vi": "Tên hiển thị", "en": "Display name" },
+ "Mật khẩu (≥ 4 ký tự)": { "vi": "Mật khẩu (≥ 4 ký tự)", "en": "Password (≥ 4 characters)" },
+ "Đã gán profile": { "vi": "Đã gán profile", "en": "Profile assigned" },
+ "Xóa tài khoản": { "vi": "Xóa tài khoản", "en": "Delete account" },
+ "Xóa tài khoản \"{u}\"?": { "vi": "Xóa tài khoản \"{u}\"?", "en": "Delete account \"{u}\"?" },
+ "Chọn một tài khoản để gán profile / đặt lại mật khẩu, hoặc tạo mới.": {
+  "vi": "Chọn một tài khoản để gán profile / đặt lại mật khẩu, hoặc tạo mới.",
+  "en": "Pick an account to assign a profile / reset password, or create one."
+ },
+ "{n} tài khoản": { "vi": "{n} tài khoản", "en": "{n} accounts" }
 }

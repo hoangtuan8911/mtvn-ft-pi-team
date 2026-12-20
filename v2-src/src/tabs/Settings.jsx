@@ -1,15 +1,16 @@
 // Tab Cài đặt — chỉ người đã đăng nhập thấy (App lo phần này).
-// Mọi người: đổi mật khẩu của mình. Admin (role admin, giống bản cũ): thành viên & kỹ năng, mục thái độ,
-// tài khoản & phân quyền, mã PIN admin, sao lưu / khôi phục.
-// Dữ liệu: cfg, app_users, admin_pin (+ mọi mục khi sao lưu / khôi phục). Từng mục nằm trong src/tabs/settings/.
+// Mọi người: đổi mật khẩu của mình. Admin (profile Admin): thành viên & kỹ năng, mục thái độ,
+// Profile, Tài khoản, mã PIN admin, sao lưu / khôi phục.
+// Dữ liệu: cfg, profiles, app_users, admin_pin (+ mọi mục khi sao lưu / khôi phục). Từng mục nằm trong src/tabs/settings/.
 import { useState } from 'react'
-import { KeyRound, Users, HeartHandshake, ShieldCheck, Lock, DatabaseBackup } from 'lucide-react'
+import { KeyRound, Users, HeartHandshake, IdCard, UserCog, Lock, DatabaseBackup } from 'lucide-react'
 import { useAuth } from '../lib/AuthContext.jsx'
 import { useT } from '../i18n/i18n.jsx'
 import { cx, ChipRow } from '../ui/ui.jsx'
 import MyAccount from './settings/MyAccount.jsx'
 import TeamSkills from './settings/TeamSkills.jsx'
 import AttItems from './settings/AttItems.jsx'
+import ProfilesAdmin from './settings/ProfilesAdmin.jsx'
 import UsersAdmin from './settings/UsersAdmin.jsx'
 import AdminPin from './settings/AdminPin.jsx'
 import Backup from './settings/Backup.jsx'
@@ -18,7 +19,8 @@ const SECTIONS = [
   { id: 'account', label: 'Tài khoản của tôi', icon: KeyRound, Panel: MyAccount },
   { id: 'team', label: 'Thành viên & kỹ năng', icon: Users, Panel: TeamSkills, admin: true },
   { id: 'att', label: 'Mục thái độ', icon: HeartHandshake, Panel: AttItems, admin: true },
-  { id: 'users', label: 'Tài khoản & phân quyền', icon: ShieldCheck, Panel: UsersAdmin, admin: true },
+  { id: 'profiles', label: 'Profile', icon: IdCard, Panel: ProfilesAdmin, admin: true },
+  { id: 'users', label: 'Tài khoản', icon: UserCog, Panel: UsersAdmin, admin: true },
   { id: 'pin', label: 'Mã PIN admin', icon: Lock, Panel: AdminPin, admin: true },
   { id: 'backup', label: 'Sao lưu / Khôi phục', icon: DatabaseBackup, Panel: Backup, admin: true },
 ]

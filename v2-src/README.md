@@ -87,6 +87,20 @@ v2-src/
 
 Thêm tab: tạo file trong `src/tabs/`, khai báo trong `tabs/registry.js` và `PANELS` của `App.jsx`.
 
+## Bàn giao giữa Claude và Cursor (đọc trước khi sửa)
+
+Anh Nick giao việc cho cả Claude và Cursor trên cùng repo. Để hai bên không đè việc nhau và viết code giống nhau:
+
+1. **Trước khi sửa:** `git pull` bản mới nhất của `main`, đọc mục **Nhật ký bàn giao** ở cuối file này.
+   Đang có người làm dở một phần (ghi "đang làm" trong nhật ký) thì không sửa cùng chỗ, hỏi anh Nick trước.
+2. **Trong khi sửa:** theo đúng mục **Quy ước khi sửa code** bên dưới. Chỉ sửa phần anh yêu cầu; ý tưởng thêm phải hỏi anh trước.
+3. **Sửa xong:**
+   - `npm test`, `npm run smoke`, `npm run build` đều qua.
+   - Thêm một mục vào `src/changelog.js` nếu người dùng thấy thay đổi (quy tắc ở đầu file đó).
+   - Thêm **một dòng vào Nhật ký bàn giao**: ngày giờ, ai làm (Claude / Cursor), làm gì, file chính, việc còn dở.
+   - Commit (tiếng Việt, câu đầu nói người dùng thấy gì), `git pull --rebase` lại một lần rồi mới push.
+4. Yêu cầu anh đã chốt mà chưa làm xong thì ghi vào nhật ký, kèm lời anh, để bên kia làm tiếp được.
+
 ## Quy ước khi sửa code
 
 - **Hàng nút / mục con** (menu tab con, mục Cài đặt, chọn người, lựa chọn dạng nút): dùng `<ChipRow>` trong `ui/ui.jsx`.
@@ -106,6 +120,21 @@ Thêm tab: tạo file trong `src/tabs/`, khai báo trong `tabs/registry.js` và 
   Đang dùng: `v2_sess` (đăng nhập), `v2_lang`, `v2_jn_cfg` (cột Job Note), `v2_pj_colvis` (cột Pending Job),
   `v2_pending_jobs_rp` (bản sao điểm khôi phục).
 - Sửa xong: `npm test`, `npm run smoke`, `npm run build` đều phải qua rồi mới commit.
+
+### Phong cách viết code (cả Claude và Cursor viết giống nhau)
+
+- JS/JSX: **không dấu chấm phẩy**, **nháy đơn**, thụt 2 dấu cách, dòng dài tới ~180 ký tự thì mới xuống dòng.
+  Repo không có file cấu hình prettier: nếu chạy prettier thì dùng `--no-semi --single-quote --print-width 180`
+  và chỉ cho file vừa sửa (chạy mặc định sẽ đổi cả file sang dấu chấm phẩy, nháy kép).
+- Đầu mỗi file có 1–3 dòng chú thích tiếng Việt: file làm gì, dữ liệu nào, quyền nào.
+  Chú thích trong code viết tiếng Việt, ngắn, nói **vì sao** chứ không kể lại code.
+- Component là hàm (`function Ten() {}`), mỗi tab một file trong `src/tabs/`, phần con của tab trong `src/tabs/<tab>/`.
+  Hàm thuần (không JSX) đặt ở `src/lib/` hoặc `src/data/` và có test trong `tests/` (`node --test`).
+- Hàm sửa dữ liệu trả về giá trị **mới**, không sửa dữ liệu đầu vào (như `lib/settings.js`).
+- Tên biến, hàm tiếng Anh ngắn gọn; chữ hiện trên giao diện là tiếng Việt trong `t('...')`.
+- Giao diện: Tailwind class trực tiếp, thành phần dùng chung trong `ui/ui.jsx` (`Card`, `Button`, `Field`, `Select`, `Modal`, `ChipRow`…), không thêm thư viện giao diện mới.
+- Sửa tối thiểu: không đổi tên, không dọn code không liên quan. Code mình làm thừa ra (import, hàm không còn dùng) thì xóa.
+- Commit tiếng Việt, câu đầu nói người dùng thấy gì (vd "Chấm nhanh: chấm luôn 3 mục Kỷ luật").
 
 ## Dữ liệu trên Firebase
 
@@ -129,7 +158,7 @@ Database: `teamperformance-a5879` (Realtime Database, asia-southeast1). Mỗi m�
 | `notifications` | `{ items: [{ id, to, from, title, body, tab, threadId, jobId, odKey, at, read }] }` (giữ 200) |
 | `profiles` | `{ list: [{ id, name, isAdmin, perms: { tab: { show, edit } } }], rev }` — quyết định xem/sửa từng tab. Mặc định: Field Tech (`pf_field_tech`), S&D (`pf_sd`), Admin (`pf_admin`). Admin tạo thêm được. |
 | `app_users` | `{ list: [{ id, login, name, pw, profileId, role?, perms? }], rev }` — user gán một profile. `role`/`perms` chỉ còn để tương thích dữ liệu cũ; quyền thật lấy từ profile. Migrate: `role===admin` → `pf_admin`, còn lại → `pf_field_tech`. |
-| `quan_sat` | `{ obs: [...] }` — dữ liệu app Ghi quan sát nhúng trong tab Chấm điểm |
+| `quan_sat` | `{ obs: [...] }` — dữ liệu Quan sát Team cũ. Tab con Quan sát Team đã bỏ (20/12/2026), app không còn đọc/ghi giao diện cho mục này; dữ liệu đang trống |
 | `admin_pin` | PIN admin (chuỗi) — bản cũ chỉ lưu, không dùng để đăng nhập |
 | `backups/*` | bản sao lưu: latest, prev, meta, hist/<thời điểm>. v2 ghi vào đây trước thao tác lớn và mỗi ngày 1 bản (khi ghi cloud bật), cùng định dạng bản cũ. hist chỉ giữ 10 bản mới nhất (tự xóa bản cũ hơn; admin dọn hết bằng Cài đặt → Sao lưu → Dọn lịch sử sao lưu). App cũ /old/ đã tắt sao lưu tự động 15 phút/lần (18/12/2026), chỉ còn sao lưu trước thao tác lớn |
 
@@ -150,3 +179,19 @@ database đều đọc/ghi được. Muốn khóa cần thêm Firebase Auth rồ
 - Lưu `cfg` luôn giữ `attItems` (bản cũ làm mất phần này khi lưu thành viên / skill).
 - Thông báo gửi cho nhiều người được ghi một lần (bản cũ ghi trong vòng lặp nên chỉ người cuối nhận được).
 - Chưa làm: khôi phục từ `backups/*` ngay trong v2 (bản cũ có nút Restore Cloud). Hiện khôi phục bằng file JSON.
+
+## Nhật ký bàn giao
+
+Mới nhất ở trên. Mỗi lần sửa thêm một dòng: `ngày giờ (giờ VN) · ai · làm gì · file chính · còn dở`.
+
+| Khi nào | Ai | Việc | Ghi chú / còn dở |
+|---|---|---|---|
+| 20/12/2026 12:55 | Claude | Thêm mục "Bàn giao giữa Claude và Cursor", phong cách viết code và nhật ký này vào README | Anh Nick: "Làm gì phải bàn giao lại công việc trong readme để cả 2 (Claude và Cursor) cùng biết. Phong cách/lối viết code phải tương tự nhau." |
+| 20/12/2026 12:48 | Cursor | Phân quyền theo Profile (#40): mục Profile và Tài khoản trong Cài đặt, profile mặc định Field Tech / S&D / Admin, migrate user cũ | Yêu cầu anh đã duyệt: thêm/sửa user (tên hiển thị, tên đăng nhập, mật khẩu, profile), tạo/đổi tên/xóa profile, mỗi tab "Thấy" và "Sửa". Anh: "Profile anh sẽ chỉnh sửa bằng tay các mục xem/edit sau cũng được" → giữ quyền mặc định. Claude đã dừng phần này, không đụng code profile. |
+| 20/12/2026 09:35 | Claude | Gợi ý → Đi job thành bảng màu kiểu Heatmap, cột người xếp theo **tổng** điểm (anh chốt giữ tổng); bỏ tab Heatmap | `tabs/Suggest.jsx`, `tabs/registry.js` |
+| 20/12/2026 09:25 | Claude | Tổng quan: cột chồng 3 màu Chuyên môn / Giao tiếp / Kỷ luật, thang 10 (mỗi đoạn = điểm nhóm ÷ 3) | `tabs/Dashboard.jsx` |
+| 20/12/2026 09:15 | Claude | Chấm nhanh → Kỷ luật: admin thêm tiêu chí mới; radar thái độ chỉ 3 trục; bỏ tab con Quan sát Team; xóa trang riêng `ghi-quan-sat-team/` | `tabs/assess/QuickScoreModal.jsx`, `data/normalize.js` (`normAttItems` giữ mục thêm), `lib/settings.js` (`addAttItem`). Chưa có chỗ xóa tiêu chí Kỷ luật đã thêm. |
+| 20/12/2026 09:00 | Claude | Chấm nhanh có nút chuyển Skill / Kỷ luật để chấm 3 mục Kỷ luật | `tabs/assess/QuickScoreModal.jsx` |
+| 19/12/2026 09:40 | Claude | Điện thoại: ngày giờ ở đầu trang cạnh nhãn Cloud | `layout/Clock.jsx` (`PhoneClock`), `layout/Header.jsx` |
+| 18/12/2026 | Claude | Thái độ có 2 dòng tự tính "Chuyên môn skill" (0.5E+0.3A+0.2B, level chưa chấm = 0) và "Job communication" (0.6E+0.4 còn lại); nút gắn nhãn Giao tiếp cho skill | `lib/attAuto.js`, `tabs/settings/SkillTree.jsx`, `cfg.skillComm` |
+
